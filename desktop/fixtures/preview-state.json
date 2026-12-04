@@ -45,7 +45,7 @@
             "player": {
               "age": 27,
               "condition": 96,
-              "currentAbility": 100,
+              "currentAbility": null,
               "form": 6.83,
               "id": 1,
               "injured": false,
@@ -53,7 +53,7 @@
               "positions": [
                 "GK"
               ],
-              "potentialAbility": 115,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -96,7 +96,7 @@
             "player": {
               "age": 24,
               "condition": 92,
-              "currentAbility": 135,
+              "currentAbility": null,
               "form": 7.25,
               "id": 6,
               "injured": false,
@@ -104,7 +104,7 @@
               "positions": [
                 "DL"
               ],
-              "potentialAbility": 165,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -147,7 +147,7 @@
             "player": {
               "age": 26,
               "condition": 94,
-              "currentAbility": 114,
+              "currentAbility": null,
               "form": 6.5,
               "id": 3,
               "injured": false,
@@ -155,7 +155,7 @@
               "positions": [
                 "DC"
               ],
-              "potentialAbility": 135,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -197,7 +197,7 @@
             "player": {
               "age": 29,
               "condition": 89,
-              "currentAbility": 121,
+              "currentAbility": null,
               "form": 7.75,
               "id": 4,
               "injured": false,
@@ -205,7 +205,7 @@
               "positions": [
                 "DC"
               ],
-              "potentialAbility": 145,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -297,7 +297,7 @@
             "player": {
               "age": 28,
               "condition": 91,
-              "currentAbility": 106,
+              "currentAbility": null,
               "form": 7.46,
               "id": 9,
               "injured": false,
@@ -306,7 +306,7 @@
                 "DM",
                 "MC"
               ],
-              "potentialAbility": 145,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -348,7 +348,7 @@
             "player": {
               "age": 25,
               "condition": 94,
-              "currentAbility": 120,
+              "currentAbility": null,
               "form": 6.96,
               "id": 11,
               "injured": false,
@@ -357,7 +357,7 @@
                 "MC",
                 "AMC"
               ],
-              "potentialAbility": 140,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -398,7 +398,7 @@
             "player": {
               "age": 24,
               "condition": 93,
-              "currentAbility": 127,
+              "currentAbility": null,
               "form": 7.51,
               "id": 12,
               "injured": false,
@@ -406,7 +406,7 @@
               "positions": [
                 "MC"
               ],
-              "potentialAbility": 150,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -448,7 +448,7 @@
             "player": {
               "age": 23,
               "condition": 95,
-              "currentAbility": 148,
+              "currentAbility": null,
               "form": 7.84,
               "id": 15,
               "injured": false,
@@ -457,7 +457,7 @@
                 "AML",
                 "AMR"
               ],
-              "potentialAbility": 180,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -499,7 +499,7 @@
             "player": {
               "age": 24,
               "condition": 92,
-              "currentAbility": 105,
+              "currentAbility": null,
               "form": 7.03,
               "id": 16,
               "injured": false,
@@ -507,7 +507,7 @@
               "positions": [
                 "AMR"
               ],
-              "potentialAbility": 140,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -549,7 +549,7 @@
             "player": {
               "age": 26,
               "condition": 94,
-              "currentAbility": 126,
+              "currentAbility": null,
               "form": 6.92,
               "id": 19,
               "injured": false,
@@ -557,7 +557,7 @@
               "positions": [
                 "ST"
               ],
-              "potentialAbility": 145,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -584,6 +584,7 @@
       "club": "KUTRA FC",
       "gameDate": "2026-08-01",
       "playerCount": 24,
+      "ratingsRevision": 0,
       "roles": [
         {
           "id": "keeper",
@@ -689,7 +690,7 @@
             "player": {
               "age": 27,
               "condition": 96,
-              "currentAbility": 100,
+              "currentAbility": null,
               "form": 6.83,
               "id": 1,
               "injured": false,
@@ -697,7 +698,7 @@
               "positions": [
                 "GK"
               ],
-              "potentialAbility": 115,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -740,7 +741,7 @@
             "player": {
               "age": 24,
               "condition": 92,
-              "currentAbility": 135,
+              "currentAbility": null,
               "form": 7.25,
               "id": 6,
               "injured": false,
@@ -748,7 +749,7 @@
               "positions": [
                 "DL"
               ],
-              "potentialAbility": 165,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -791,7 +792,7 @@
             "player": {
               "age": 26,
               "condition": 94,
-              "currentAbility": 114,
+              "currentAbility": null,
               "form": 6.5,
               "id": 3,
               "injured": false,
@@ -799,7 +800,7 @@
               "positions": [
                 "DC"
               ],
-              "potentialAbility": 135,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -841,7 +842,7 @@
             "player": {
               "age": 29,
               "condition": 89,
-              "currentAbility": 121,
+              "currentAbility": null,
               "form": 7.75,
               "id": 4,
               "injured": false,
@@ -849,7 +850,7 @@
               "positions": [
                 "DC"
               ],
-              "potentialAbility": 145,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -941,7 +942,7 @@
             "player": {
               "age": 24,
               "condition": 93,
-              "currentAbility": 127,
+              "currentAbility": null,
               "form": 7.51,
               "id": 12,
               "injured": false,
@@ -949,7 +950,7 @@
               "positions": [
                 "MC"
               ],
-              "potentialAbility": 150,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -991,7 +992,7 @@
             "player": {
               "age": 28,
               "condition": 91,
-              "currentAbility": 106,
+              "currentAbility": null,
               "form": 7.46,
               "id": 9,
               "injured": false,
@@ -1000,7 +1001,7 @@
                 "DM",
                 "MC"
               ],
-              "potentialAbility": 145,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -1042,7 +1043,7 @@
             "player": {
               "age": 25,
               "condition": 94,
-              "currentAbility": 120,
+              "currentAbility": null,
               "form": 6.96,
               "id": 11,
               "injured": false,
@@ -1051,7 +1052,7 @@
                 "MC",
                 "AMC"
               ],
-              "potentialAbility": 140,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -1093,7 +1094,7 @@
             "player": {
               "age": 23,
               "condition": 95,
-              "currentAbility": 148,
+              "currentAbility": null,
               "form": 7.84,
               "id": 15,
               "injured": false,
@@ -1102,7 +1103,7 @@
                 "AML",
                 "AMR"
               ],
-              "potentialAbility": 180,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -1144,7 +1145,7 @@
             "player": {
               "age": 24,
               "condition": 92,
-              "currentAbility": 105,
+              "currentAbility": null,
               "form": 7.03,
               "id": 16,
               "injured": false,
@@ -1152,7 +1153,7 @@
               "positions": [
                 "AMR"
               ],
-              "potentialAbility": 140,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -1194,7 +1195,7 @@
             "player": {
               "age": 26,
               "condition": 94,
-              "currentAbility": 126,
+              "currentAbility": null,
               "form": 6.92,
               "id": 19,
               "injured": false,
@@ -1202,7 +1203,7 @@
               "positions": [
                 "ST"
               ],
-              "potentialAbility": 145,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -1229,6 +1230,7 @@
       "club": "KUTRA FC",
       "gameDate": "2026-08-01",
       "playerCount": 24,
+      "ratingsRevision": 0,
       "roles": [
         {
           "id": "keeper",
@@ -1334,7 +1336,7 @@
             "player": {
               "age": 27,
               "condition": 96,
-              "currentAbility": 100,
+              "currentAbility": null,
               "form": 6.83,
               "id": 1,
               "injured": false,
@@ -1342,7 +1344,7 @@
               "positions": [
                 "GK"
               ],
-              "potentialAbility": 115,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -1385,7 +1387,7 @@
             "player": {
               "age": 24,
               "condition": 92,
-              "currentAbility": 135,
+              "currentAbility": null,
               "form": 7.25,
               "id": 6,
               "injured": false,
@@ -1393,7 +1395,7 @@
               "positions": [
                 "DL"
               ],
-              "potentialAbility": 165,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -1436,7 +1438,7 @@
             "player": {
               "age": 26,
               "condition": 94,
-              "currentAbility": 114,
+              "currentAbility": null,
               "form": 6.5,
               "id": 3,
               "injured": false,
@@ -1444,7 +1446,7 @@
               "positions": [
                 "DC"
               ],
-              "potentialAbility": 135,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -1486,7 +1488,7 @@
             "player": {
               "age": 29,
               "condition": 89,
-              "currentAbility": 121,
+              "currentAbility": null,
               "form": 7.75,
               "id": 4,
               "injured": false,
@@ -1494,7 +1496,7 @@
               "positions": [
                 "DC"
               ],
-              "potentialAbility": 145,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -1586,7 +1588,7 @@
             "player": {
               "age": 25,
               "condition": 94,
-              "currentAbility": 120,
+              "currentAbility": null,
               "form": 6.96,
               "id": 11,
               "injured": false,
@@ -1595,7 +1597,7 @@
                 "MC",
                 "AMC"
               ],
-              "potentialAbility": 140,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -1637,7 +1639,7 @@
             "player": {
               "age": 28,
               "condition": 91,
-              "currentAbility": 106,
+              "currentAbility": null,
               "form": 7.46,
               "id": 9,
               "injured": false,
@@ -1646,7 +1648,7 @@
                 "DM",
                 "MC"
               ],
-              "potentialAbility": 145,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -1688,7 +1690,7 @@
             "player": {
               "age": 23,
               "condition": 95,
-              "currentAbility": 148,
+              "currentAbility": null,
               "form": 7.84,
               "id": 15,
               "injured": false,
@@ -1697,7 +1699,7 @@
                 "AML",
                 "AMR"
               ],
-              "potentialAbility": 180,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -1739,7 +1741,7 @@
             "player": {
               "age": 24,
               "condition": 92,
-              "currentAbility": 105,
+              "currentAbility": null,
               "form": 7.03,
               "id": 16,
               "injured": false,
@@ -1747,7 +1749,7 @@
               "positions": [
                 "AMR"
               ],
-              "potentialAbility": 140,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -1789,7 +1791,7 @@
             "player": {
               "age": 26,
               "condition": 94,
-              "currentAbility": 126,
+              "currentAbility": null,
               "form": 6.92,
               "id": 19,
               "injured": false,
@@ -1797,7 +1799,7 @@
               "positions": [
                 "ST"
               ],
-              "potentialAbility": 145,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -1838,7 +1840,7 @@
             "player": {
               "age": 22,
               "condition": 96,
-              "currentAbility": 133,
+              "currentAbility": null,
               "form": 7.38,
               "id": 20,
               "injured": false,
@@ -1846,7 +1848,7 @@
               "positions": [
                 "ST"
               ],
-              "potentialAbility": 155,
+              "potentialAbility": null,
               "role": {
                 "coverage": 100.0,
                 "missing": [],
@@ -1872,6 +1874,7 @@
       "club": "KUTRA FC",
       "gameDate": "2026-08-01",
       "playerCount": 24,
+      "ratingsRevision": 0,
       "roles": [
         {
           "id": "keeper",
@@ -3886,9 +3889,9 @@
               "workRate": 8
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 97,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 115
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -3923,9 +3926,9 @@
               "workRate": 8
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 100,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 115
+            "potentialAbility": null
           }
         ]
       },
@@ -3968,9 +3971,9 @@
               "workRate": 12
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 104,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 125
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -4005,9 +4008,9 @@
               "workRate": 12
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 107,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 125
+            "potentialAbility": null
           }
         ]
       },
@@ -4050,9 +4053,9 @@
               "workRate": 9
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 111,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 135
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -4087,9 +4090,9 @@
               "workRate": 9
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 114,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 135
+            "potentialAbility": null
           }
         ]
       },
@@ -4132,9 +4135,9 @@
               "workRate": 11
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 118,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 145
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -4169,9 +4172,9 @@
               "workRate": 11
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 121,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 145
+            "potentialAbility": null
           }
         ]
       },
@@ -4214,9 +4217,9 @@
               "workRate": 10
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 125,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 155
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -4251,9 +4254,9 @@
               "workRate": 10
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 128,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 155
+            "potentialAbility": null
           }
         ]
       },
@@ -4296,9 +4299,9 @@
               "workRate": 14
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 132,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 165
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -4333,9 +4336,9 @@
               "workRate": 14
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 135,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 165
+            "potentialAbility": null
           }
         ]
       },
@@ -4460,9 +4463,9 @@
               "workRate": 13
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 146,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 185
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -4497,9 +4500,9 @@
               "workRate": 13
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 149,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 185
+            "potentialAbility": null
           }
         ]
       },
@@ -4542,9 +4545,9 @@
               "workRate": 16
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 103,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 145
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -4579,9 +4582,9 @@
               "workRate": 16
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 106,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 145
+            "potentialAbility": null
           }
         ]
       },
@@ -4624,9 +4627,9 @@
               "workRate": 9
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 110,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 130
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -4661,9 +4664,9 @@
               "workRate": 9
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 113,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 130
+            "potentialAbility": null
           }
         ]
       },
@@ -4706,9 +4709,9 @@
               "workRate": 15
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 117,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 140
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -4743,9 +4746,9 @@
               "workRate": 15
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 120,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 140
+            "potentialAbility": null
           }
         ]
       },
@@ -4788,9 +4791,9 @@
               "workRate": 16
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 124,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 150
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -4825,9 +4828,9 @@
               "workRate": 16
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 127,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 150
+            "potentialAbility": null
           }
         ]
       },
@@ -4870,9 +4873,9 @@
               "workRate": 15
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 131,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 160
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -4907,9 +4910,9 @@
               "workRate": 15
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 134,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 160
+            "potentialAbility": null
           }
         ]
       },
@@ -5034,9 +5037,9 @@
               "workRate": 12
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 145,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 180
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -5071,9 +5074,9 @@
               "workRate": 12
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 148,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 180
+            "potentialAbility": null
           }
         ]
       },
@@ -5116,9 +5119,9 @@
               "workRate": 10
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 102,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 140
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -5153,9 +5156,9 @@
               "workRate": 10
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 105,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 140
+            "potentialAbility": null
           }
         ]
       },
@@ -5198,9 +5201,9 @@
               "workRate": 7
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 109,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 150
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -5235,9 +5238,9 @@
               "workRate": 7
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 112,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 150
+            "potentialAbility": null
           }
         ]
       },
@@ -5280,9 +5283,9 @@
               "workRate": 7
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 116,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 135
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -5317,9 +5320,9 @@
               "workRate": 7
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 119,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 135
+            "potentialAbility": null
           }
         ]
       },
@@ -5362,9 +5365,9 @@
               "workRate": 10
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 123,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 145
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -5399,9 +5402,9 @@
               "workRate": 10
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 126,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 145
+            "potentialAbility": null
           }
         ]
       },
@@ -5444,9 +5447,9 @@
               "workRate": 11
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 130,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 155
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -5481,9 +5484,9 @@
               "workRate": 11
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 133,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 155
+            "potentialAbility": null
           }
         ]
       },
@@ -5608,9 +5611,9 @@
               "workRate": 16
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 144,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 175
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -5645,9 +5648,9 @@
               "workRate": 16
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 147,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 175
+            "potentialAbility": null
           }
         ]
       },
@@ -5690,9 +5693,9 @@
               "workRate": 14
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 101,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 135
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -5727,9 +5730,9 @@
               "workRate": 14
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 104,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 135
+            "potentialAbility": null
           }
         ]
       },
@@ -5772,9 +5775,9 @@
               "workRate": 14
             },
             "capturedAt": "2026-11-01T12:00:00Z",
-            "currentAbility": 108,
+            "currentAbility": null,
             "gameDate": "2026-07-01",
-            "potentialAbility": 145
+            "potentialAbility": null
           },
           {
             "attributes": {
@@ -5809,9 +5812,9 @@
               "workRate": 14
             },
             "capturedAt": "2026-11-06T09:00:00+03:00",
-            "currentAbility": 111,
+            "currentAbility": null,
             "gameDate": "2026-08-01",
-            "potentialAbility": 145
+            "potentialAbility": null
           }
         ]
       },
@@ -5824,7 +5827,7 @@
       {
         "age": 22,
         "condition": 97,
-        "currentAbility": 113,
+        "currentAbility": null,
         "form": 7.35,
         "id": 10,
         "injured": false,
@@ -5832,7 +5835,7 @@
         "positions": [
           "DM"
         ],
-        "potentialAbility": 130,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -5851,7 +5854,7 @@
       {
         "age": 20,
         "condition": 96,
-        "currentAbility": 119,
+        "currentAbility": null,
         "form": 6.47,
         "id": 18,
         "injured": false,
@@ -5860,7 +5863,7 @@
           "AMR",
           "AMC"
         ],
-        "potentialAbility": 135,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -5877,7 +5880,7 @@
       {
         "age": 24,
         "condition": 92,
-        "currentAbility": 135,
+        "currentAbility": null,
         "form": 7.25,
         "id": 6,
         "injured": false,
@@ -5885,7 +5888,7 @@
         "positions": [
           "DL"
         ],
-        "potentialAbility": 165,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -5906,7 +5909,7 @@
       {
         "age": 21,
         "condition": 98,
-        "currentAbility": 128,
+        "currentAbility": null,
         "form": 6.66,
         "id": 5,
         "injured": false,
@@ -5915,7 +5918,7 @@
           "DC",
           "DM"
         ],
-        "potentialAbility": 155,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -5933,7 +5936,7 @@
       {
         "age": 23,
         "condition": 95,
-        "currentAbility": 148,
+        "currentAbility": null,
         "form": 7.84,
         "id": 15,
         "injured": false,
@@ -5942,7 +5945,7 @@
           "AML",
           "AMR"
         ],
-        "potentialAbility": 180,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -5962,7 +5965,7 @@
       {
         "age": 19,
         "condition": 100,
-        "currentAbility": 134,
+        "currentAbility": null,
         "form": null,
         "id": 13,
         "injured": false,
@@ -5970,7 +5973,7 @@
         "positions": [
           "MC"
         ],
-        "potentialAbility": 160,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -5986,7 +5989,7 @@
       {
         "age": 29,
         "condition": 89,
-        "currentAbility": 121,
+        "currentAbility": null,
         "form": 7.75,
         "id": 4,
         "injured": false,
@@ -5994,7 +5997,7 @@
         "positions": [
           "DC"
         ],
-        "potentialAbility": 145,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -6014,7 +6017,7 @@
       {
         "age": 28,
         "condition": 79,
-        "currentAbility": 104,
+        "currentAbility": null,
         "form": 6.99,
         "id": 23,
         "injured": true,
@@ -6023,7 +6026,7 @@
           "DC",
           "DR"
         ],
-        "potentialAbility": 135,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -6069,7 +6072,7 @@
       {
         "age": 27,
         "condition": 96,
-        "currentAbility": 100,
+        "currentAbility": null,
         "form": 6.83,
         "id": 1,
         "injured": false,
@@ -6077,7 +6080,7 @@
         "positions": [
           "GK"
         ],
-        "potentialAbility": 115,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -6097,7 +6100,7 @@
       {
         "age": 26,
         "condition": 94,
-        "currentAbility": 126,
+        "currentAbility": null,
         "form": 6.92,
         "id": 19,
         "injured": false,
@@ -6105,7 +6108,7 @@
         "positions": [
           "ST"
         ],
-        "potentialAbility": 145,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -6125,7 +6128,7 @@
       {
         "age": 20,
         "condition": 100,
-        "currentAbility": 107,
+        "currentAbility": null,
         "form": null,
         "id": 2,
         "injured": false,
@@ -6133,7 +6136,7 @@
         "positions": [
           "GK"
         ],
-        "potentialAbility": 125,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -6149,7 +6152,7 @@
       {
         "age": 24,
         "condition": 93,
-        "currentAbility": 127,
+        "currentAbility": null,
         "form": 7.51,
         "id": 12,
         "injured": false,
@@ -6157,7 +6160,7 @@
         "positions": [
           "MC"
         ],
-        "potentialAbility": 150,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -6206,7 +6209,7 @@
       {
         "age": 20,
         "condition": 99,
-        "currentAbility": 149,
+        "currentAbility": null,
         "form": 7.78,
         "id": 8,
         "injured": false,
@@ -6215,7 +6218,7 @@
           "DL",
           "DR"
         ],
-        "potentialAbility": 185,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -6232,7 +6235,7 @@
       {
         "age": 25,
         "condition": 94,
-        "currentAbility": 120,
+        "currentAbility": null,
         "form": 6.96,
         "id": 11,
         "injured": false,
@@ -6241,7 +6244,7 @@
           "MC",
           "AMC"
         ],
-        "potentialAbility": 140,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -6261,7 +6264,7 @@
       {
         "age": 26,
         "condition": 94,
-        "currentAbility": 114,
+        "currentAbility": null,
         "form": 6.5,
         "id": 3,
         "injured": false,
@@ -6269,7 +6272,7 @@
         "positions": [
           "DC"
         ],
-        "potentialAbility": 135,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -6289,7 +6292,7 @@
       {
         "age": 21,
         "condition": 98,
-        "currentAbility": 112,
+        "currentAbility": null,
         "form": 7.43,
         "id": 17,
         "injured": false,
@@ -6297,7 +6300,7 @@
         "positions": [
           "AML"
         ],
-        "potentialAbility": 150,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -6316,7 +6319,7 @@
       {
         "age": 28,
         "condition": 91,
-        "currentAbility": 106,
+        "currentAbility": null,
         "form": 7.46,
         "id": 9,
         "injured": false,
@@ -6325,7 +6328,7 @@
           "DM",
           "MC"
         ],
-        "potentialAbility": 145,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -6345,7 +6348,7 @@
       {
         "age": 24,
         "condition": 92,
-        "currentAbility": 105,
+        "currentAbility": null,
         "form": 7.03,
         "id": 16,
         "injured": false,
@@ -6353,7 +6356,7 @@
         "positions": [
           "AMR"
         ],
-        "potentialAbility": 140,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -6397,7 +6400,7 @@
       {
         "age": 22,
         "condition": 96,
-        "currentAbility": 133,
+        "currentAbility": null,
         "form": 7.38,
         "id": 20,
         "injured": false,
@@ -6405,7 +6408,7 @@
         "positions": [
           "ST"
         ],
-        "potentialAbility": 155,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -6424,7 +6427,7 @@
       {
         "age": 25,
         "condition": 88,
-        "currentAbility": 147,
+        "currentAbility": null,
         "form": 6.95,
         "id": 22,
         "injured": false,
@@ -6433,7 +6436,7 @@
           "AMC",
           "MC"
         ],
-        "potentialAbility": 175,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
@@ -6453,7 +6456,7 @@
       {
         "age": 31,
         "condition": 84,
-        "currentAbility": 111,
+        "currentAbility": null,
         "form": 7.56,
         "id": 24,
         "injured": true,
@@ -6461,7 +6464,7 @@
         "positions": [
           "DL"
         ],
-        "potentialAbility": 145,
+        "potentialAbility": null,
         "role": {
           "coverage": 100.0,
           "missing": [],
