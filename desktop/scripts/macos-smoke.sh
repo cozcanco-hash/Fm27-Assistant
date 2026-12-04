@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# Requires an explicit desktop-debug build. --desktop makes a production-only
+# executable fail closed instead of starting its normal FM launcher path.
+# Do not execute during the user's deferred-test development phase.
 if [[ "$(uname -s)" != Darwin ]]; then
   echo 'This test needs macOS.' >&2
   exit 1
@@ -12,7 +15,7 @@ mkdir -p target/smoke-data
 report="$PWD/target/native-smoke.json"
 rm -f "$report"
 FM27_DATA_DIR="$PWD/target/smoke-data" FM27_SMOKE_REPORT="$report" FM27_SMOKE_EXIT=1 \
-  PATH=/usr/bin:/bin:/usr/sbin:/sbin "$binary" > target/native-smoke.log 2>&1 &
+  PATH=/usr/bin:/bin:/usr/sbin:/sbin "$binary" --desktop > target/native-smoke.log 2>&1 &
 app_pid=$!
 cleanup() {
   kill "$app_pid" 2>/dev/null || true

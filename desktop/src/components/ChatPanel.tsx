@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, CircleStop, LoaderCircle, MessageSquare, Plug, Send, Sparkles } from 'lucide-react';
 import { api, native } from '../api';
 import type { Conversation, CodexStatus, Source } from '../types';
+import { sourceLabels } from '../source';
 
 const suggestions = ['Bu kadro için hangi dizilişi önerirsin?', 'İlk 11’de hangi rol eşleşmelerini geliştirebiliriz?', 'Rotasyonda kimi değerlendirmeliyim?'];
 
@@ -89,7 +90,7 @@ export default function ChatPanel({ source, revision, onBusyChange }: { source: 
     </div>
     {status && !ready && native ? <div className="login-notice"><p>Resmi Codex CLI Mac’inde kurulu olmalı. Giriş ve abonelik sınırlarını Codex yönetir.</p><button className="button primary" onClick={login} disabled={connecting || loginPending}>{loginPending ? <LoaderCircle className="spin" size={16} /> : <Plug size={16} />}{loginPending ? 'Tarayıcıdaki giriş bekleniyor…' : 'ChatGPT ile giriş yap'}</button></div> : null}
     <div className="chat-messages" aria-label="Konuşma">
-      {messages.length === 0 && !busy ? <div className="chat-welcome"><div className="welcome-orbit"><MessageSquare size={32} /></div><h3>İyi bir taktik, iyi bir soruyla başlar.</h3><p>{source === 'demo' ? 'Kurgusal kadronun güçlü yanlarını keşfet. Oyun sahibi olman gerekmiyor.' : 'İçe aktardığın kadroyu, rol uyumunu ve diziliş seçeneklerini birlikte değerlendir.'}</p><div className="prompt-suggestions">{suggestions.map(s => <button key={s} onClick={() => { setInput(s); textarea.current?.focus(); }}>{s}<ArrowUpRight size={16} /></button>)}</div></div> : null}
+      {messages.length === 0 && !busy ? <div className="chat-welcome"><div className="welcome-orbit"><MessageSquare size={32} /></div><h3>İyi bir taktik, iyi bir soruyla başlar.</h3><p>{sourceLabels[source].chatWelcome}</p><div className="prompt-suggestions">{suggestions.map(s => <button key={s} onClick={() => { setInput(s); textarea.current?.focus(); }}>{s}<ArrowUpRight size={16} /></button>)}</div></div> : null}
       {messages.map(m => <article key={m.id} className={`chat-message ${m.role}`}><span className="message-avatar">{m.role === 'assistant' ? <Sparkles size={15} /> : 'C'}</span><div><span className="message-author">{m.role === 'assistant' ? 'Taktik asistanı' : `Sen · ${m.client === 'game' ? 'oyun' : 'masaüstü'}`}</span><p>{m.state === 'pending' ? live || <span className="thinking"><LoaderCircle className="spin" size={15} />Kadron değerlendiriliyor…</span> : m.text}</p>{m.state === 'failed' || m.state === 'interrupted' ? <small className="inline-error">Yanıt tamamlanmadı.</small> : null}</div></article>)}
       <div ref={bottom} />
     </div>

@@ -1,0 +1,32 @@
+[package]
+name = "fm27-native"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+# Historical AppKit/WebKit panel, explicitly excluded from production builds.
+legacy-overlay = []
+
+[lib]
+crate-type = ["cdylib"]
+
+[[bin]]
+name = "fm27-native-host"
+path = "src/main.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+getrandom = "0.3"
+sha2 = "0.10"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[dev-dependencies]
+fm27-core = { path = "../fm27-core" }
+
+[build-dependencies]
+cc = "=1.11.0"
+

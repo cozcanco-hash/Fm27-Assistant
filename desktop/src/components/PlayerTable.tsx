@@ -1,6 +1,6 @@
 import { ArrowUpRight, Bookmark, ChevronLeft, ChevronRight, Search, SlidersHorizontal } from 'lucide-react';
 import { native } from '../api';
-import { initials, POSITION_LABELS, scoreText } from '../types';
+import { ageText, conditionText, initials, POSITION_LABELS, scoreText } from '../types';
 import type { PlayerPage, Position } from '../types';
 
 interface Props { page: PlayerPage | null; search: string; position: string; onSearch: (s: string) => void; onPosition: (s: string) => void; onPlayer: (id: number) => void; onPage: (offset: number) => void; loading: boolean; compact?: boolean; compared: number[]; onCompare: (id: number) => void; shortlisted: number[]; onShortlist: (id: number) => void; listBusy: boolean }
@@ -13,11 +13,11 @@ export default function PlayerTable({ page, search, position, onSearch, onPositi
     </div>
     <div className="table-scroll" aria-busy={loading}>
       <table><thead><tr>{!compact ? <th>SEÇ</th> : null}<th>OYUNCU</th><th>ROL / MEVKİ</th><th className="numeric">KOND.</th><th className="numeric">FORM</th><th className="numeric">UYUM</th><th>TAKİP</th><th><span className="sr-only">Ayrıntı</span></th></tr></thead>
-        <tbody>{page?.players.slice(0, compact ? 7 : 30).map(p => <tr key={p.id} className={p.injured ? 'injured-row' : ''}>
+        <tbody>{page?.players.slice(0, compact ? 7 : 30).map(p => <tr key={p.id} className={p.injured === true ? 'injured-row' : ''}>
           {!compact ? <td><input type="checkbox" aria-label={`${p.name} karşılaştır`} checked={compared.includes(p.id)} disabled={!compared.includes(p.id) && compared.length >= 3} onChange={() => onCompare(p.id)} /></td> : null}
-          <td><button className="player-name-button" onClick={() => onPlayer(p.id)}><span className={`avatar avatar-${p.id % 5}`}>{initials(p.name)}</span><span><strong>{p.name}</strong><small>{p.age} yaş {p.injured ? '· Sakat' : ''}</small></span></button></td>
+          <td><button className="player-name-button" onClick={() => onPlayer(p.id)}><span className={`avatar avatar-${p.id % 5}`}>{initials(p.name)}</span><span><strong>{p.name}</strong><small>{ageText(p.age)}{p.injured == null ? ' · Sakatlık: Bilinmiyor' : p.injured ? ' · Sakat' : ''}</small></span></button></td>
           <td><span className="role-name">{p.role?.roleName ?? 'Veri eksik'}</span><small className="muted position-list">{p.positions.map((pos: Position) => POSITION_LABELS[pos]).join(' / ')}</small></td>
-          <td className="numeric"><span className={`condition-value ${p.condition < 80 ? 'amber' : ''}`}>{p.condition}%</span><span className="condition-track"><span style={{ width: `${p.condition}%` }} /></span></td>
+          <td className="numeric"><span className={`condition-value ${p.condition != null && p.condition < 80 ? 'amber' : ''}`}>{conditionText(p.condition)}</span>{p.condition != null ? <span className="condition-track"><span style={{ width: `${p.condition}%` }} /></span> : null}</td>
           <td className="numeric"><span className={`form-pill ${p.form != null && p.form >= 7.2 ? 'strong-form' : ''}`}>{p.form?.toFixed(2) ?? '—'}</span></td>
           <td className="numeric"><strong className={`fit-score ${(p.role?.score ?? 0) >= 80 ? 'lime' : ''}`}>{scoreText(p.role?.score)}</strong></td>
           <td><button className={`icon-button ${shortlisted.includes(p.id) ? 'is-saved' : ''}`} aria-label={`${p.name} ${shortlisted.includes(p.id) ? 'listeden çıkar' : 'listeye ekle'}`} aria-pressed={shortlisted.includes(p.id)} disabled={!native || listBusy} onClick={() => onShortlist(p.id)}><Bookmark size={15} fill={shortlisted.includes(p.id) ? 'currentColor' : 'none'} /></button></td>

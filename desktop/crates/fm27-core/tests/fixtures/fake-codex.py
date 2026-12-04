@@ -18,13 +18,16 @@ for line in sys.stdin:
     elif method == "account/read":
         send({"id": message["id"], "result": {"account": {"type": "chatgpt", "planType": "pro"}}})
     elif method == "thread/start":
-        assert params["sandbox"] == "read-only"
+        assert params["permissions"] == "fm27_tactical" and "sandbox" not in params
+        profile = params["config"]["permissions"]["fm27_tactical"]
+        assert profile["filesystem"][":root"] == "deny"
+        assert profile["filesystem"][":workspace_roots"] == "read"
+        assert profile["network"]["enabled"] is False
         assert params["approvalPolicy"] == "never"
         assert params["ephemeral"] is True
-        send({"id": message["id"], "result": {"thread": {"id": "thread-1"}}})
+        send({"id": message["id"], "result": {"thread": {"id": "thread-1"}, "activePermissionProfile":{"id":"fm27_tactical"}, "sandbox":{"type":"readOnly","networkAccess":False}, "runtimeWorkspaceRoots":[params["cwd"]]}})
     elif method == "turn/start":
-        assert params["sandboxPolicy"]["type"] == "readOnly"
-        assert params["sandboxPolicy"]["access"]["type"] == "restricted"
+        assert params["permissions"] == "fm27_tactical" and "sandboxPolicy" not in params
         assert "Demo" in params["input"][0]["text"]
         send({"id": message["id"], "result": {"turn": {"id": "turn-1", "status": "inProgress"}}})
         if mode == "failed":

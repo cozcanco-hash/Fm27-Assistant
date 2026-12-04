@@ -1,0 +1,1644 @@
+{
+  "schemaVersion": 1,
+  "nativeImageSha256": "180ec7c132b60f7e4129aee1a3f6e4aaf86f72b3b7ff3fb3a685bdb26e2dff6c",
+  "sourceCatalogueSha256": "b8b1ed31e7fe00a935a7d2c4d64ec6b8d18dc8a6e8bd72a8ecea3cf7eb34a9ef",
+  "positions": [
+    {
+      "key": "GK",
+      "header": 1,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "9007199254745089",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "7",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "DR",
+      "header": 4,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "40532396646334476",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "3584",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "DCR",
+      "header": 2097168,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "553664514",
+            "defenders": [
+              [
+                0,
+                2
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          },
+          {
+            "roleMask": "20266198876831746",
+            "defenders": [
+              [
+                3,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "56",
+            "defenders": [
+              [
+                0,
+                2
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          },
+          {
+            "roleMask": "504",
+            "defenders": [
+              [
+                3,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "DC",
+      "header": 16,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "553664514",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "56",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "DCL",
+      "header": 1048592,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "553664514",
+            "defenders": [
+              [
+                0,
+                2
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          },
+          {
+            "roleMask": "20266198876831746",
+            "defenders": [
+              [
+                3,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "56",
+            "defenders": [
+              [
+                0,
+                2
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          },
+          {
+            "roleMask": "504",
+            "defenders": [
+              [
+                3,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "DL",
+      "header": 8,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "40532396646334476",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "3584",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "WBR",
+      "header": 32,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "36046664082915336",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "28672",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "DMR",
+      "header": 2097280,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "70403104014352",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "1015808",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                11
+              ]
+            ]
+          },
+          {
+            "roleMask": "884736",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "DM",
+      "header": 128,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "34359771152",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "491520",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                11
+              ]
+            ]
+          },
+          {
+            "roleMask": "360448",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "DML",
+      "header": 1048704,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "70403104014352",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "1015808",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                11
+              ]
+            ]
+          },
+          {
+            "roleMask": "884736",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "WBL",
+      "header": 64,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "36046664082915336",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "28672",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "MR",
+      "header": 256,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "571746046443712",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "240518168576",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "MCR",
+      "header": 2098176,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "216454257090626080",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "940572672",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "MC",
+      "header": 1024,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "216172782113915424",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "403701760",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "MCL",
+      "header": 1049600,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "216454257090626080",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "940572672",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "ML",
+      "header": 512,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "571746046443712",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "240518168576",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "AMR",
+      "header": 2048,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "606930552750208",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "4123168604160",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "AMCR",
+      "header": 2105344,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "72059797356282368",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "16106127360",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "AMC",
+      "header": 8192,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "72059797356282368",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "7516192768",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "AMCL",
+      "header": 1056768,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "72059797356282368",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "16106127360",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "AML",
+      "header": 4096,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "606930552750208",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "4123168604160",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "FR",
+      "header": 32768,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "606930552750208",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "4123168604160",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "FCR",
+      "header": 2113536,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "1101659900928",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "65970697666560",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "FC",
+      "header": 16384,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "1101659900928",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "30786325577728",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "FCL",
+      "header": 1064960,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "1101659900928",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "65970697666560",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "FL",
+      "header": 65536,
+      "rules": {
+        "inPossession": [
+          {
+            "roleMask": "606930552750208",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ],
+        "outOfPossession": [
+          {
+            "roleMask": "4123168604160",
+            "defenders": [
+              [
+                0,
+                11
+              ]
+            ],
+            "defensiveMidfielders": [
+              [
+                0,
+                11
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "roles": {
+    "inPossession": [
+      {
+        "key": "Goalkeeper",
+        "bit": "1",
+        "selected": "2097153",
+        "duty": "defend"
+      },
+      {
+        "key": "Central Defender",
+        "bit": "2",
+        "selected": "2097154",
+        "duty": "defend"
+      },
+      {
+        "key": "Full-Back",
+        "bit": "4",
+        "selected": "4194308",
+        "duty": "support"
+      },
+      {
+        "key": "Wing-Back",
+        "bit": "8",
+        "selected": "4194312",
+        "duty": "support"
+      },
+      {
+        "key": "Defensive Midfielder",
+        "bit": "16",
+        "selected": "2097168",
+        "duty": "defend"
+      },
+      {
+        "key": "Central Midfielder",
+        "bit": "32",
+        "selected": "4194336",
+        "duty": "support"
+      },
+      {
+        "key": "Wide Midfielder",
+        "bit": "64",
+        "selected": "4194368",
+        "duty": "support"
+      },
+      {
+        "key": "Winger",
+        "bit": "128",
+        "selected": "4194432",
+        "duty": "support"
+      },
+      {
+        "key": "Attacking Midfielder",
+        "bit": "512",
+        "selected": "8389120",
+        "duty": "attack"
+      },
+      {
+        "key": "Deep-Lying Forward",
+        "bit": "1024",
+        "selected": "8389632",
+        "duty": "attack"
+      },
+      {
+        "key": "Centre Forward",
+        "bit": "2048",
+        "selected": "8390656",
+        "duty": "attack"
+      },
+      {
+        "key": "Ball-Playing Goalkeeper",
+        "bit": "4096",
+        "selected": "4198400",
+        "duty": "support"
+      },
+      {
+        "key": "Libero",
+        "bit": "16384",
+        "selected": "2113536",
+        "duty": "defend"
+      },
+      {
+        "key": "Deep-Lying Playmaker",
+        "bit": "32768",
+        "selected": "4227072",
+        "duty": "support"
+      },
+      {
+        "key": "Box-to-Box Midfielder",
+        "bit": "65536",
+        "selected": "4259840",
+        "duty": "support"
+      },
+      {
+        "key": "Advanced Playmaker",
+        "bit": "131072",
+        "selected": "8519680",
+        "duty": "attack"
+      },
+      {
+        "key": "Target Forward",
+        "bit": "262144",
+        "selected": "8650752",
+        "duty": "attack"
+      },
+      {
+        "key": "Poacher",
+        "bit": "524288",
+        "selected": "8912896",
+        "duty": "attack"
+      },
+      {
+        "key": "Ball-Playing Centre-Back",
+        "bit": "16777216",
+        "selected": "18874368",
+        "duty": "defend"
+      },
+      {
+        "key": "Inside Forward",
+        "bit": "134217728",
+        "selected": "142606336",
+        "duty": "attack"
+      },
+      {
+        "key": "No-Nonsense Centre-Back",
+        "bit": "536870912",
+        "selected": "538968064",
+        "duty": "defend"
+      },
+      {
+        "key": "Channel Forward",
+        "bit": "2147483648",
+        "selected": "2155872256",
+        "duty": "attack"
+      },
+      {
+        "key": "Trequartista",
+        "bit": "4294967296",
+        "selected": "4303355904",
+        "duty": "attack"
+      },
+      {
+        "key": "Half-Back",
+        "bit": "34359738368",
+        "selected": "34361835520",
+        "duty": "defend"
+      },
+      {
+        "key": "Advanced Wing-Back",
+        "bit": "274877906944",
+        "selected": "274886295552",
+        "duty": "attack"
+      },
+      {
+        "key": "False Nine",
+        "bit": "1099511627776",
+        "selected": "1099520016384",
+        "duty": "attack"
+      },
+      {
+        "key": "Shadow Striker",
+        "bit": "2199023255552",
+        "selected": "2199031644160",
+        "duty": "attack"
+      },
+      {
+        "key": "Wide Playmaker",
+        "bit": "8796093022208",
+        "selected": "8796097216512",
+        "duty": "support"
+      },
+      {
+        "key": "Inverted Wing-Back",
+        "bit": "17592186044416",
+        "selected": "17592188141568",
+        "duty": "defend"
+      },
+      {
+        "key": "Wide Forward",
+        "bit": "35184372088832",
+        "selected": "35184380477440",
+        "duty": "attack"
+      },
+      {
+        "key": "Box-to-Box Playmaker",
+        "bit": "70368744177664",
+        "selected": "70368748371968",
+        "duty": "support"
+      },
+      {
+        "key": "Wide Central Midfielder",
+        "bit": "281474976710656",
+        "selected": "281474980904960",
+        "duty": "support"
+      },
+      {
+        "key": "Inverted Winger",
+        "bit": "562949953421312",
+        "selected": "562949957615616",
+        "duty": "support"
+      },
+      {
+        "key": "Wide Centre-Back",
+        "bit": "2251799813685248",
+        "selected": "2251799815782400",
+        "duty": "defend"
+      },
+      {
+        "key": "Inverted Full-Back",
+        "bit": "4503599627370496",
+        "selected": "4503599629467648",
+        "duty": "defend"
+      },
+      {
+        "key": "No-Nonsense Goalkeeper",
+        "bit": "9007199254740992",
+        "selected": "9007199256838144",
+        "duty": "defend"
+      },
+      {
+        "key": "Overlapping Centre-Back",
+        "bit": "18014398509481984",
+        "selected": "18014398517870592",
+        "duty": "attack"
+      },
+      {
+        "key": "Playmaking Wing-Back",
+        "bit": "36028797018963968",
+        "selected": "36028797023158272",
+        "duty": "support"
+      },
+      {
+        "key": "Channel Midfielder",
+        "bit": "72057594037927936",
+        "selected": "72057594046316544",
+        "duty": "attack"
+      },
+      {
+        "key": "Midfield Playmaker",
+        "bit": "144115188075855872",
+        "selected": "144115188080050176",
+        "duty": "support"
+      }
+    ],
+    "outOfPossession": [
+      {
+        "key": "Goalkeeper",
+        "bit": "1",
+        "selected": "4194305",
+        "duty": "support"
+      },
+      {
+        "key": "Sweeper Keeper",
+        "bit": "2",
+        "selected": "8388610",
+        "duty": "attack"
+      },
+      {
+        "key": "Line Keeper",
+        "bit": "4",
+        "selected": "2097156",
+        "duty": "defend"
+      },
+      {
+        "key": "Centre-Back",
+        "bit": "8",
+        "selected": "2097160",
+        "duty": "defend"
+      },
+      {
+        "key": "Stopping Centre-Back",
+        "bit": "16",
+        "selected": "2097168",
+        "duty": "defend"
+      },
+      {
+        "key": "Covering Centre-Back",
+        "bit": "32",
+        "selected": "2097184",
+        "duty": "defend"
+      },
+      {
+        "key": "Wide Centre-Back",
+        "bit": "64",
+        "selected": "2097216",
+        "duty": "defend"
+      },
+      {
+        "key": "Stopping Wide Centre-Back",
+        "bit": "128",
+        "selected": "2097280",
+        "duty": "defend"
+      },
+      {
+        "key": "Covering Wide Centre-Back",
+        "bit": "256",
+        "selected": "2097408",
+        "duty": "defend"
+      },
+      {
+        "key": "Full-Back",
+        "bit": "512",
+        "selected": "2097664",
+        "duty": "defend"
+      },
+      {
+        "key": "Pressing Full-Back",
+        "bit": "1024",
+        "selected": "4195328",
+        "duty": "support"
+      },
+      {
+        "key": "Holding Full-Back",
+        "bit": "2048",
+        "selected": "2099200",
+        "duty": "defend"
+      },
+      {
+        "key": "Wing-Back",
+        "bit": "4096",
+        "selected": "2101248",
+        "duty": "defend"
+      },
+      {
+        "key": "Pressing Wing-Back",
+        "bit": "8192",
+        "selected": "4202496",
+        "duty": "support"
+      },
+      {
+        "key": "Holding Wing-Back",
+        "bit": "16384",
+        "selected": "2113536",
+        "duty": "defend"
+      },
+      {
+        "key": "Defensive Midfielder",
+        "bit": "32768",
+        "selected": "2129920",
+        "duty": "defend"
+      },
+      {
+        "key": "Dropping Defensive Midfielder",
+        "bit": "65536",
+        "selected": "2162688",
+        "duty": "defend"
+      },
+      {
+        "key": "Pressing Defensive Midfielder",
+        "bit": "131072",
+        "selected": "4325376",
+        "duty": "support"
+      },
+      {
+        "key": "Screening Defensive Midfielder",
+        "bit": "262144",
+        "selected": "2359296",
+        "duty": "defend"
+      },
+      {
+        "key": "Wide-Cover Defensive Midfielder",
+        "bit": "524288",
+        "selected": "2621440",
+        "duty": "defend"
+      },
+      {
+        "key": "Central Midfielder",
+        "bit": "1048576",
+        "selected": "5242880",
+        "duty": "support"
+      },
+      {
+        "key": "Pressing Central Midfielder",
+        "bit": "134217728",
+        "selected": "142606336",
+        "duty": "attack"
+      },
+      {
+        "key": "Screening Central Midfielder",
+        "bit": "268435456",
+        "selected": "270532608",
+        "duty": "defend"
+      },
+      {
+        "key": "Wide-Cover Central Midfielder",
+        "bit": "536870912",
+        "selected": "541065216",
+        "duty": "support"
+      },
+      {
+        "key": "Attacking Midfielder",
+        "bit": "1073741824",
+        "selected": "1077936128",
+        "duty": "support"
+      },
+      {
+        "key": "Tracking Attacking Midfielder",
+        "bit": "2147483648",
+        "selected": "2149580800",
+        "duty": "defend"
+      },
+      {
+        "key": "Central Outlet Midfielder",
+        "bit": "4294967296",
+        "selected": "4303355904",
+        "duty": "attack"
+      },
+      {
+        "key": "Splitting Attacking Midfielder",
+        "bit": "8589934592",
+        "selected": "8598323200",
+        "duty": "attack"
+      },
+      {
+        "key": "Wide Midfielder",
+        "bit": "34359738368",
+        "selected": "34363932672",
+        "duty": "support"
+      },
+      {
+        "key": "Tracking Wide Midfielder",
+        "bit": "68719476736",
+        "selected": "68721573888",
+        "duty": "defend"
+      },
+      {
+        "key": "Wide Outlet Midfielder",
+        "bit": "137438953472",
+        "selected": "137447342080",
+        "duty": "attack"
+      },
+      {
+        "key": "Winger",
+        "bit": "274877906944",
+        "selected": "274882101248",
+        "duty": "support"
+      },
+      {
+        "key": "Tracking Winger",
+        "bit": "549755813888",
+        "selected": "549757911040",
+        "duty": "defend"
+      },
+      {
+        "key": "Inverting Outlet Winger",
+        "bit": "1099511627776",
+        "selected": "1099520016384",
+        "duty": "attack"
+      },
+      {
+        "key": "Wide Outlet Winger",
+        "bit": "2199023255552",
+        "selected": "2199031644160",
+        "duty": "attack"
+      },
+      {
+        "key": "Centre Forward",
+        "bit": "4398046511104",
+        "selected": "4398050705408",
+        "duty": "support"
+      },
+      {
+        "key": "Tracking Centre Forward",
+        "bit": "8796093022208",
+        "selected": "8796095119360",
+        "duty": "defend"
+      },
+      {
+        "key": "Central Outlet Centre Forward",
+        "bit": "17592186044416",
+        "selected": "17592194433024",
+        "duty": "attack"
+      },
+      {
+        "key": "Splitting Outlet Centre Forward",
+        "bit": "35184372088832",
+        "selected": "35184380477440",
+        "duty": "attack"
+      }
+    ]
+  }
+}

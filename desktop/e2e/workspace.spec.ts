@@ -40,7 +40,7 @@ test('browser preview never invents an AI response or live game connection', asy
   await expect(page.getByRole('button', { name: 'Bağlantıyı kontrol et' })).toBeDisabled();
   await page.getByRole('button', { name: 'Veri & bağlantı', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Verinin kaynağını bil.' })).toBeVisible();
-  await expect(page.getByText('Henüz eklenmedi', { exact: true })).toBeVisible();
+  await expect(page.getByText('Bağlantı durumu doğrulanmadı', { exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });
 

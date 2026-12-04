@@ -11,7 +11,13 @@ The interface stays Turkish; source identifiers, commits and developer documenta
 | Role fit and comparison | Role fit already implemented | Existing calculation preserved; compare up to three players in one chosen role |
 | Shortlists and development | Three roster backups, without a tracking interface | Named persistent lists, unavailable members and history across game dates |
 
-This extends the existing app-specific JSON importer. Direct `.fm`/`.fmf` parsing and live FM27 access remain unimplemented. Demo data and browser history are fictional. Actual-game compatibility still needs an import adapter and game validation.
+This extends the app-specific JSON importer. The pinned Steam macOS ARM64
+build now has an authenticated live first-team adapter with SIP enabled; see
+[LIVE-GAME.md](LIVE-GAME.md) for the supported build and actual-game evidence.
+Direct `.fm`/`.fmf` parsing remains unimplemented. Demo data and browser history
+are fictional. A live snapshot contains only values admitted by that adapter;
+missing CA/PA, hidden fields and career identity stay unknown. File imports
+cannot claim live provenance.
 
 ## Backward-compatible JSON additions
 

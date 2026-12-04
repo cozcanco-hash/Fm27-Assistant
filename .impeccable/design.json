@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-08T14:45:35.590430+00:00",
+  "title": "Design System: FM Assistant",
+  "extensions": {
+    "typographyMeta": {
+      "body": {
+        "displayName": "Native game text",
+        "purpose": "Inherit the game font; browser prototype uses a system fallback."
+      }
+    },
+    "motion": [
+      {
+        "name": "native-feedback",
+        "value": "game USS",
+        "purpose": "Native hover and focus border colors are deliberately not set inline."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "preview-compact",
+        "value": "1080px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Load Game",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one current-team capture action. HTML is a design sample; it does not call the game.",
+      "html": "<button class=\"ds-primary\">Load Game</button>",
+      "css": ".ds-primary{background:#a438c2;color:#f1f3fa;padding:8px 14px;min-height:38px;border:1px solid #9297a5;border-radius:6px;font:14px Arial}.ds-primary:hover{border-color:#d58de9}.ds-primary:focus-visible{outline:2px solid #d58de9;outline-offset:3px}"
+    },
+    {
+      "name": "Workspace navigation",
+      "kind": "nav",
+      "description": "Seven primary destinations, vertical only.",
+      "html": "<nav class=\"ds-rail\"><button aria-current=\"page\">Ana sayfa</button><button>Kadro</button><button>Taktik atölyesi</button></nav>",
+      "css": ".ds-rail{width:220px;background:#171c2d;padding:12px;display:flex;flex-direction:column;gap:4px}.ds-rail button{background:#171c2d;color:#b6bfd3;text-align:left;padding:12px 14px;border:1px solid transparent;border-radius:6px}.ds-rail button[aria-current]{background:#382442;color:#f1f3fa;border-bottom:2px solid #a438c2}.ds-rail button:hover,.ds-rail button:focus-visible{border-color:#d58de9}"
+    },
+    {
+      "name": "Chat composer",
+      "kind": "input",
+      "description": "A labeled multiline message with the currently selected request type.",
+      "html": "<label class=\"ds-composer\">Mesajın<textarea placeholder=\"Takımın hakkında bir soru yaz…\"></textarea></label>",
+      "css": ".ds-composer{font:12px Arial;color:#b6bfd3;display:flex;flex-direction:column;gap:6px}.ds-composer textarea{background:#1d2438;color:#f1f3fa;min-height:78px;padding:12px;border:1px solid #38425b;border-radius:6px;font:14px Arial}.ds-composer textarea:focus-visible{outline:2px solid #d58de9;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The management desk inside FM",
+    "overview": "Readable native game pages with one primary action and truthful data states.",
+    "keyCharacteristics": [
+      "Compact rail",
+      "Navy game surfaces",
+      "Explicit tactic workflow"
+    ],
+    "rules": [
+      {
+        "name": "One workspace",
+        "body": "Keep all shipped product UI in the game content host.",
+        "section": "layout"
+      }
+    ],
+    "dos": [
+      "Retain policy and snapshot validation.",
+      "Keep Help reachable before capture."
+    ],
+    "donts": [
+      "Do not present browser screenshots as native runtime evidence.",
+      "Do not show internal payloads as conversation."
+    ]
+  }
+}

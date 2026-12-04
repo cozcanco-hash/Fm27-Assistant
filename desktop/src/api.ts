@@ -1,11 +1,27 @@
 import { invoke, isTauri } from '@tauri-apps/api/core';
-import type { Conversation, GameLinkStatus, CodexStatus, Dashboard, Formation, PlayerDetail, PlayerHistory, PlayerPage, PlayerQuery, Shortlist } from './types';
+import type { Conversation, GameLinkStatus, LiveGameStatus, CodexStatus, Dashboard, Formation, PlayerDetail, PlayerHistory, PlayerPage, PlayerQuery, Shortlist, GameEditEntry, GameEditPreview, GameEditRequest, GameEditField } from './types';
 
 export const native = isTauri();
 const fixture = () => import('../fixtures/preview-state.json');
 let previewFormation: Formation = '433dm';
 
 export const api = {
+  async inspectGameEdit(playerId: number, field: GameEditField = 'keepHistoryAfterRetirement'): Promise<GameEditPreview> {
+    if (!native) throw new Error('Oyun düzenlemesi için Mac uygulamasını aç.');
+    return invoke('inspect_game_edit', { playerId, field });
+  },
+  async applyGameEdit(request: GameEditRequest): Promise<GameEditEntry> {
+    if (!native) throw new Error('Oyun düzenlemesi için Mac uygulamasını aç.');
+    return invoke('apply_game_edit', { request });
+  },
+  async undoGameEdit(operationId: string): Promise<GameEditEntry> {
+    if (!native) throw new Error('Geri almak için Mac uygulamasını aç.');
+    return invoke('undo_game_edit', { operationId });
+  },
+  async gameEditHistory(playerId: number): Promise<GameEditEntry[]> {
+    if (!native) return [];
+    return invoke('game_edit_history', { playerId });
+  },
   async dashboard(): Promise<Dashboard> {
     if (native) return invoke('dashboard');
     return (await fixture()).dashboards.find(d => d.analysis.formation === previewFormation) as Dashboard;
@@ -23,10 +39,10 @@ export const api = {
       const p = detail.player;
       const role = query.roleId ? detail.roles.find(r => r.roleId === query.roleId) : row.role;
       if (!key(p.name).includes(key(query.search ?? '')) || (query.position && !p.positions.includes(query.position))
-        || (query.minAge != null && p.age < query.minAge) || (query.maxAge != null && p.age > query.maxAge)
-        || (query.minCondition != null && p.condition < query.minCondition) || (query.minForm != null && (p.form == null || p.form < query.minForm))
+        || (query.minAge != null && (p.age == null || p.age < query.minAge)) || (query.maxAge != null && (p.age == null || p.age > query.maxAge))
+        || (query.minCondition != null && (p.condition == null || p.condition < query.minCondition)) || (query.minForm != null && (p.form == null || p.form < query.minForm))
         || (query.minCa != null && (p.currentAbility == null || p.currentAbility < query.minCa)) || (query.minPa != null && (p.potentialAbility == null || p.potentialAbility < query.minPa))
-        || (query.foot && p.foot !== query.foot) || (query.availableOnly && p.injured) || (members && !members.includes(p.id))
+        || (query.foot && p.foot !== query.foot) || (query.availableOnly && (p.injured !== false || p.condition == null)) || (members && !members.includes(p.id))
         || (query.roleId && !role) || (query.minRoleScore != null && (role?.score == null || role.score < query.minRoleScore))
         || !(query.attributes ?? []).every(f => { const v = (f.hidden ? p.hiddenAttributes : p.attributes)?.[f.key]; return v != null && (f.min == null || v >= f.min) && (f.max == null || v <= f.max); })) return [];
       return [{ ...row, role: role ?? null }];
@@ -71,6 +87,10 @@ export const api = {
     if (!native) throw new Error('Kadro içe aktarma Mac uygulamasında kullanılabilir.');
     return invoke('import_roster', { content });
   },
+  async exportRosterCsv(): Promise<string> {
+    if (!native) throw new Error('CSV dosyası kaydetmek için Mac uygulamasını aç.');
+    return invoke('export_roster_csv');
+  },
   async demo(): Promise<Dashboard> {
     if (native) return invoke('load_demo');
     return api.dashboard();
@@ -99,6 +119,19 @@ export const api = {
   async gameLink(): Promise<GameLinkStatus> {
     if (native) return invoke('game_link_status');
     return { enabled: false, available: false, message: 'Oyun içi bağlantı Mac uygulamasında kullanılabilir.' };
+  },
+  async liveGameStatus(): Promise<LiveGameStatus | null> { return native ? invoke('live_game_status') : null; },
+  async prepareLiveGame(): Promise<LiveGameStatus> {
+    if (!native) throw new Error('FM27 bağlantısı Mac uygulamasında kullanılabilir.');
+    return invoke('prepare_live_game');
+  },
+  async launchLiveGame(): Promise<LiveGameStatus> {
+    if (!native) throw new Error('FM27 bağlantısı Mac uygulamasında kullanılabilir.');
+    return invoke('launch_live_game');
+  },
+  async captureLiveRoster(): Promise<Dashboard> {
+    if (!native) throw new Error('FM27 bağlantısı Mac uygulamasında kullanılabilir.');
+    return invoke('capture_live_roster');
   },
   async setGameLink(enabled: boolean): Promise<GameLinkStatus> {
     if (!native) throw new Error('Oyun içi bağlantı için Mac uygulamasını aç.');

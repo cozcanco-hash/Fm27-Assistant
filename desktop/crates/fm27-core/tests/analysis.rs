@@ -31,7 +31,7 @@ fn lineup_is_complete_unique_eligible_and_excludes_injured_players() {
         for slot in result.slots {
             let player = slot.player.unwrap();
             assert!(ids.insert(player.id));
-            assert!(!player.injured);
+            assert_eq!(player.injured, Some(false));
             let role = ROLES.iter().find(|r| r.id == slot.role_id).unwrap();
             assert!(player.positions.contains(&role.position));
         }
@@ -83,7 +83,7 @@ fn malformed_import_preserves_previous_snapshot() {
     let before = store.snapshot().clone();
     assert!(store.import(b"not JSON").is_err());
     let mut bad = before.clone();
-    bad.players[0].condition = 101;
+    bad.players[0].condition = Some(101);
     assert!(store.import(&serde_json::to_vec(&bad).unwrap()).is_err());
     bad = before.clone();
     bad.players[1].id = bad.players[0].id;

@@ -4,6 +4,18 @@ use fm27_core::{
     Snapshot, Source, Store,
 };
 
+fn enable_editor(store: &mut Store) {
+    let policy = store.workspace_policy();
+    store
+        .set_workspace_policy(fm27_core::policy::WorkspacePolicyChange {
+            scope: policy.scope,
+            revision: policy.revision,
+            editor_enabled: true,
+            hidden_information: true,
+        })
+        .unwrap();
+}
+
 fn manual(career: &str, date: &str) -> Snapshot {
     let mut s = demo_snapshot();
     s.source = Source::Manual;
@@ -55,7 +67,7 @@ fn combined_filters_exclude_missing_values_and_invalid_ranges_are_rejected() {
     let mut s = demo_snapshot();
     s.players.truncate(3);
     for p in &mut s.players {
-        p.age = 18;
+        p.age = Some(18);
         p.current_ability = Some(140);
         p.potential_ability = Some(180);
         p.hidden_attributes.insert("professionalism".into(), 16);
@@ -64,6 +76,7 @@ fn combined_filters_exclude_missing_values_and_invalid_ranges_are_rejected() {
     s.players[1].hidden_attributes.clear();
     s.players[2].potential_ability = None;
     store.replace(s).unwrap();
+    enable_editor(&mut store);
     let page = store
         .players(PlayerQuery {
             max_age: Some(21),
@@ -135,6 +148,7 @@ fn unknowns_sort_last_in_both_directions_and_turkish_i_search_works() {
     s.players[2].current_ability = Some(160);
     s.players[0].name = "ILGAZ IŞIK".into();
     store.replace(s).unwrap();
+    enable_editor(&mut store);
     assert_eq!(
         store
             .players(PlayerQuery {
@@ -256,11 +270,13 @@ fn history_uses_game_dates_deduplicates_days_and_hides_future_after_rollback() {
     store.replace(s.clone()).unwrap();
     s.players[0].current_ability = Some(151);
     store.replace(s.clone()).unwrap();
+    enable_editor(&mut store);
     let points = store.player_history(1).unwrap().points;
     assert_eq!(points.len(), 2);
     assert_eq!(points[1].current_ability, Some(151));
     s.game_date = Some("2026-08-01".into());
     store.replace(s).unwrap();
+    enable_editor(&mut store);
     assert_eq!(store.player_history(1).unwrap().points.len(), 1);
 }
 

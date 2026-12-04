@@ -1,0 +1,895 @@
+{
+  "schemaVersion": 1,
+  "nativeImageSha256": "180ec7c132b60f7e4129aee1a3f6e4aaf86f72b3b7ff3fb3a685bdb26e2dff6c",
+  "metadataSha256": "ff4780c66f37e088f363d0c4365110dd0d7968204cb36283a6262055badab21d",
+  "runtimeValidated": false,
+  "selectors": [
+    {
+      "instructionId": 1,
+      "key": "PassingDirectness",
+      "propertyId": 1953845316,
+      "property": "PassingDirectness",
+      "defaultOptionId": 1483944022,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 4,
+          "optionId": 1985571685,
+          "key": "PassingStyleMuchShorter"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 3,
+          "optionId": 1146434657,
+          "key": "PassingStyleShorter"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 0,
+          "optionId": 1483944022,
+          "key": "PassingDirectnessNone"
+        },
+        {
+          "nativeOrdinal": 3,
+          "nativeBit": 2,
+          "optionId": 2019653698,
+          "key": "PassingStyleMoreDirect"
+        },
+        {
+          "nativeOrdinal": 4,
+          "nativeBit": 1,
+          "optionId": 1867543624,
+          "key": "PassingStyleMuchMoreDirect"
+        }
+      ]
+    },
+    {
+      "instructionId": 3,
+      "key": "AttackingTransition",
+      "propertyId": 1179741541,
+      "property": "AttackingTransition",
+      "defaultOptionId": 846284410,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 55,
+          "optionId": 1450726497,
+          "key": "AttackTransitionHoldShape"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 0,
+          "optionId": 846284410,
+          "key": "AttackingTransitionNone"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 54,
+          "optionId": 1734436950,
+          "key": "AttackTransitionCounter"
+        }
+      ]
+    },
+    {
+      "instructionId": 4,
+      "key": "TeamWidth",
+      "propertyId": 1484083255,
+      "property": "TacticWidth",
+      "defaultOptionId": 1951095402,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 53,
+          "optionId": 1716541542,
+          "key": "SetupMuchNarrowerInPossession"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 52,
+          "optionId": 1111652208,
+          "key": "SetupNarrowerInPossession"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 0,
+          "optionId": 1951095402,
+          "key": "TeamWidthNone"
+        },
+        {
+          "nativeOrdinal": 3,
+          "nativeBit": 51,
+          "optionId": 1244744824,
+          "key": "SetupWiderInPossession"
+        },
+        {
+          "nativeOrdinal": 4,
+          "nativeBit": 50,
+          "optionId": 1347573861,
+          "key": "SetupMuchWiderInPossession"
+        }
+      ]
+    },
+    {
+      "instructionId": 5,
+      "key": "CreativeFreedom",
+      "propertyId": 1865757259,
+      "property": "CreativeFreedom",
+      "defaultOptionId": 1934574368,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 20,
+          "optionId": 1752052821,
+          "key": "BeMoreDisciplined"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 0,
+          "optionId": 1934574368,
+          "key": "CreativeFreedomNone"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 19,
+          "optionId": 1297429358,
+          "key": "BeMoreExpressive"
+        }
+      ]
+    },
+    {
+      "instructionId": 6,
+      "key": "PlayForSetPieces",
+      "propertyId": 945120325,
+      "property": "StoppageStrategy",
+      "defaultOptionId": 1869829494,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 0,
+          "optionId": 1869829494,
+          "key": "PlayForSetPiecesNone"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 18,
+          "optionId": 896626297,
+          "key": "PlayForSetPieces"
+        }
+      ]
+    },
+    {
+      "instructionId": 7,
+      "key": "TimeWasting",
+      "propertyId": 1330665815,
+      "property": "TimeWasting",
+      "defaultOptionId": 1315850041,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 0,
+          "optionId": 1315850041,
+          "key": "WasteTimeLessOften"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 79,
+          "optionId": 1329030726,
+          "key": "WasteTimeStandard"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 78,
+          "optionId": 1733973351,
+          "key": "WasteTimeMoreOften"
+        }
+      ]
+    },
+    {
+      "instructionId": 8,
+      "key": "LineOfEngagement",
+      "propertyId": 1465214799,
+      "property": "LineOfEngagement",
+      "defaultOptionId": 1196979288,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 63,
+          "optionId": 927550517,
+          "key": "LineOfEngagementLow"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 62,
+          "optionId": 1196979288,
+          "key": "LineOfEngagementMid"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 61,
+          "optionId": 2033537859,
+          "key": "LineOfEngagementHigh"
+        }
+      ]
+    },
+    {
+      "instructionId": 9,
+      "key": "DefensiveLine",
+      "propertyId": 1399928950,
+      "property": "DefensiveLine",
+      "defaultOptionId": 894978671,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 59,
+          "optionId": 2003456321,
+          "key": "DefensiveLineMuchDeeper"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 58,
+          "optionId": 807423041,
+          "key": "DefensiveLineDeeper"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 0,
+          "optionId": 894978671,
+          "key": "DefensiveLineStandard"
+        },
+        {
+          "nativeOrdinal": 3,
+          "nativeBit": 57,
+          "optionId": 1329018200,
+          "key": "DefensiveLineHigherDefensiveLine"
+        },
+        {
+          "nativeOrdinal": 4,
+          "nativeBit": 56,
+          "optionId": 1735747406,
+          "key": "DefensiveLineMuchHigher"
+        }
+      ]
+    },
+    {
+      "instructionId": 10,
+      "key": "PressingTrigger",
+      "propertyId": 1499751012,
+      "property": "PressingTrigger",
+      "defaultOptionId": 1313689463,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 68,
+          "optionId": 1500664391,
+          "key": "PressingIntensityMuchLower"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 67,
+          "optionId": 1985168495,
+          "key": "PressingIntensityLower"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 0,
+          "optionId": 1313689463,
+          "key": "PressingIntensityNone"
+        },
+        {
+          "nativeOrdinal": 3,
+          "nativeBit": 66,
+          "optionId": 2000905329,
+          "key": "PressingIntensityHigher"
+        },
+        {
+          "nativeOrdinal": 4,
+          "nativeBit": 65,
+          "optionId": 1450268022,
+          "key": "PressingIntensityMuchHigher"
+        }
+      ]
+    },
+    {
+      "instructionId": 11,
+      "key": "DefensiveTransition",
+      "propertyId": 896350516,
+      "property": "DefensiveTransition",
+      "defaultOptionId": 1396068403,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 71,
+          "optionId": 2001753209,
+          "key": "DefenceTransitionRegroup"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 0,
+          "optionId": 1396068403,
+          "key": "DefensiveTransitionNone"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 70,
+          "optionId": 928473934,
+          "key": "DefenceTransitionCounterpress"
+        }
+      ]
+    },
+    {
+      "instructionId": 12,
+      "key": "Tackling",
+      "propertyId": 1816883790,
+      "property": "Tackling",
+      "defaultOptionId": 1297249398,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 73,
+          "optionId": 896480825,
+          "key": "StayOnFeet"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 0,
+          "optionId": 1297249398,
+          "key": "TacklingNone"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 72,
+          "optionId": 1498428227,
+          "key": "GetStuckIn"
+        }
+      ]
+    },
+    {
+      "instructionId": 15,
+      "key": "DefensiveLineBehaviour",
+      "propertyId": 1296779630,
+      "property": "DefensiveLineBehaviour",
+      "defaultOptionId": 1397124971,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 76,
+          "optionId": 825575765,
+          "key": "HoldLine"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 0,
+          "optionId": 1397124971,
+          "key": "DefensiveLineSecondaryStandard"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 77,
+          "optionId": 1466132292,
+          "key": "DropOff"
+        }
+      ]
+    },
+    {
+      "instructionId": 16,
+      "key": "GoalkeeperDistributionTarget",
+      "propertyId": 1466329457,
+      "property": "GoalkeeperDistributionTarget",
+      "defaultOptionId": 1398290509,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 0,
+          "optionId": 1398290509,
+          "key": "GKDistributionTargetNone"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 35,
+          "optionId": 1097811032,
+          "key": "GKDistributionTargetCentrebacks"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 36,
+          "optionId": 1732531317,
+          "key": "GKDistributionTargetFullbacks"
+        },
+        {
+          "nativeOrdinal": 3,
+          "nativeBit": 37,
+          "optionId": 2001361485,
+          "key": "GKDistributionTargetFlanks"
+        },
+        {
+          "nativeOrdinal": 4,
+          "nativeBit": 39,
+          "optionId": 543316536,
+          "key": "GKDistributionTargetPlaymaker"
+        },
+        {
+          "nativeOrdinal": 5,
+          "nativeBit": 40,
+          "optionId": 1362654530,
+          "key": "GKDistributionTargetTargetman"
+        },
+        {
+          "nativeOrdinal": 6,
+          "nativeBit": 38,
+          "optionId": 1664119088,
+          "key": "GKDistributionTargetClearOppositionDefence"
+        }
+      ]
+    },
+    {
+      "instructionId": 17,
+      "key": "GoalkeeperDistributionSpeed",
+      "propertyId": 943018549,
+      "property": "GoalkeeperDistributionSpeed",
+      "defaultOptionId": 842232368,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 43,
+          "optionId": 1936095309,
+          "key": "GKDistributionPaceSlow"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 0,
+          "optionId": 842232368,
+          "key": "GKDistributionPaceNone"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 42,
+          "optionId": 1380137303,
+          "key": "GKDistributionPaceQuick"
+        }
+      ]
+    },
+    {
+      "instructionId": 18,
+      "key": "Patience",
+      "propertyId": 1969575533,
+      "property": "Patience",
+      "defaultOptionId": 1364668513,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 9,
+          "optionId": 844190326,
+          "key": "HitEarlyCrosses"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 0,
+          "optionId": 1364668513,
+          "key": "PatienceNone"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 17,
+          "optionId": 1196903216,
+          "key": "WorkBallIntoBox"
+        }
+      ]
+    },
+    {
+      "instructionId": 19,
+      "key": "Dribbling",
+      "propertyId": 1851408747,
+      "property": "Dribbling",
+      "defaultOptionId": 1480870768,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 14,
+          "optionId": 946684999,
+          "key": "DribbleLess"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 0,
+          "optionId": 1480870768,
+          "key": "DribblingNone"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 13,
+          "optionId": 1313559094,
+          "key": "RunAtDefence"
+        }
+      ]
+    },
+    {
+      "instructionId": 20,
+      "key": "PassReception",
+      "propertyId": 1414549301,
+      "property": "PassReception",
+      "defaultOptionId": 1196126273,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 6,
+          "optionId": 1817268034,
+          "key": "PassingReceptionIntoFeet"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 0,
+          "optionId": 1196126273,
+          "key": "PassReceptionNone"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 5,
+          "optionId": 1987666283,
+          "key": "PassingReceptionIntoSpace"
+        }
+      ]
+    },
+    {
+      "instructionId": 21,
+      "key": "Tempo",
+      "propertyId": 925972812,
+      "property": "Tempo",
+      "defaultOptionId": 1496610426,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 49,
+          "optionId": 1498756423,
+          "key": "MuchLowerTempo"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 48,
+          "optionId": 1311996258,
+          "key": "LowerTempo"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 0,
+          "optionId": 1496610426,
+          "key": "TempoNone"
+        },
+        {
+          "nativeOrdinal": 3,
+          "nativeBit": 47,
+          "optionId": 1345339954,
+          "key": "HigherTempo"
+        },
+        {
+          "nativeOrdinal": 4,
+          "nativeBit": 46,
+          "optionId": 543778113,
+          "key": "MuchHigherTempo"
+        }
+      ]
+    },
+    {
+      "instructionId": 22,
+      "key": "CrossEngagement",
+      "propertyId": 943207785,
+      "property": "CrossEngagement",
+      "defaultOptionId": 1097682775,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 82,
+          "optionId": 1684615797,
+          "key": "CrossStop"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 0,
+          "optionId": 1097682775,
+          "key": "CrossEngagementNone"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 83,
+          "optionId": 1280010857,
+          "key": "CrossInvite"
+        }
+      ]
+    },
+    {
+      "instructionId": 23,
+      "key": "PreventShortGKDistribution",
+      "propertyId": 1228039505,
+      "property": "PreventGKShort",
+      "defaultOptionId": 1667524405,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 0,
+          "optionId": 1667524405,
+          "key": "PreventShortGKDistributionNone"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 69,
+          "optionId": 1748587383,
+          "key": "PreventShortGKDistribution"
+        }
+      ]
+    },
+    {
+      "instructionId": 24,
+      "key": "BuildUpStrategy",
+      "propertyId": 1346983500,
+      "property": "BuildUpStrategy",
+      "defaultOptionId": 1732331848,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 7,
+          "optionId": 1365857100,
+          "key": "PlayThroughPress"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 0,
+          "optionId": 1732331848,
+          "key": "BuildUpStrategyNone"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 8,
+          "optionId": 1702379875,
+          "key": "BypassPress"
+        }
+      ]
+    },
+    {
+      "instructionId": 25,
+      "key": "PressingTrap",
+      "propertyId": 1482045284,
+      "property": "PressingTrap",
+      "defaultOptionId": 844782149,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 80,
+          "optionId": 1870092139,
+          "key": "PressingTrapIn"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 0,
+          "optionId": 844782149,
+          "key": "PressingTrapNone"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 81,
+          "optionId": 1381658469,
+          "key": "PressingTrapOut"
+        }
+      ]
+    },
+    {
+      "instructionId": 26,
+      "key": "CrossingStyle",
+      "propertyId": 1349874532,
+      "property": "CrossingStyle",
+      "defaultOptionId": 1817334343,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 0,
+          "optionId": 1817334343,
+          "key": "CrossingNone"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 10,
+          "optionId": 1649964405,
+          "key": "FloatCrosses"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 11,
+          "optionId": 1850439286,
+          "key": "WhippedCrosses"
+        },
+        {
+          "nativeOrdinal": 3,
+          "nativeBit": 12,
+          "optionId": 542589235,
+          "key": "LowCrosses"
+        }
+      ]
+    },
+    {
+      "instructionId": 27,
+      "key": "ShotsFromDistance",
+      "propertyId": 842419525,
+      "property": "ShotsFromDistance",
+      "defaultOptionId": 1951290700,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 16,
+          "optionId": 2021157752,
+          "key": "ShotsFromDistanceStayPatient"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 0,
+          "optionId": 1951290700,
+          "key": "ShotsFromDistanceNone"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 15,
+          "optionId": 1799907952,
+          "key": "ShotsFromDistanceShootOnSight"
+        }
+      ]
+    },
+    {
+      "instructionId": 28,
+      "key": "SupportingRuns",
+      "propertyId": 1768715079,
+      "property": "SupportingRuns",
+      "defaultOptionId": 1128871265,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 0,
+          "optionId": 1128871265,
+          "key": "LookForUnderlapNone"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 29,
+          "optionId": 1246451814,
+          "key": "LookForUnderlapLeft"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 30,
+          "optionId": 894725200,
+          "key": "LookForUnderlapRight"
+        },
+        {
+          "nativeOrdinal": 3,
+          "nativeBit": 28,
+          "optionId": 1848850767,
+          "key": "LookForUnderlapBoth"
+        }
+      ]
+    },
+    {
+      "instructionId": 29,
+      "key": "GoalKicks",
+      "propertyId": 1848863341,
+      "property": "GoalKicks",
+      "defaultOptionId": 1248478788,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 44,
+          "optionId": 1730167140,
+          "key": "GoalKicksShort"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 0,
+          "optionId": 1248478788,
+          "key": "GoalKicksNone"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 45,
+          "optionId": 1749839698,
+          "key": "GoalKicksLong"
+        }
+      ]
+    },
+    {
+      "instructionId": 30,
+      "key": "ProgressThrough",
+      "propertyId": 1835100019,
+      "property": "ProgressThrough",
+      "defaultOptionId": 1800754547,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 0,
+          "optionId": 1800754547,
+          "key": "ProgressThroughNone"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 23,
+          "optionId": 1465200750,
+          "key": "FocusPlayDownTheMiddle"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 21,
+          "optionId": 2001548153,
+          "key": "FocusPlayDownTheLeftFlank"
+        },
+        {
+          "nativeOrdinal": 3,
+          "nativeBit": 22,
+          "optionId": 1299723626,
+          "key": "FocusPlayDownTheRightFlank"
+        },
+        {
+          "nativeOrdinal": 4,
+          "nativeBit": 24,
+          "optionId": 1849981002,
+          "key": "FocusPlayDownBothFlanks"
+        }
+      ]
+    },
+    {
+      "instructionId": 31,
+      "key": "SupportingRunsSecondary",
+      "propertyId": 1431402049,
+      "property": "SupportingRunsSecondary",
+      "defaultOptionId": 1700947790,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 0,
+          "optionId": 1700947790,
+          "key": "LookForOverlapNone"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 26,
+          "optionId": 1496789296,
+          "key": "LookForOverlapLeft"
+        },
+        {
+          "nativeOrdinal": 2,
+          "nativeBit": 27,
+          "optionId": 1484157235,
+          "key": "LookForOverlapRight"
+        },
+        {
+          "nativeOrdinal": 3,
+          "nativeBit": 25,
+          "optionId": 809924212,
+          "key": "LookForOverlapBoth"
+        }
+      ]
+    },
+    {
+      "instructionId": 32,
+      "key": "GoalkeeperUpForAttackingSetPieces",
+      "propertyId": 1752716634,
+      "property": "GoalkeeperUpForSetPieces",
+      "defaultOptionId": 1466265977,
+      "options": [
+        {
+          "nativeOrdinal": 0,
+          "nativeBit": 0,
+          "optionId": 1466265977,
+          "key": "GoalkeeperUpForAttackingSetPiecesNone"
+        },
+        {
+          "nativeOrdinal": 1,
+          "nativeBit": 60,
+          "optionId": 1968654134,
+          "key": "GoalkeeperUpForAttackingSetPieces"
+        }
+      ]
+    }
+  ],
+  "proof": {
+    "selectorSpanHelper": "0x52d1b0",
+    "propertySpanHelper": "0x52cd70",
+    "bitToOptionHashHelper": "0x52e38c",
+    "instructionProjection": "0x52e1dc",
+    "setEventPayload": "unid selector; ptvl nativeOrdinal",
+    "zeroBit": "Use property-specific defaultOptionId, not generic hashes[0]"
+  }
+}

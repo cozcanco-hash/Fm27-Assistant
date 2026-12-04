@@ -1,0 +1,1977 @@
+{
+  "schemaVersion": 1,
+  "gameBuild": "27.0.0.2493426",
+  "gameAssemblySha256": "d26f882851f26248bb56ca3575fc7759d74aebc21fb9722f44cab29b63c1e654",
+  "metadataSha256": "ff4780c66f37e088f363d0c4365110dd0d7968204cb36283a6262055badab21d",
+  "runtimeValidated": false,
+  "writeEnabled": false,
+  "groups": [
+    {
+      "group": "formation",
+      "gameType": "FM.UI.Formation",
+      "underlyingType": "System.Int32",
+      "entries": [
+        {
+          "key": "FormationNotSet",
+          "nativeValue": 0,
+          "fieldToken": "0x40005ee",
+          "metadataDefaultOffset": 672,
+          "encodedBytes": "00"
+        },
+        {
+          "key": "FormationStart",
+          "nativeValue": 1,
+          "fieldToken": "0x40005ef",
+          "metadataDefaultOffset": 673,
+          "encodedBytes": "02"
+        },
+        {
+          "key": "Formation532SWWBNotInUse",
+          "nativeValue": 1,
+          "fieldToken": "0x40005f0",
+          "metadataDefaultOffset": 674,
+          "encodedBytes": "02"
+        },
+        {
+          "key": "Formation532WB",
+          "nativeValue": 2,
+          "fieldToken": "0x40005f1",
+          "metadataDefaultOffset": 675,
+          "encodedBytes": "04"
+        },
+        {
+          "key": "Formation442",
+          "nativeValue": 3,
+          "fieldToken": "0x40005f2",
+          "metadataDefaultOffset": 676,
+          "encodedBytes": "06"
+        },
+        {
+          "key": "Formation433DMWide",
+          "nativeValue": 4,
+          "fieldToken": "0x40005f3",
+          "metadataDefaultOffset": 677,
+          "encodedBytes": "08"
+        },
+        {
+          "key": "Formation424Wide",
+          "nativeValue": 5,
+          "fieldToken": "0x40005f4",
+          "metadataDefaultOffset": 678,
+          "encodedBytes": "0a"
+        },
+        {
+          "key": "Formation352",
+          "nativeValue": 6,
+          "fieldToken": "0x40005f5",
+          "metadataDefaultOffset": 679,
+          "encodedBytes": "0c"
+        },
+        {
+          "key": "Formation442DiamondNarrow",
+          "nativeValue": 7,
+          "fieldToken": "0x40005f6",
+          "metadataDefaultOffset": 680,
+          "encodedBytes": "0e"
+        },
+        {
+          "key": "Formation451",
+          "nativeValue": 8,
+          "fieldToken": "0x40005f7",
+          "metadataDefaultOffset": 681,
+          "encodedBytes": "10"
+        },
+        {
+          "key": "Formation343",
+          "nativeValue": 9,
+          "fieldToken": "0x40005f8",
+          "metadataDefaultOffset": 682,
+          "encodedBytes": "12"
+        },
+        {
+          "key": "Formation3412",
+          "nativeValue": 10,
+          "fieldToken": "0x40005f9",
+          "metadataDefaultOffset": 683,
+          "encodedBytes": "14"
+        },
+        {
+          "key": "Formation3421",
+          "nativeValue": 11,
+          "fieldToken": "0x40005fa",
+          "metadataDefaultOffset": 684,
+          "encodedBytes": "16"
+        },
+        {
+          "key": "Formation4321Narrow",
+          "nativeValue": 12,
+          "fieldToken": "0x40005fb",
+          "metadataDefaultOffset": 685,
+          "encodedBytes": "18"
+        },
+        {
+          "key": "Formation352SWNotInUse",
+          "nativeValue": 13,
+          "fieldToken": "0x40005fc",
+          "metadataDefaultOffset": 686,
+          "encodedBytes": "1a"
+        },
+        {
+          "key": "Formation4312Narrow",
+          "nativeValue": 14,
+          "fieldToken": "0x40005fd",
+          "metadataDefaultOffset": 687,
+          "encodedBytes": "1c"
+        },
+        {
+          "key": "Formation541DiamondWB",
+          "nativeValue": 15,
+          "fieldToken": "0x40005fe",
+          "metadataDefaultOffset": 688,
+          "encodedBytes": "1e"
+        },
+        {
+          "key": "Formation4411",
+          "nativeValue": 16,
+          "fieldToken": "0x40005ff",
+          "metadataDefaultOffset": 689,
+          "encodedBytes": "20"
+        },
+        {
+          "key": "Formation442SWNotInUse",
+          "nativeValue": 17,
+          "fieldToken": "0x4000600",
+          "metadataDefaultOffset": 690,
+          "encodedBytes": "22"
+        },
+        {
+          "key": "Formation4231Narrow",
+          "nativeValue": 18,
+          "fieldToken": "0x4000601",
+          "metadataDefaultOffset": 691,
+          "encodedBytes": "24"
+        },
+        {
+          "key": "Formation41311DMNarrow",
+          "nativeValue": 19,
+          "fieldToken": "0x4000602",
+          "metadataDefaultOffset": 692,
+          "encodedBytes": "26"
+        },
+        {
+          "key": "Formation4132DMNarrow",
+          "nativeValue": 20,
+          "fieldToken": "0x4000603",
+          "metadataDefaultOffset": 693,
+          "encodedBytes": "28"
+        },
+        {
+          "key": "Formation4231Wide",
+          "nativeValue": 21,
+          "fieldToken": "0x4000604",
+          "metadataDefaultOffset": 694,
+          "encodedBytes": "2a"
+        },
+        {
+          "key": "Formation4222DM",
+          "nativeValue": 22,
+          "fieldToken": "0x4000605",
+          "metadataDefaultOffset": 695,
+          "encodedBytes": "2c"
+        },
+        {
+          "key": "Formation4332DMWide",
+          "nativeValue": 23,
+          "fieldToken": "0x4000606",
+          "metadataDefaultOffset": 696,
+          "encodedBytes": "2e"
+        },
+        {
+          "key": "Formation4222DMNarrow",
+          "nativeValue": 24,
+          "fieldToken": "0x4000607",
+          "metadataDefaultOffset": 697,
+          "encodedBytes": "30"
+        },
+        {
+          "key": "Formation31312DM",
+          "nativeValue": 25,
+          "fieldToken": "0x4000608",
+          "metadataDefaultOffset": 698,
+          "encodedBytes": "32"
+        },
+        {
+          "key": "Formation433DMNarrow",
+          "nativeValue": 26,
+          "fieldToken": "0x4000609",
+          "metadataDefaultOffset": 699,
+          "encodedBytes": "34"
+        },
+        {
+          "key": "Formation4321DMNarrow",
+          "nativeValue": 27,
+          "fieldToken": "0x400060a",
+          "metadataDefaultOffset": 700,
+          "encodedBytes": "36"
+        },
+        {
+          "key": "Formation424DMWide",
+          "nativeValue": 28,
+          "fieldToken": "0x400060b",
+          "metadataDefaultOffset": 701,
+          "encodedBytes": "38"
+        },
+        {
+          "key": "Formation4231DMWide",
+          "nativeValue": 29,
+          "fieldToken": "0x400060c",
+          "metadataDefaultOffset": 702,
+          "encodedBytes": "3a"
+        },
+        {
+          "key": "Formation5122DMWB",
+          "nativeValue": 30,
+          "fieldToken": "0x400060d",
+          "metadataDefaultOffset": 703,
+          "encodedBytes": "3c"
+        },
+        {
+          "key": "Formation3421DM",
+          "nativeValue": 31,
+          "fieldToken": "0x400060e",
+          "metadataDefaultOffset": 704,
+          "encodedBytes": "3e"
+        },
+        {
+          "key": "Formation4141DM",
+          "nativeValue": 32,
+          "fieldToken": "0x400060f",
+          "metadataDefaultOffset": 705,
+          "encodedBytes": "40"
+        },
+        {
+          "key": "Formation44112DM",
+          "nativeValue": 33,
+          "fieldToken": "0x4000610",
+          "metadataDefaultOffset": 706,
+          "encodedBytes": "42"
+        },
+        {
+          "key": "Formation3232DM",
+          "nativeValue": 34,
+          "fieldToken": "0x4000611",
+          "metadataDefaultOffset": 707,
+          "encodedBytes": "44"
+        },
+        {
+          "key": "Formation343DMWide",
+          "nativeValue": 35,
+          "fieldToken": "0x4000612",
+          "metadataDefaultOffset": 708,
+          "encodedBytes": "46"
+        },
+        {
+          "key": "Formation433Narrow",
+          "nativeValue": 36,
+          "fieldToken": "0x4000613",
+          "metadataDefaultOffset": 709,
+          "encodedBytes": "48"
+        },
+        {
+          "key": "Formation424",
+          "nativeValue": 37,
+          "fieldToken": "0x4000614",
+          "metadataDefaultOffset": 710,
+          "encodedBytes": "4a"
+        },
+        {
+          "key": "Formation541",
+          "nativeValue": 38,
+          "fieldToken": "0x4000615",
+          "metadataDefaultOffset": 711,
+          "encodedBytes": "4c"
+        },
+        {
+          "key": "Formation4123Narrow",
+          "nativeValue": 39,
+          "fieldToken": "0x4000616",
+          "metadataDefaultOffset": 712,
+          "encodedBytes": "4e"
+        },
+        {
+          "key": "Formation4231DMNarrow",
+          "nativeValue": 40,
+          "fieldToken": "0x4000617",
+          "metadataDefaultOffset": 713,
+          "encodedBytes": "50"
+        },
+        {
+          "key": "Formation5212WB",
+          "nativeValue": 41,
+          "fieldToken": "0x4000618",
+          "metadataDefaultOffset": 714,
+          "encodedBytes": "52"
+        },
+        {
+          "key": "Formation5122DMNarrow",
+          "nativeValue": 42,
+          "fieldToken": "0x4000619",
+          "metadataDefaultOffset": 715,
+          "encodedBytes": "54"
+        },
+        {
+          "key": "Formation235",
+          "nativeValue": 43,
+          "fieldToken": "0x400061a",
+          "metadataDefaultOffset": 716,
+          "encodedBytes": "56"
+        },
+        {
+          "key": "Formation244",
+          "nativeValue": 44,
+          "fieldToken": "0x400061b",
+          "metadataDefaultOffset": 717,
+          "encodedBytes": "58"
+        },
+        {
+          "key": "Formation325",
+          "nativeValue": 45,
+          "fieldToken": "0x400061c",
+          "metadataDefaultOffset": 718,
+          "encodedBytes": "5a"
+        },
+        {
+          "key": "Formation334",
+          "nativeValue": 46,
+          "fieldToken": "0x400061d",
+          "metadataDefaultOffset": 719,
+          "encodedBytes": "5c"
+        },
+        {
+          "key": "Formation523Narrow",
+          "nativeValue": 47,
+          "fieldToken": "0x400061e",
+          "metadataDefaultOffset": 720,
+          "encodedBytes": "5e"
+        },
+        {
+          "key": "Formation5212SWWBNotInUse",
+          "nativeValue": 48,
+          "fieldToken": "0x400061f",
+          "metadataDefaultOffset": 721,
+          "encodedBytes": "60"
+        },
+        {
+          "key": "Formation532SWDMWBNotInUse",
+          "nativeValue": 49,
+          "fieldToken": "0x4000620",
+          "metadataDefaultOffset": 722,
+          "encodedBytes": "62"
+        },
+        {
+          "key": "Formation4141DMAsymmetricAMR",
+          "nativeValue": 50,
+          "fieldToken": "0x4000621",
+          "metadataDefaultOffset": 723,
+          "encodedBytes": "64"
+        },
+        {
+          "key": "Formation4240DMWide",
+          "nativeValue": 51,
+          "fieldToken": "0x4000622",
+          "metadataDefaultOffset": 724,
+          "encodedBytes": "66"
+        },
+        {
+          "key": "Formation4132DM",
+          "nativeValue": 52,
+          "fieldToken": "0x4000623",
+          "metadataDefaultOffset": 725,
+          "encodedBytes": "68"
+        },
+        {
+          "key": "Formation4141DMAsymmetricAML",
+          "nativeValue": 53,
+          "fieldToken": "0x4000624",
+          "metadataDefaultOffset": 726,
+          "encodedBytes": "6a"
+        },
+        {
+          "key": "Formation4231DM",
+          "nativeValue": 54,
+          "fieldToken": "0x4000625",
+          "metadataDefaultOffset": 727,
+          "encodedBytes": "6c"
+        },
+        {
+          "key": "Formation42310DM",
+          "nativeValue": 55,
+          "fieldToken": "0x4000626",
+          "metadataDefaultOffset": 728,
+          "encodedBytes": "6e"
+        },
+        {
+          "key": "Formation5131DMWB",
+          "nativeValue": 56,
+          "fieldToken": "0x4000627",
+          "metadataDefaultOffset": 729,
+          "encodedBytes": "70"
+        },
+        {
+          "key": "Formation541DM",
+          "nativeValue": 57,
+          "fieldToken": "0x4000628",
+          "metadataDefaultOffset": 730,
+          "encodedBytes": "72"
+        },
+        {
+          "key": "Formation5410DM",
+          "nativeValue": 58,
+          "fieldToken": "0x4000629",
+          "metadataDefaultOffset": 731,
+          "encodedBytes": "74"
+        },
+        {
+          "key": "Formation5221WB",
+          "nativeValue": 59,
+          "fieldToken": "0x400062a",
+          "metadataDefaultOffset": 732,
+          "encodedBytes": "76"
+        },
+        {
+          "key": "Formation3142DM",
+          "nativeValue": 60,
+          "fieldToken": "0x400062b",
+          "metadataDefaultOffset": 733,
+          "encodedBytes": "78"
+        },
+        {
+          "key": "Formation523WBWide",
+          "nativeValue": 61,
+          "fieldToken": "0x400062c",
+          "metadataDefaultOffset": 734,
+          "encodedBytes": "7a"
+        },
+        {
+          "key": "Formation4222AMNarrow",
+          "nativeValue": 62,
+          "fieldToken": "0x400062d",
+          "metadataDefaultOffset": 735,
+          "encodedBytes": "7c"
+        },
+        {
+          "key": "Formation343DMNarrow",
+          "nativeValue": 63,
+          "fieldToken": "0x400062e",
+          "metadataDefaultOffset": 736,
+          "encodedBytes": "7e"
+        },
+        {
+          "key": "Formation5212DMWB",
+          "nativeValue": 64,
+          "fieldToken": "0x400062f",
+          "metadataDefaultOffset": 737,
+          "encodedBytes": "8080"
+        },
+        {
+          "key": "Formation3241",
+          "nativeValue": 65,
+          "fieldToken": "0x4000630",
+          "metadataDefaultOffset": 739,
+          "encodedBytes": "8082"
+        },
+        {
+          "key": "Formation5212DMFBNotInUse",
+          "nativeValue": 66,
+          "fieldToken": "0x4000631",
+          "metadataDefaultOffset": 741,
+          "encodedBytes": "8084"
+        },
+        {
+          "key": "Formation5221DMFBNotInUse",
+          "nativeValue": 67,
+          "fieldToken": "0x4000632",
+          "metadataDefaultOffset": 743,
+          "encodedBytes": "8086"
+        },
+        {
+          "key": "Formation523DMFBNotInUse",
+          "nativeValue": 68,
+          "fieldToken": "0x4000633",
+          "metadataDefaultOffset": 745,
+          "encodedBytes": "8088"
+        },
+        {
+          "key": "Formation532FBNotInUse",
+          "nativeValue": 69,
+          "fieldToken": "0x4000634",
+          "metadataDefaultOffset": 747,
+          "encodedBytes": "808a"
+        },
+        {
+          "key": "FormationTotalCount",
+          "nativeValue": 70,
+          "fieldToken": "0x4000635",
+          "metadataDefaultOffset": 749,
+          "encodedBytes": "808c"
+        }
+      ]
+    },
+    {
+      "group": "playerInstruction",
+      "gameType": "FM.UI.PlayerInstruction",
+      "underlyingType": "System.Int32",
+      "entries": [
+        {
+          "key": "PI_NONE",
+          "nativeValue": 0,
+          "fieldToken": "0x4000650",
+          "metadataDefaultOffset": 772,
+          "encodedBytes": "00"
+        },
+        {
+          "key": "PI_PASS_SHORTER",
+          "nativeValue": 1,
+          "fieldToken": "0x4000651",
+          "metadataDefaultOffset": 773,
+          "encodedBytes": "02"
+        },
+        {
+          "key": "PI_PASS_MORE_DIRECT",
+          "nativeValue": 2,
+          "fieldToken": "0x4000652",
+          "metadataDefaultOffset": 774,
+          "encodedBytes": "04"
+        },
+        {
+          "key": "PI_TAKE_MORE_RISKS",
+          "nativeValue": 3,
+          "fieldToken": "0x4000653",
+          "metadataDefaultOffset": 775,
+          "encodedBytes": "06"
+        },
+        {
+          "key": "PI_TAKE_FEWER_RISKS",
+          "nativeValue": 4,
+          "fieldToken": "0x4000654",
+          "metadataDefaultOffset": 776,
+          "encodedBytes": "08"
+        },
+        {
+          "key": "PI_CROSS_OFTEN",
+          "nativeValue": 5,
+          "fieldToken": "0x4000655",
+          "metadataDefaultOffset": 777,
+          "encodedBytes": "0a"
+        },
+        {
+          "key": "PI_CROSS_LESS_OFTEN",
+          "nativeValue": 6,
+          "fieldToken": "0x4000656",
+          "metadataDefaultOffset": 778,
+          "encodedBytes": "0c"
+        },
+        {
+          "key": "PI_CROSS_FROM_DEEP",
+          "nativeValue": 7,
+          "fieldToken": "0x4000657",
+          "metadataDefaultOffset": 779,
+          "encodedBytes": "0e"
+        },
+        {
+          "key": "PI_CROSS_FROM_BYLINE",
+          "nativeValue": 8,
+          "fieldToken": "0x4000658",
+          "metadataDefaultOffset": 780,
+          "encodedBytes": "10"
+        },
+        {
+          "key": "PI_CROSS_TO_NEAR_POST",
+          "nativeValue": 9,
+          "fieldToken": "0x4000659",
+          "metadataDefaultOffset": 781,
+          "encodedBytes": "12"
+        },
+        {
+          "key": "PI_CROSS_TO_FAR_POST",
+          "nativeValue": 10,
+          "fieldToken": "0x400065a",
+          "metadataDefaultOffset": 782,
+          "encodedBytes": "14"
+        },
+        {
+          "key": "PI_CROSS_TO_CENTRE",
+          "nativeValue": 11,
+          "fieldToken": "0x400065b",
+          "metadataDefaultOffset": 783,
+          "encodedBytes": "16"
+        },
+        {
+          "key": "PI_CROSS_TO_TARGET_MAN",
+          "nativeValue": 12,
+          "fieldToken": "0x400065c",
+          "metadataDefaultOffset": 784,
+          "encodedBytes": "18"
+        },
+        {
+          "key": "PI_DRIBBLE_MORE",
+          "nativeValue": 13,
+          "fieldToken": "0x400065d",
+          "metadataDefaultOffset": 785,
+          "encodedBytes": "1a"
+        },
+        {
+          "key": "PI_DRIBBLE_LESS",
+          "nativeValue": 14,
+          "fieldToken": "0x400065e",
+          "metadataDefaultOffset": 786,
+          "encodedBytes": "1c"
+        },
+        {
+          "key": "PI_RUN_WIDE_WITH_BALL",
+          "nativeValue": 15,
+          "fieldToken": "0x400065f",
+          "metadataDefaultOffset": 787,
+          "encodedBytes": "1e"
+        },
+        {
+          "key": "PI_CUT_INSIDE_WITH_BALL",
+          "nativeValue": 16,
+          "fieldToken": "0x4000660",
+          "metadataDefaultOffset": 788,
+          "encodedBytes": "20"
+        },
+        {
+          "key": "PI_HOLD_UP_BALL",
+          "nativeValue": 17,
+          "fieldToken": "0x4000661",
+          "metadataDefaultOffset": 789,
+          "encodedBytes": "22"
+        },
+        {
+          "key": "PI_SHOOT_MORE",
+          "nativeValue": 18,
+          "fieldToken": "0x4000662",
+          "metadataDefaultOffset": 790,
+          "encodedBytes": "24"
+        },
+        {
+          "key": "PI_SHOOT_LESS",
+          "nativeValue": 19,
+          "fieldToken": "0x4000663",
+          "metadataDefaultOffset": 791,
+          "encodedBytes": "26"
+        },
+        {
+          "key": "PI_BE_MORE_EXPRESSIVE",
+          "nativeValue": 20,
+          "fieldToken": "0x4000664",
+          "metadataDefaultOffset": 792,
+          "encodedBytes": "28"
+        },
+        {
+          "key": "PI_BE_MORE_DISCIPLINED",
+          "nativeValue": 21,
+          "fieldToken": "0x4000665",
+          "metadataDefaultOffset": 793,
+          "encodedBytes": "2a"
+        },
+        {
+          "key": "PI_GET_FORWARD_OFTEN",
+          "nativeValue": 22,
+          "fieldToken": "0x4000666",
+          "metadataDefaultOffset": 794,
+          "encodedBytes": "2c"
+        },
+        {
+          "key": "PI_HOLD_POSITION",
+          "nativeValue": 23,
+          "fieldToken": "0x4000667",
+          "metadataDefaultOffset": 795,
+          "encodedBytes": "2e"
+        },
+        {
+          "key": "PI_ROAM_FROM_POSITION",
+          "nativeValue": 24,
+          "fieldToken": "0x4000668",
+          "metadataDefaultOffset": 796,
+          "encodedBytes": "30"
+        },
+        {
+          "key": "PI_STAY_WIDER",
+          "nativeValue": 25,
+          "fieldToken": "0x4000669",
+          "metadataDefaultOffset": 797,
+          "encodedBytes": "32"
+        },
+        {
+          "key": "PI_PLAY_NARROW",
+          "nativeValue": 26,
+          "fieldToken": "0x400066a",
+          "metadataDefaultOffset": 798,
+          "encodedBytes": "34"
+        },
+        {
+          "key": "PI_MOVE_INTO_CHANNELS",
+          "nativeValue": 27,
+          "fieldToken": "0x400066b",
+          "metadataDefaultOffset": 799,
+          "encodedBytes": "36"
+        },
+        {
+          "key": "PI_SWITCH_POSITION",
+          "nativeValue": 28,
+          "fieldToken": "0x400066c",
+          "metadataDefaultOffset": 800,
+          "encodedBytes": "38"
+        },
+        {
+          "key": "PI_HIGHER_PRESSING_INTENSITY",
+          "nativeValue": 29,
+          "fieldToken": "0x400066d",
+          "metadataDefaultOffset": 801,
+          "encodedBytes": "3a"
+        },
+        {
+          "key": "PI_LOWER_PRESSING_INTENSITY",
+          "nativeValue": 30,
+          "fieldToken": "0x400066e",
+          "metadataDefaultOffset": 802,
+          "encodedBytes": "3c"
+        },
+        {
+          "key": "PI_GET_STUCK_IN",
+          "nativeValue": 31,
+          "fieldToken": "0x400066f",
+          "metadataDefaultOffset": 803,
+          "encodedBytes": "3e"
+        },
+        {
+          "key": "PI_STAY_ON_FEET",
+          "nativeValue": 32,
+          "fieldToken": "0x4000670",
+          "metadataDefaultOffset": 804,
+          "encodedBytes": "40"
+        },
+        {
+          "key": "PI_MARK_TIGHTER",
+          "nativeValue": 33,
+          "fieldToken": "0x4000671",
+          "metadataDefaultOffset": 805,
+          "encodedBytes": "42"
+        },
+        {
+          "key": "PI_MARK_SPECIFIC_PLAYER",
+          "nativeValue": 34,
+          "fieldToken": "0x4000672",
+          "metadataDefaultOffset": 806,
+          "encodedBytes": "44"
+        },
+        {
+          "key": "PI_MARK_SPECIFIC_POSITION",
+          "nativeValue": 35,
+          "fieldToken": "0x4000673",
+          "metadataDefaultOffset": 807,
+          "encodedBytes": "46"
+        },
+        {
+          "key": "PI_ATTACK_BOX_SIDE_CENTRE",
+          "nativeValue": 36,
+          "fieldToken": "0x4000674",
+          "metadataDefaultOffset": 808,
+          "encodedBytes": "48"
+        },
+        {
+          "key": "PI_ATTACK_BOX_SIDE_LEFT",
+          "nativeValue": 37,
+          "fieldToken": "0x4000675",
+          "metadataDefaultOffset": 809,
+          "encodedBytes": "4a"
+        },
+        {
+          "key": "PI_ATTACK_BOX_SIDE_RIGHT",
+          "nativeValue": 38,
+          "fieldToken": "0x4000676",
+          "metadataDefaultOffset": 810,
+          "encodedBytes": "4c"
+        },
+        {
+          "key": "PI_ATTACK_BOX_SIDE_NEAR_POST",
+          "nativeValue": 39,
+          "fieldToken": "0x4000677",
+          "metadataDefaultOffset": 811,
+          "encodedBytes": "4e"
+        },
+        {
+          "key": "PI_ATTACK_BOX_SIDE_FAR_POST",
+          "nativeValue": 40,
+          "fieldToken": "0x4000678",
+          "metadataDefaultOffset": 812,
+          "encodedBytes": "50"
+        },
+        {
+          "key": "PI_ATTACK_FRONT_ZONE",
+          "nativeValue": 41,
+          "fieldToken": "0x4000679",
+          "metadataDefaultOffset": 813,
+          "encodedBytes": "52"
+        },
+        {
+          "key": "PI_ATTACK_BACK_ZONE",
+          "nativeValue": 42,
+          "fieldToken": "0x400067a",
+          "metadataDefaultOffset": 814,
+          "encodedBytes": "54"
+        }
+      ]
+    },
+    {
+      "group": "mentality",
+      "gameType": "FM.UI.TacticMentalities",
+      "underlyingType": "System.Int32",
+      "entries": [
+        {
+          "key": "None",
+          "nativeValue": 0,
+          "fieldToken": "0x4000737",
+          "metadataDefaultOffset": 1696,
+          "encodedBytes": "00"
+        },
+        {
+          "key": "VeryDefensive",
+          "nativeValue": 1,
+          "fieldToken": "0x4000738",
+          "metadataDefaultOffset": 1697,
+          "encodedBytes": "02"
+        },
+        {
+          "key": "Defensive",
+          "nativeValue": 2,
+          "fieldToken": "0x4000739",
+          "metadataDefaultOffset": 1698,
+          "encodedBytes": "04"
+        },
+        {
+          "key": "Cautious",
+          "nativeValue": 3,
+          "fieldToken": "0x400073a",
+          "metadataDefaultOffset": 1699,
+          "encodedBytes": "06"
+        },
+        {
+          "key": "Balanced",
+          "nativeValue": 4,
+          "fieldToken": "0x400073b",
+          "metadataDefaultOffset": 1700,
+          "encodedBytes": "08"
+        },
+        {
+          "key": "Positive",
+          "nativeValue": 5,
+          "fieldToken": "0x400073c",
+          "metadataDefaultOffset": 1701,
+          "encodedBytes": "0a"
+        },
+        {
+          "key": "Attacking",
+          "nativeValue": 6,
+          "fieldToken": "0x400073d",
+          "metadataDefaultOffset": 1702,
+          "encodedBytes": "0c"
+        },
+        {
+          "key": "VeryAttacking",
+          "nativeValue": 7,
+          "fieldToken": "0x400073e",
+          "metadataDefaultOffset": 1703,
+          "encodedBytes": "0e"
+        }
+      ]
+    },
+    {
+      "group": "teamInstruction",
+      "gameType": "FM.UI.TacticTeamInstructions",
+      "underlyingType": "System.Int32",
+      "entries": [
+        {
+          "key": "Invalid",
+          "nativeValue": -1,
+          "fieldToken": "0x4000745",
+          "metadataDefaultOffset": 1708,
+          "encodedBytes": "01"
+        },
+        {
+          "key": "Formation",
+          "nativeValue": 0,
+          "fieldToken": "0x4000746",
+          "metadataDefaultOffset": 1709,
+          "encodedBytes": "00"
+        },
+        {
+          "key": "PassingDirectness",
+          "nativeValue": 1,
+          "fieldToken": "0x4000747",
+          "metadataDefaultOffset": 1710,
+          "encodedBytes": "02"
+        },
+        {
+          "key": "PassingVerticality",
+          "nativeValue": 2,
+          "fieldToken": "0x4000748",
+          "metadataDefaultOffset": 1711,
+          "encodedBytes": "04"
+        },
+        {
+          "key": "AttackingTransition",
+          "nativeValue": 3,
+          "fieldToken": "0x4000749",
+          "metadataDefaultOffset": 1712,
+          "encodedBytes": "06"
+        },
+        {
+          "key": "TeamWidth",
+          "nativeValue": 4,
+          "fieldToken": "0x400074a",
+          "metadataDefaultOffset": 1713,
+          "encodedBytes": "08"
+        },
+        {
+          "key": "CreativeFreedom",
+          "nativeValue": 5,
+          "fieldToken": "0x400074b",
+          "metadataDefaultOffset": 1714,
+          "encodedBytes": "0a"
+        },
+        {
+          "key": "PlayForSetPieces",
+          "nativeValue": 6,
+          "fieldToken": "0x400074c",
+          "metadataDefaultOffset": 1715,
+          "encodedBytes": "0c"
+        },
+        {
+          "key": "TimeWasting",
+          "nativeValue": 7,
+          "fieldToken": "0x400074d",
+          "metadataDefaultOffset": 1716,
+          "encodedBytes": "0e"
+        },
+        {
+          "key": "LineOfEngagement",
+          "nativeValue": 8,
+          "fieldToken": "0x400074e",
+          "metadataDefaultOffset": 1717,
+          "encodedBytes": "10"
+        },
+        {
+          "key": "DefensiveLine",
+          "nativeValue": 9,
+          "fieldToken": "0x400074f",
+          "metadataDefaultOffset": 1718,
+          "encodedBytes": "12"
+        },
+        {
+          "key": "PressingTrigger",
+          "nativeValue": 10,
+          "fieldToken": "0x4000750",
+          "metadataDefaultOffset": 1719,
+          "encodedBytes": "14"
+        },
+        {
+          "key": "DefensiveTransition",
+          "nativeValue": 11,
+          "fieldToken": "0x4000751",
+          "metadataDefaultOffset": 1720,
+          "encodedBytes": "16"
+        },
+        {
+          "key": "Tackling",
+          "nativeValue": 12,
+          "fieldToken": "0x4000752",
+          "metadataDefaultOffset": 1721,
+          "encodedBytes": "18"
+        },
+        {
+          "key": "TacticalStyle",
+          "nativeValue": 13,
+          "fieldToken": "0x4000753",
+          "metadataDefaultOffset": 1722,
+          "encodedBytes": "1a"
+        },
+        {
+          "key": "Mentality",
+          "nativeValue": 14,
+          "fieldToken": "0x4000754",
+          "metadataDefaultOffset": 1723,
+          "encodedBytes": "1c"
+        },
+        {
+          "key": "DefensiveLineBehaviour",
+          "nativeValue": 15,
+          "fieldToken": "0x4000755",
+          "metadataDefaultOffset": 1724,
+          "encodedBytes": "1e"
+        },
+        {
+          "key": "GoalkeeperDistributionTarget",
+          "nativeValue": 16,
+          "fieldToken": "0x4000756",
+          "metadataDefaultOffset": 1725,
+          "encodedBytes": "20"
+        },
+        {
+          "key": "GoalkeeperDistributionSpeed",
+          "nativeValue": 17,
+          "fieldToken": "0x4000757",
+          "metadataDefaultOffset": 1726,
+          "encodedBytes": "22"
+        },
+        {
+          "key": "Patience",
+          "nativeValue": 18,
+          "fieldToken": "0x4000758",
+          "metadataDefaultOffset": 1727,
+          "encodedBytes": "24"
+        },
+        {
+          "key": "Dribbling",
+          "nativeValue": 19,
+          "fieldToken": "0x4000759",
+          "metadataDefaultOffset": 1728,
+          "encodedBytes": "26"
+        },
+        {
+          "key": "PassReception",
+          "nativeValue": 20,
+          "fieldToken": "0x400075a",
+          "metadataDefaultOffset": 1729,
+          "encodedBytes": "28"
+        },
+        {
+          "key": "Tempo",
+          "nativeValue": 21,
+          "fieldToken": "0x400075b",
+          "metadataDefaultOffset": 1730,
+          "encodedBytes": "2a"
+        },
+        {
+          "key": "CrossEngagement",
+          "nativeValue": 22,
+          "fieldToken": "0x400075c",
+          "metadataDefaultOffset": 1731,
+          "encodedBytes": "2c"
+        },
+        {
+          "key": "PreventShortGKDistribution",
+          "nativeValue": 23,
+          "fieldToken": "0x400075d",
+          "metadataDefaultOffset": 1732,
+          "encodedBytes": "2e"
+        },
+        {
+          "key": "BuildUpStrategy",
+          "nativeValue": 24,
+          "fieldToken": "0x400075e",
+          "metadataDefaultOffset": 1733,
+          "encodedBytes": "30"
+        },
+        {
+          "key": "PressingTrap",
+          "nativeValue": 25,
+          "fieldToken": "0x400075f",
+          "metadataDefaultOffset": 1734,
+          "encodedBytes": "32"
+        },
+        {
+          "key": "CrossingStyle",
+          "nativeValue": 26,
+          "fieldToken": "0x4000760",
+          "metadataDefaultOffset": 1735,
+          "encodedBytes": "34"
+        },
+        {
+          "key": "ShotsFromDistance",
+          "nativeValue": 27,
+          "fieldToken": "0x4000761",
+          "metadataDefaultOffset": 1736,
+          "encodedBytes": "36"
+        },
+        {
+          "key": "SupportingRuns",
+          "nativeValue": 28,
+          "fieldToken": "0x4000762",
+          "metadataDefaultOffset": 1737,
+          "encodedBytes": "38"
+        },
+        {
+          "key": "GoalKicks",
+          "nativeValue": 29,
+          "fieldToken": "0x4000763",
+          "metadataDefaultOffset": 1738,
+          "encodedBytes": "3a"
+        },
+        {
+          "key": "ProgressThrough",
+          "nativeValue": 30,
+          "fieldToken": "0x4000764",
+          "metadataDefaultOffset": 1739,
+          "encodedBytes": "3c"
+        },
+        {
+          "key": "SupportingRunsSecondary",
+          "nativeValue": 31,
+          "fieldToken": "0x4000765",
+          "metadataDefaultOffset": 1740,
+          "encodedBytes": "3e"
+        },
+        {
+          "key": "GoalkeeperUpForAttackingSetPieces",
+          "nativeValue": 32,
+          "fieldToken": "0x4000766",
+          "metadataDefaultOffset": 1741,
+          "encodedBytes": "40"
+        }
+      ]
+    },
+    {
+      "group": "instructionPhase",
+      "gameType": "FM.UI.TeamInstructionPhaseID",
+      "underlyingType": "System.Int32",
+      "entries": [
+        {
+          "key": "Invalid",
+          "nativeValue": -1,
+          "fieldToken": "0x4000768",
+          "metadataDefaultOffset": 1742,
+          "encodedBytes": "01"
+        },
+        {
+          "key": "InPossessionDefault",
+          "nativeValue": 0,
+          "fieldToken": "0x4000769",
+          "metadataDefaultOffset": 1743,
+          "encodedBytes": "00"
+        },
+        {
+          "key": "FinalThird",
+          "nativeValue": 1,
+          "fieldToken": "0x400076a",
+          "metadataDefaultOffset": 1744,
+          "encodedBytes": "02"
+        },
+        {
+          "key": "Progression",
+          "nativeValue": 2,
+          "fieldToken": "0x400076b",
+          "metadataDefaultOffset": 1745,
+          "encodedBytes": "04"
+        },
+        {
+          "key": "BuildUp",
+          "nativeValue": 3,
+          "fieldToken": "0x400076c",
+          "metadataDefaultOffset": 1746,
+          "encodedBytes": "06"
+        },
+        {
+          "key": "OutOfPossessionDefault",
+          "nativeValue": 4,
+          "fieldToken": "0x400076d",
+          "metadataDefaultOffset": 1747,
+          "encodedBytes": "08"
+        },
+        {
+          "key": "HighPress",
+          "nativeValue": 5,
+          "fieldToken": "0x400076e",
+          "metadataDefaultOffset": 1748,
+          "encodedBytes": "0a"
+        },
+        {
+          "key": "MidBlock",
+          "nativeValue": 6,
+          "fieldToken": "0x400076f",
+          "metadataDefaultOffset": 1749,
+          "encodedBytes": "0c"
+        },
+        {
+          "key": "LowBlock",
+          "nativeValue": 7,
+          "fieldToken": "0x4000770",
+          "metadataDefaultOffset": 1750,
+          "encodedBytes": "0e"
+        },
+        {
+          "key": "SupportingRuns",
+          "nativeValue": 8,
+          "fieldToken": "0x4000771",
+          "metadataDefaultOffset": 1751,
+          "encodedBytes": "10"
+        },
+        {
+          "key": "Dribbling",
+          "nativeValue": 9,
+          "fieldToken": "0x4000772",
+          "metadataDefaultOffset": 1752,
+          "encodedBytes": "12"
+        },
+        {
+          "key": "PressingTrap",
+          "nativeValue": 10,
+          "fieldToken": "0x4000773",
+          "metadataDefaultOffset": 1753,
+          "encodedBytes": "14"
+        },
+        {
+          "key": "ProgressThrough",
+          "nativeValue": 11,
+          "fieldToken": "0x4000774",
+          "metadataDefaultOffset": 1754,
+          "encodedBytes": "16"
+        },
+        {
+          "key": "GKDistributeTo",
+          "nativeValue": 12,
+          "fieldToken": "0x4000775",
+          "metadataDefaultOffset": 1755,
+          "encodedBytes": "18"
+        }
+      ]
+    },
+    {
+      "group": "teamInstructionOption",
+      "gameType": "FM.UI.TacticTeamInstructionOptions",
+      "underlyingType": "System.UInt32",
+      "entries": [
+        {
+          "key": "None",
+          "nativeValue": 0,
+          "fieldToken": "0x400077d",
+          "metadataDefaultOffset": 1761,
+          "encodedBytes": "00"
+        },
+        {
+          "key": "PassingStyleMuchShorter",
+          "nativeValue": 1985571685,
+          "fieldToken": "0x400077e",
+          "metadataDefaultOffset": 1762,
+          "encodedBytes": "f0656b5976"
+        },
+        {
+          "key": "PassingStyleShorter",
+          "nativeValue": 1146434657,
+          "fieldToken": "0x400077f",
+          "metadataDefaultOffset": 1767,
+          "encodedBytes": "f061345544"
+        },
+        {
+          "key": "PassingDirectnessNone",
+          "nativeValue": 1483944022,
+          "fieldToken": "0x4000780",
+          "metadataDefaultOffset": 1772,
+          "encodedBytes": "f056307358"
+        },
+        {
+          "key": "PassingStyleMoreDirect",
+          "nativeValue": 2019653698,
+          "fieldToken": "0x4000781",
+          "metadataDefaultOffset": 1777,
+          "encodedBytes": "f042786178"
+        },
+        {
+          "key": "PassingStyleMuchMoreDirect",
+          "nativeValue": 1867543624,
+          "fieldToken": "0x4000782",
+          "metadataDefaultOffset": 1782,
+          "encodedBytes": "f04874506f"
+        },
+        {
+          "key": "MuchLowerTempo",
+          "nativeValue": 1498756423,
+          "fieldToken": "0x4000783",
+          "metadataDefaultOffset": 1787,
+          "encodedBytes": "f047355559"
+        },
+        {
+          "key": "LowerTempo",
+          "nativeValue": 1311996258,
+          "fieldToken": "0x4000784",
+          "metadataDefaultOffset": 1792,
+          "encodedBytes": "f06279334e"
+        },
+        {
+          "key": "TempoNone",
+          "nativeValue": 1496610426,
+          "fieldToken": "0x4000785",
+          "metadataDefaultOffset": 1797,
+          "encodedBytes": "f07a763459"
+        },
+        {
+          "key": "HigherTempo",
+          "nativeValue": 1345339954,
+          "fieldToken": "0x4000786",
+          "metadataDefaultOffset": 1802,
+          "encodedBytes": "f032423050"
+        },
+        {
+          "key": "MuchHigherTempo",
+          "nativeValue": 543778113,
+          "fieldToken": "0x4000787",
+          "metadataDefaultOffset": 1807,
+          "encodedBytes": "f041656920"
+        },
+        {
+          "key": "WasteTimeLessOften",
+          "nativeValue": 1315850041,
+          "fieldToken": "0x4000788",
+          "metadataDefaultOffset": 1812,
+          "encodedBytes": "f039476e4e"
+        },
+        {
+          "key": "WasteTimeStandard",
+          "nativeValue": 1329030726,
+          "fieldToken": "0x4000789",
+          "metadataDefaultOffset": 1817,
+          "encodedBytes": "f04666374f"
+        },
+        {
+          "key": "WasteTimeMoreOften",
+          "nativeValue": 1733973351,
+          "fieldToken": "0x400078a",
+          "metadataDefaultOffset": 1822,
+          "encodedBytes": "f067555a67"
+        },
+        {
+          "key": "AttackTransitionCounter",
+          "nativeValue": 1734436950,
+          "fieldToken": "0x400078b",
+          "metadataDefaultOffset": 1827,
+          "encodedBytes": "f056686167"
+        },
+        {
+          "key": "AttackingTransitionNone",
+          "nativeValue": 846284410,
+          "fieldToken": "0x400078c",
+          "metadataDefaultOffset": 1832,
+          "encodedBytes": "f07a467132"
+        },
+        {
+          "key": "AttackTransitionHoldShape",
+          "nativeValue": 1450726497,
+          "fieldToken": "0x400078d",
+          "metadataDefaultOffset": 1837,
+          "encodedBytes": "f061547856"
+        },
+        {
+          "key": "SetupMuchNarrowerInPossession",
+          "nativeValue": 1716541542,
+          "fieldToken": "0x400078e",
+          "metadataDefaultOffset": 1842,
+          "encodedBytes": "f066585066"
+        },
+        {
+          "key": "SetupNarrowerInPossession",
+          "nativeValue": 1111652208,
+          "fieldToken": "0x400078f",
+          "metadataDefaultOffset": 1847,
+          "encodedBytes": "f070774242"
+        },
+        {
+          "key": "TeamWidthNone",
+          "nativeValue": 1951095402,
+          "fieldToken": "0x4000790",
+          "metadataDefaultOffset": 1852,
+          "encodedBytes": "f06a5a4b74"
+        },
+        {
+          "key": "SetupWiderInPossession",
+          "nativeValue": 1244744824,
+          "fieldToken": "0x4000791",
+          "metadataDefaultOffset": 1857,
+          "encodedBytes": "f0784c314a"
+        },
+        {
+          "key": "SetupMuchWiderInPossession",
+          "nativeValue": 1347573861,
+          "fieldToken": "0x4000792",
+          "metadataDefaultOffset": 1862,
+          "encodedBytes": "f065585250"
+        },
+        {
+          "key": "PlayForSetPieces",
+          "nativeValue": 896626297,
+          "fieldToken": "0x4000793",
+          "metadataDefaultOffset": 1867,
+          "encodedBytes": "f0796e7135"
+        },
+        {
+          "key": "PlayForSetPiecesNone",
+          "nativeValue": 1869829494,
+          "fieldToken": "0x4000794",
+          "metadataDefaultOffset": 1872,
+          "encodedBytes": "f07655736f"
+        },
+        {
+          "key": "GoalkeeperUpForAttackingSetPieces",
+          "nativeValue": 1968654134,
+          "fieldToken": "0x4000795",
+          "metadataDefaultOffset": 1877,
+          "encodedBytes": "f036475775"
+        },
+        {
+          "key": "GoalkeeperUpForAttackingSetPiecesNone",
+          "nativeValue": 1466265977,
+          "fieldToken": "0x4000796",
+          "metadataDefaultOffset": 1882,
+          "encodedBytes": "f079716557"
+        },
+        {
+          "key": "BeMoreExpressive",
+          "nativeValue": 1297429358,
+          "fieldToken": "0x4000797",
+          "metadataDefaultOffset": 1887,
+          "encodedBytes": "f06e33554d"
+        },
+        {
+          "key": "CreativeFreedomNone",
+          "nativeValue": 1934574368,
+          "fieldToken": "0x4000798",
+          "metadataDefaultOffset": 1892,
+          "encodedBytes": "f020434f73"
+        },
+        {
+          "key": "BeMoreDisciplined",
+          "nativeValue": 1752052821,
+          "fieldToken": "0x4000799",
+          "metadataDefaultOffset": 1897,
+          "encodedBytes": "f055346e68"
+        },
+        {
+          "key": "PlayThroughPress",
+          "nativeValue": 1365857100,
+          "fieldToken": "0x400079a",
+          "metadataDefaultOffset": 1902,
+          "encodedBytes": "f04c536951"
+        },
+        {
+          "key": "BuildUpStrategyNone",
+          "nativeValue": 1732331848,
+          "fieldToken": "0x400079b",
+          "metadataDefaultOffset": 1907,
+          "encodedBytes": "f048494167"
+        },
+        {
+          "key": "BypassPress",
+          "nativeValue": 1702379875,
+          "fieldToken": "0x400079c",
+          "metadataDefaultOffset": 1912,
+          "encodedBytes": "f063417865"
+        },
+        {
+          "key": "GoalKicksShort",
+          "nativeValue": 1730167140,
+          "fieldToken": "0x400079d",
+          "metadataDefaultOffset": 1917,
+          "encodedBytes": "f064412067"
+        },
+        {
+          "key": "GoalKicksNone",
+          "nativeValue": 1248478788,
+          "fieldToken": "0x400079e",
+          "metadataDefaultOffset": 1922,
+          "encodedBytes": "f044466a4a"
+        },
+        {
+          "key": "GoalKicksLong",
+          "nativeValue": 1749839698,
+          "fieldToken": "0x400079f",
+          "metadataDefaultOffset": 1927,
+          "encodedBytes": "f0526f4c68"
+        },
+        {
+          "key": "GKDistributionPaceSlow",
+          "nativeValue": 1936095309,
+          "fieldToken": "0x40007a0",
+          "metadataDefaultOffset": 1932,
+          "encodedBytes": "f04d786673"
+        },
+        {
+          "key": "GKDistributionPaceNone",
+          "nativeValue": 842232368,
+          "fieldToken": "0x40007a1",
+          "metadataDefaultOffset": 1937,
+          "encodedBytes": "f030723332"
+        },
+        {
+          "key": "GKDistributionPaceQuick",
+          "nativeValue": 1380137303,
+          "fieldToken": "0x40007a2",
+          "metadataDefaultOffset": 1942,
+          "encodedBytes": "f057394352"
+        },
+        {
+          "key": "GKDistributionTargetNone",
+          "nativeValue": 1398290509,
+          "fieldToken": "0x40007a3",
+          "metadataDefaultOffset": 1947,
+          "encodedBytes": "f04d385853"
+        },
+        {
+          "key": "GKDistributionTargetCentrebacks",
+          "nativeValue": 1097811032,
+          "fieldToken": "0x40007a4",
+          "metadataDefaultOffset": 1952,
+          "encodedBytes": "f058446f41"
+        },
+        {
+          "key": "GKDistributionTargetFullbacks",
+          "nativeValue": 1732531317,
+          "fieldToken": "0x40007a5",
+          "metadataDefaultOffset": 1957,
+          "encodedBytes": "f075544467"
+        },
+        {
+          "key": "GKDistributionTargetFlanks",
+          "nativeValue": 2001361485,
+          "fieldToken": "0x40007a6",
+          "metadataDefaultOffset": 1962,
+          "encodedBytes": "f04d5a4a77"
+        },
+        {
+          "key": "GKDistributionTargetPlaymaker",
+          "nativeValue": 543316536,
+          "fieldToken": "0x40007a7",
+          "metadataDefaultOffset": 1967,
+          "encodedBytes": "f0385a6220"
+        },
+        {
+          "key": "GKDistributionTargetTargetman",
+          "nativeValue": 1362654530,
+          "fieldToken": "0x40007a8",
+          "metadataDefaultOffset": 1972,
+          "encodedBytes": "f042753851"
+        },
+        {
+          "key": "GKDistributionTargetClearOppositionDefence",
+          "nativeValue": 1664119088,
+          "fieldToken": "0x40007a9",
+          "metadataDefaultOffset": 1977,
+          "encodedBytes": "f030713063"
+        },
+        {
+          "key": "LookForUnderlapLeft",
+          "nativeValue": 1246451814,
+          "fieldToken": "0x40007aa",
+          "metadataDefaultOffset": 1982,
+          "encodedBytes": "f066584b4a"
+        },
+        {
+          "key": "LookForUnderlapRight",
+          "nativeValue": 894725200,
+          "fieldToken": "0x40007ab",
+          "metadataDefaultOffset": 1987,
+          "encodedBytes": "f0506c5435"
+        },
+        {
+          "key": "LookForUnderlapBoth",
+          "nativeValue": 1848850767,
+          "fieldToken": "0x40007ac",
+          "metadataDefaultOffset": 1992,
+          "encodedBytes": "f04f39336e"
+        },
+        {
+          "key": "LookForUnderlapNone",
+          "nativeValue": 1128871265,
+          "fieldToken": "0x40007ad",
+          "metadataDefaultOffset": 1997,
+          "encodedBytes": "f061354943"
+        },
+        {
+          "key": "LookForOverlapBoth",
+          "nativeValue": 809924212,
+          "fieldToken": "0x40007ae",
+          "metadataDefaultOffset": 2002,
+          "encodedBytes": "f074764630"
+        },
+        {
+          "key": "LookForOverlapLeft",
+          "nativeValue": 1496789296,
+          "fieldToken": "0x40007af",
+          "metadataDefaultOffset": 2007,
+          "encodedBytes": "f030313759"
+        },
+        {
+          "key": "LookForOverlapRight",
+          "nativeValue": 1484157235,
+          "fieldToken": "0x40007b0",
+          "metadataDefaultOffset": 2012,
+          "encodedBytes": "f033717658"
+        },
+        {
+          "key": "LookForOverlapNone",
+          "nativeValue": 1700947790,
+          "fieldToken": "0x40007b1",
+          "metadataDefaultOffset": 2017,
+          "encodedBytes": "f04e676265"
+        },
+        {
+          "key": "RunAtDefence",
+          "nativeValue": 1313559094,
+          "fieldToken": "0x40007b2",
+          "metadataDefaultOffset": 2022,
+          "encodedBytes": "f036524b4e"
+        },
+        {
+          "key": "DribblingNone",
+          "nativeValue": 1480870768,
+          "fieldToken": "0x40007b3",
+          "metadataDefaultOffset": 2027,
+          "encodedBytes": "f0704b4458"
+        },
+        {
+          "key": "DribbleLess",
+          "nativeValue": 946684999,
+          "fieldToken": "0x40007b4",
+          "metadataDefaultOffset": 2032,
+          "encodedBytes": "f047446d38"
+        },
+        {
+          "key": "FocusPlayDownTheLeftFlank",
+          "nativeValue": 2001548153,
+          "fieldToken": "0x40007b5",
+          "metadataDefaultOffset": 2037,
+          "encodedBytes": "f079334d77"
+        },
+        {
+          "key": "FocusPlayDownTheRightFlank",
+          "nativeValue": 1299723626,
+          "fieldToken": "0x40007b6",
+          "metadataDefaultOffset": 2042,
+          "encodedBytes": "f06a35784d"
+        },
+        {
+          "key": "FocusPlayDownTheMiddle",
+          "nativeValue": 1465200750,
+          "fieldToken": "0x40007b7",
+          "metadataDefaultOffset": 2047,
+          "encodedBytes": "f06e305557"
+        },
+        {
+          "key": "FocusPlayDownBothFlanks",
+          "nativeValue": 1849981002,
+          "fieldToken": "0x40007b8",
+          "metadataDefaultOffset": 2052,
+          "encodedBytes": "f04a78446e"
+        },
+        {
+          "key": "ProgressThroughNone",
+          "nativeValue": 1800754547,
+          "fieldToken": "0x40007b9",
+          "metadataDefaultOffset": 2057,
+          "encodedBytes": "f07355556b"
+        },
+        {
+          "key": "PassingReceptionIntoSpace",
+          "nativeValue": 1987666283,
+          "fieldToken": "0x40007ba",
+          "metadataDefaultOffset": 2062,
+          "encodedBytes": "f06b617976"
+        },
+        {
+          "key": "PassReceptionNone",
+          "nativeValue": 1196126273,
+          "fieldToken": "0x40007bb",
+          "metadataDefaultOffset": 2067,
+          "encodedBytes": "f041704b47"
+        },
+        {
+          "key": "PassingReceptionIntoFeet",
+          "nativeValue": 1817268034,
+          "fieldToken": "0x40007bc",
+          "metadataDefaultOffset": 2072,
+          "encodedBytes": "f0424f516c"
+        },
+        {
+          "key": "WorkBallIntoBox",
+          "nativeValue": 1196903216,
+          "fieldToken": "0x40007bd",
+          "metadataDefaultOffset": 2077,
+          "encodedBytes": "f0304b5747"
+        },
+        {
+          "key": "PatienceNone",
+          "nativeValue": 1364668513,
+          "fieldToken": "0x40007be",
+          "metadataDefaultOffset": 2082,
+          "encodedBytes": "f061305751"
+        },
+        {
+          "key": "HitEarlyCrosses",
+          "nativeValue": 844190326,
+          "fieldToken": "0x40007bf",
+          "metadataDefaultOffset": 2087,
+          "encodedBytes": "f076525132"
+        },
+        {
+          "key": "ShotsFromDistanceShootOnSight",
+          "nativeValue": 1799907952,
+          "fieldToken": "0x40007c0",
+          "metadataDefaultOffset": 2092,
+          "encodedBytes": "f0706a486b"
+        },
+        {
+          "key": "ShotsFromDistanceNone",
+          "nativeValue": 1951290700,
+          "fieldToken": "0x40007c1",
+          "metadataDefaultOffset": 2097,
+          "encodedBytes": "f04c554e74"
+        },
+        {
+          "key": "ShotsFromDistanceStayPatient",
+          "nativeValue": 2021157752,
+          "fieldToken": "0x40007c2",
+          "metadataDefaultOffset": 2102,
+          "encodedBytes": "f0786b7878"
+        },
+        {
+          "key": "CrossingNone",
+          "nativeValue": 1817334343,
+          "fieldToken": "0x40007c3",
+          "metadataDefaultOffset": 2107,
+          "encodedBytes": "f04752526c"
+        },
+        {
+          "key": "LowCrosses",
+          "nativeValue": 542589235,
+          "fieldToken": "0x40007c4",
+          "metadataDefaultOffset": 2112,
+          "encodedBytes": "f033415720"
+        },
+        {
+          "key": "FloatCrosses",
+          "nativeValue": 1649964405,
+          "fieldToken": "0x40007c5",
+          "metadataDefaultOffset": 2117,
+          "encodedBytes": "f075755862"
+        },
+        {
+          "key": "WhippedCrosses",
+          "nativeValue": 1850439286,
+          "fieldToken": "0x40007c6",
+          "metadataDefaultOffset": 2122,
+          "encodedBytes": "f076764b6e"
+        },
+        {
+          "key": "LineOfEngagementHigh",
+          "nativeValue": 2033537859,
+          "fieldToken": "0x40007c7",
+          "metadataDefaultOffset": 2127,
+          "encodedBytes": "f043533579"
+        },
+        {
+          "key": "LineOfEngagementMid",
+          "nativeValue": 1196979288,
+          "fieldToken": "0x40007c8",
+          "metadataDefaultOffset": 2132,
+          "encodedBytes": "f058745847"
+        },
+        {
+          "key": "LineOfEngagementLow",
+          "nativeValue": 927550517,
+          "fieldToken": "0x40007c9",
+          "metadataDefaultOffset": 2137,
+          "encodedBytes": "f0354c4937"
+        },
+        {
+          "key": "DefensiveLineMuchHigher",
+          "nativeValue": 1735747406,
+          "fieldToken": "0x40007ca",
+          "metadataDefaultOffset": 2142,
+          "encodedBytes": "f04e677567"
+        },
+        {
+          "key": "DefensiveLineHigherDefensiveLine",
+          "nativeValue": 1329018200,
+          "fieldToken": "0x40007cb",
+          "metadataDefaultOffset": 2147,
+          "encodedBytes": "f05835374f"
+        },
+        {
+          "key": "DefensiveLineStandard",
+          "nativeValue": 894978671,
+          "fieldToken": "0x40007cc",
+          "metadataDefaultOffset": 2152,
+          "encodedBytes": "f06f4a5835"
+        },
+        {
+          "key": "DefensiveLineDeeper",
+          "nativeValue": 807423041,
+          "fieldToken": "0x40007cd",
+          "metadataDefaultOffset": 2157,
+          "encodedBytes": "f0414c2030"
+        },
+        {
+          "key": "DefensiveLineMuchDeeper",
+          "nativeValue": 2003456321,
+          "fieldToken": "0x40007ce",
+          "metadataDefaultOffset": 2162,
+          "encodedBytes": "f041516a77"
+        },
+        {
+          "key": "HoldLine",
+          "nativeValue": 825575765,
+          "fieldToken": "0x40007cf",
+          "metadataDefaultOffset": 2167,
+          "encodedBytes": "f055493531"
+        },
+        {
+          "key": "DefensiveLineSecondaryStandard",
+          "nativeValue": 1397124971,
+          "fieldToken": "0x40007d0",
+          "metadataDefaultOffset": 2172,
+          "encodedBytes": "f06b6f4653"
+        },
+        {
+          "key": "DropOff",
+          "nativeValue": 1466132292,
+          "fieldToken": "0x40007d1",
+          "metadataDefaultOffset": 2177,
+          "encodedBytes": "f044676357"
+        },
+        {
+          "key": "PressingIntensityMuchLower",
+          "nativeValue": 1500664391,
+          "fieldToken": "0x40007d2",
+          "metadataDefaultOffset": 2182,
+          "encodedBytes": "f047527259"
+        },
+        {
+          "key": "PressingIntensityLower",
+          "nativeValue": 1985168495,
+          "fieldToken": "0x40007d3",
+          "metadataDefaultOffset": 2187,
+          "encodedBytes": "f06f445376"
+        },
+        {
+          "key": "PressingIntensityNone",
+          "nativeValue": 1313689463,
+          "fieldToken": "0x40007d4",
+          "metadataDefaultOffset": 2192,
+          "encodedBytes": "f0774f4d4e"
+        },
+        {
+          "key": "PressingIntensityHigher",
+          "nativeValue": 2000905329,
+          "fieldToken": "0x40007d5",
+          "metadataDefaultOffset": 2197,
+          "encodedBytes": "f071644377"
+        },
+        {
+          "key": "PressingIntensityMuchHigher",
+          "nativeValue": 1450268022,
+          "fieldToken": "0x40007d6",
+          "metadataDefaultOffset": 2202,
+          "encodedBytes": "f076557156"
+        },
+        {
+          "key": "DefenceTransitionCounterpress",
+          "nativeValue": 928473934,
+          "fieldToken": "0x40007d7",
+          "metadataDefaultOffset": 2207,
+          "encodedBytes": "f04e635737"
+        },
+        {
+          "key": "DefensiveTransitionNone",
+          "nativeValue": 1396068403,
+          "fieldToken": "0x40007d8",
+          "metadataDefaultOffset": 2212,
+          "encodedBytes": "f033503653"
+        },
+        {
+          "key": "DefenceTransitionRegroup",
+          "nativeValue": 2001753209,
+          "fieldToken": "0x40007d9",
+          "metadataDefaultOffset": 2217,
+          "encodedBytes": "f079545077"
+        },
+        {
+          "key": "GetStuckIn",
+          "nativeValue": 1498428227,
+          "fieldToken": "0x40007da",
+          "metadataDefaultOffset": 2222,
+          "encodedBytes": "f043335059"
+        },
+        {
+          "key": "TacklingNone",
+          "nativeValue": 1297249398,
+          "fieldToken": "0x40007db",
+          "metadataDefaultOffset": 2227,
+          "encodedBytes": "f07674524d"
+        },
+        {
+          "key": "StayOnFeet",
+          "nativeValue": 896480825,
+          "fieldToken": "0x40007dc",
+          "metadataDefaultOffset": 2232,
+          "encodedBytes": "f039366f35"
+        },
+        {
+          "key": "PreventShortGKDistribution",
+          "nativeValue": 1748587383,
+          "fieldToken": "0x40007dd",
+          "metadataDefaultOffset": 2237,
+          "encodedBytes": "f077533968"
+        },
+        {
+          "key": "PreventShortGKDistributionNone",
+          "nativeValue": 1667524405,
+          "fieldToken": "0x40007de",
+          "metadataDefaultOffset": 2242,
+          "encodedBytes": "f035676463"
+        },
+        {
+          "key": "PressingTrapIn",
+          "nativeValue": 1870092139,
+          "fieldToken": "0x40007df",
+          "metadataDefaultOffset": 2247,
+          "encodedBytes": "f06b57776f"
+        },
+        {
+          "key": "PressingTrapNone",
+          "nativeValue": 844782149,
+          "fieldToken": "0x40007e0",
+          "metadataDefaultOffset": 2252,
+          "encodedBytes": "f0455a5a32"
+        },
+        {
+          "key": "PressingTrapOut",
+          "nativeValue": 1381658469,
+          "fieldToken": "0x40007e1",
+          "metadataDefaultOffset": 2257,
+          "encodedBytes": "f0656f5a52"
+        },
+        {
+          "key": "CrossStop",
+          "nativeValue": 1684615797,
+          "fieldToken": "0x40007e2",
+          "metadataDefaultOffset": 2262,
+          "encodedBytes": "f075326964"
+        },
+        {
+          "key": "CrossEngagementNone",
+          "nativeValue": 1097682775,
+          "fieldToken": "0x40007e3",
+          "metadataDefaultOffset": 2267,
+          "encodedBytes": "f0574f6d41"
+        },
+        {
+          "key": "CrossInvite",
+          "nativeValue": 1280010857,
+          "fieldToken": "0x40007e4",
+          "metadataDefaultOffset": 2272,
+          "encodedBytes": "f0696a4b4c"
+        }
+      ]
+    }
+  ]
+}

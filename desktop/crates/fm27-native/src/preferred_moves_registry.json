@@ -1,0 +1,628 @@
+{
+  "schema": "fm27-preferred-moves-fixed/v1",
+  "nativeArm64Sha256": "180ec7c132b60f7e4129aee1a3f6e4aaf86f72b3b7ff3fb3a685bdb26e2dff6c",
+  "knownMask": "ffdcffffffffffff",
+  "ordinaryKindProof": {
+    "relative": 22022140,
+    "bytes": 924,
+    "sha256": "f78e27c0a82ec6e8dc9a5c05d1c2ca0bda6efcedb0984f3a253f2040e0fcb8f1"
+  },
+  "moves": [
+    {
+      "key": "PMrl",
+      "label": "Runs With Ball Down Left",
+      "property": 1347252844,
+      "mask": "0000000000000001",
+      "ordinaryKind": 1,
+      "publicField": "traitRunsWithBallDownLeft"
+    },
+    {
+      "key": "PMrr",
+      "label": "Runs With Ball Down Right",
+      "property": 1347252850,
+      "mask": "0000000000000002",
+      "ordinaryKind": 1,
+      "publicField": "traitRunsWithBallDownRight"
+    },
+    {
+      "key": "PMrc",
+      "label": "Runs With Ball Through The Centre",
+      "property": 1347252835,
+      "mask": "0000000000000004",
+      "ordinaryKind": 1,
+      "publicField": "traitRunsWithBallThroughTheCentre"
+    },
+    {
+      "key": "PMoa",
+      "label": "Gets Into Opposition Area",
+      "property": 1347252065,
+      "mask": "0000000000000008",
+      "ordinaryKind": 1,
+      "publicField": "traitGetsIntoOppositionArea"
+    },
+    {
+      "key": "PMmc",
+      "label": "Moves Into Channels",
+      "property": 1347251555,
+      "mask": "0000000000000010",
+      "ordinaryKind": 1,
+      "publicField": "traitMovesIntoChannels"
+    },
+    {
+      "key": "PMgf",
+      "label": "Gets Forward Whenever Possible",
+      "property": 1347250022,
+      "mask": "0000000000000020",
+      "ordinaryKind": 1,
+      "publicField": "traitGetsForwardWheneverPossible"
+    },
+    {
+      "key": "PMss",
+      "label": "Plays Short Simple Passes",
+      "property": 1347253107,
+      "mask": "0000000000000040",
+      "ordinaryKind": 1,
+      "publicField": "traitPlaysShortSimplePasses"
+    },
+    {
+      "key": "PMkb",
+      "label": "Tries Killer Balls Often",
+      "property": 1347251042,
+      "mask": "0000000000000080",
+      "ordinaryKind": 1,
+      "publicField": "traitTriesKillerBallsOften"
+    },
+    {
+      "key": "PMsl",
+      "label": "Shoots From Distance",
+      "property": 1347253100,
+      "mask": "0000000000000100",
+      "ordinaryKind": 1,
+      "publicField": "traitShootsFromDistance"
+    },
+    {
+      "key": "PMsp",
+      "label": "Shoots With Power",
+      "property": 1347253104,
+      "mask": "0000000000000200",
+      "ordinaryKind": 1,
+      "publicField": "traitShootsWithPower"
+    },
+    {
+      "key": "PMps",
+      "label": "Places Shots",
+      "property": 1347252339,
+      "mask": "0000000000000400",
+      "ordinaryKind": 1,
+      "publicField": "traitPlacesShots"
+    },
+    {
+      "key": "PMcb",
+      "label": "Curls Ball",
+      "property": 1347248994,
+      "mask": "0000000000000800",
+      "ordinaryKind": 1,
+      "publicField": "traitCurlsBall"
+    },
+    {
+      "key": "PMrk",
+      "label": "Likes To Round Keeper",
+      "property": 1347252843,
+      "mask": "0000000000001000",
+      "ordinaryKind": 1,
+      "publicField": "traitLikesToRoundKeeper"
+    },
+    {
+      "key": "PMot",
+      "label": "Likes To Try To Break Offside Trap",
+      "property": 1347252084,
+      "mask": "0000000000002000",
+      "ordinaryKind": 1,
+      "publicField": "traitLikesToTryToBreakOffsideTrap"
+    },
+    {
+      "key": "PMao",
+      "label": "Argues With Officials",
+      "property": 1347248495,
+      "mask": "0000000000020000",
+      "ordinaryKind": 1,
+      "publicField": "traitArguesWithOfficials"
+    },
+    {
+      "key": "PMlk",
+      "label": "Likes To Lob Keeper",
+      "property": 1347251307,
+      "mask": "0000000000200000",
+      "ordinaryKind": 1,
+      "publicField": "traitLikesToLobKeeper"
+    },
+    {
+      "key": "PMnt",
+      "label": "Plays No Through Balls",
+      "property": 1347251828,
+      "mask": "0000000002000000",
+      "ordinaryKind": 1,
+      "publicField": "traitPlaysNoThroughBalls"
+    },
+    {
+      "key": "PMdb",
+      "label": "Dwells On Ball",
+      "property": 1347249250,
+      "mask": "0000000040000000",
+      "ordinaryKind": 1,
+      "publicField": "traitDwellsOnBall"
+    },
+    {
+      "key": "PMaa",
+      "label": "Arrives Late In Opposition Area",
+      "property": 1347248481,
+      "mask": "0000000080000000",
+      "ordinaryKind": 1,
+      "publicField": "traitArrivesLateInOppositionArea"
+    },
+    {
+      "key": "PMpw",
+      "label": "Tries To Play Way Out Of Trouble",
+      "property": 1347252343,
+      "mask": "0000000100000000",
+      "ordinaryKind": 1,
+      "publicField": "traitTriesToPlayWayOutOfTrouble"
+    },
+    {
+      "key": "PMsb",
+      "label": "Stays Back At All Times",
+      "property": 1347253090,
+      "mask": "0000000200000000",
+      "ordinaryKind": 1,
+      "publicField": "traitStaysBackAtAllTimes"
+    },
+    {
+      "key": "PMdt",
+      "label": "Dives Into Tackles",
+      "property": 1347249268,
+      "mask": "0000002000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitDivesIntoTackles"
+    },
+    {
+      "key": "PMnd",
+      "label": "Does Not Dive Into Tackles",
+      "property": 1347251812,
+      "mask": "0000004000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitDoesNotDiveIntoTackles"
+    },
+    {
+      "key": "PMfp",
+      "label": "Hits Free Kicks With Power",
+      "property": 1347249776,
+      "mask": "0000200000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitHitsFreeKicksWithPower"
+    },
+    {
+      "key": "PMro",
+      "label": "Runs With Ball Often",
+      "property": 1347252847,
+      "mask": "0008000000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitRunsWithBallOften"
+    },
+    {
+      "key": "PMbr",
+      "label": "Runs With Ball Rarely",
+      "property": 1347248754,
+      "mask": "0010000000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitRunsWithBallRarely"
+    },
+    {
+      "key": "PMaw",
+      "label": "Avoids Using Weaker Foot",
+      "property": 1347248503,
+      "mask": "0000000400000000",
+      "ordinaryKind": 1,
+      "publicField": "traitAvoidsUsingWeakerFoot"
+    },
+    {
+      "key": "PMlr",
+      "label": "Tries Long Range Free Kicks",
+      "property": 1347251314,
+      "mask": "0000001000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitTriesLongRangeFreeKicks"
+    },
+    {
+      "key": "PMci",
+      "label": "Cuts Inside From Both Wings",
+      "property": 1347249001,
+      "mask": "0000008000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitCutsInsideFromBothWings"
+    },
+    {
+      "key": "PM12",
+      "label": "Plays One-Twos",
+      "property": 1347236146,
+      "mask": "0000000000100000",
+      "ordinaryKind": 1,
+      "publicField": "traitPlaysOneTwos"
+    },
+    {
+      "key": "PMdi",
+      "label": "Dictates Tempo",
+      "property": 1347249257,
+      "mask": "0000000000400000",
+      "ordinaryKind": 1,
+      "publicField": "traitDictatesTempo"
+    },
+    {
+      "key": "PMok",
+      "label": "Attempts Overhead Kicks",
+      "property": 1347252075,
+      "mask": "0000000000800000",
+      "ordinaryKind": 1,
+      "publicField": "traitAttemptsOverheadKicks"
+    },
+    {
+      "key": "PMpo",
+      "label": "Knocks Ball Past Opponent",
+      "property": 1347252335,
+      "mask": "0000000008000000",
+      "ordinaryKind": 1,
+      "publicField": "traitKnocksBallPastOpponent"
+    },
+    {
+      "key": "PMrp",
+      "label": "Tries Long Range Passes",
+      "property": 1347252848,
+      "mask": "0000080000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitTriesLongRangePasses"
+    },
+    {
+      "key": "PMof",
+      "label": "Likes To Switch Ball To Wide Areas",
+      "property": 1347252070,
+      "mask": "0000800000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitLikesToSwitchBallToWideAreas"
+    },
+    {
+      "key": "PMcd",
+      "label": "Comes Deep To Get Ball",
+      "property": 1347248996,
+      "mask": "0000000000080000",
+      "ordinaryKind": 1,
+      "publicField": "traitComesDeepToGetBall"
+    },
+    {
+      "key": "PMhl",
+      "label": "Hugs Line",
+      "property": 1347250284,
+      "mask": "0000010000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitHugsLine"
+    },
+    {
+      "key": "PMlp",
+      "label": "Looks For Pass Rather Than Attempting To Score",
+      "property": 1347251312,
+      "mask": "0000000001000000",
+      "ordinaryKind": 1,
+      "publicField": "traitLooksForPassRatherThanAttemptingToScore"
+    },
+    {
+      "key": "PMmt",
+      "label": "Marks Opponent Tightly",
+      "property": 1347251572,
+      "mask": "0000000000008000",
+      "ordinaryKind": 1,
+      "publicField": "traitMarksOpponentTightly"
+    },
+    {
+      "key": "PMbg",
+      "label": "Plays With Back To Goal",
+      "property": 1347248743,
+      "mask": "0000000000040000",
+      "ordinaryKind": 1,
+      "publicField": "traitPlaysWithBackToGoal"
+    },
+    {
+      "key": "PMlf",
+      "label": "Possesses Long Flat Throw",
+      "property": 1347251302,
+      "mask": "0004000000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitPossessesLongFlatThrow"
+    },
+    {
+      "key": "PMst",
+      "label": "Stops Play",
+      "property": 1347253108,
+      "mask": "0000000004000000",
+      "ordinaryKind": 1,
+      "publicField": "traitStopsPlay"
+    },
+    {
+      "key": "PMft",
+      "label": "Tries First Time Shots",
+      "property": 1347249780,
+      "mask": "0000040000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitTriesFirstTimeShots"
+    },
+    {
+      "key": "PMul",
+      "label": "Uses Long Throw To Start Counter Attacks",
+      "property": 1347253612,
+      "mask": "0080000000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitUsesLongThrowToStartCounterAttacks"
+    },
+    {
+      "key": "PMrf",
+      "label": "Refrains From Taking Long Shots",
+      "property": 1347252838,
+      "mask": "0100000000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitRefrainsFromTakingLongShots"
+    },
+    {
+      "key": "PMbp",
+      "label": "Penalty Box Player",
+      "property": 1347248752,
+      "mask": "0040000000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitPenaltyBoxPlayer"
+    },
+    {
+      "key": "PMcl",
+      "label": "Cuts Inside From Left Wing",
+      "property": 1347249004,
+      "mask": "0200000000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitCutsInsideFromLeftWing"
+    },
+    {
+      "key": "PMcr",
+      "label": "Cuts Inside From Right Wing",
+      "property": 1347249010,
+      "mask": "0400000000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitCutsInsideFromRightWing"
+    },
+    {
+      "key": "PMce",
+      "label": "Crosses Early",
+      "property": 1347248997,
+      "mask": "0800000000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitCrossesEarly"
+    },
+    {
+      "key": "PMbb",
+      "label": "Bring Ball Out of Defence",
+      "property": 1347248738,
+      "mask": "1000000000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitBringBallOutOfDefence"
+    },
+    {
+      "key": "PMb2",
+      "label": "Likes Ball Played Into Feet",
+      "property": 1347248690,
+      "mask": "0000100000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitLikesBallPlayedIntoFeet"
+    },
+    {
+      "key": "PMoo",
+      "label": "Uses Outside Of Foot",
+      "property": 1347252079,
+      "mask": "0000000000004000",
+      "ordinaryKind": 1,
+      "publicField": "traitUsesOutsideOfFoot"
+    },
+    {
+      "key": "PMWu",
+      "label": "Winds Up Opponents",
+      "property": 1347245941,
+      "mask": "0000000000010000",
+      "ordinaryKind": 1,
+      "publicField": "traitWindsUpOpponents"
+    },
+    {
+      "key": "PMMR",
+      "label": "Moves Ball To Right Foot Before Dribble Attempt",
+      "property": 1347243346,
+      "mask": "0000000010000000",
+      "ordinaryKind": 1,
+      "publicField": "traitMovesBallToRightFootBeforeDribbleAttempt"
+    },
+    {
+      "key": "PMML",
+      "label": "Moves Ball To Left Foot Before Dribble Attempt",
+      "property": 1347243340,
+      "mask": "0000000020000000",
+      "ordinaryKind": 1,
+      "publicField": "traitMovesBallToLeftFootBeforeDribbleAttempt"
+    },
+    {
+      "key": "PMtt",
+      "label": "Tries Tricks",
+      "property": 1347253364,
+      "mask": "0000000800000000",
+      "ordinaryKind": 1,
+      "publicField": "traitTriesTricks"
+    },
+    {
+      "key": "PMGc",
+      "label": "Gets Crowd Going",
+      "property": 1347241827,
+      "mask": "0000020000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitGetsCrowdGoing"
+    },
+    {
+      "key": "PMBM",
+      "label": "Likes To Beat Opponent Repeatedly",
+      "property": 1347240525,
+      "mask": "0000400000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitLikesToBeatOpponentRepeatedly"
+    },
+    {
+      "key": "PMpf",
+      "label": "Plays Ball With Feet",
+      "property": 1347252326,
+      "mask": "8000000000000000",
+      "ordinaryKind": 1,
+      "publicField": "traitPlaysBallWithFeet"
+    },
+    {
+      "key": "PMdf",
+      "label": "Demands to Take Free Kicks",
+      "property": 1347249254,
+      "mask": "2000000000000000",
+      "ordinaryKind": 8,
+      "publicField": "traitDemandsToTakeFreeKicks"
+    },
+    {
+      "key": "PMdp",
+      "label": "Demands to Take Penalties",
+      "property": 1347249264,
+      "mask": "4000000000000000",
+      "ordinaryKind": 8,
+      "publicField": "traitDemandsToTakePenalties"
+    }
+  ],
+  "code": [
+    {
+      "name": "normalPlayerSetter",
+      "relative": 13872808,
+      "bytes": 14052,
+      "sha256": "03e50e5f82710e82bf99bc381044939ddcd89d638a048756e924e811d074b3b2"
+    },
+    {
+      "name": "providerUnhandled",
+      "relative": 33158812,
+      "bytes": 8,
+      "sha256": "2f6110664dbd16b514a0c2c7c8326932a36e85d2f15b91e57ca76efd2c7a625a"
+    },
+    {
+      "name": "providerHandler",
+      "relative": 33156612,
+      "bytes": 1992,
+      "sha256": "02cf2c7ea7a4923bcfdaeb9d34cf17ad4debb2e341844640084368c96ca0517f"
+    },
+    {
+      "name": "attributeHandler",
+      "relative": 22425460,
+      "bytes": 1876,
+      "sha256": "48b5cce22ae90e4f705ee86a8f546e253c3dd81f3e6eedbe867e9d94cdc99f94"
+    },
+    {
+      "name": "moveLookup",
+      "relative": 21925036,
+      "bytes": 1920,
+      "sha256": "8cd55d26727899d9768b94ff2ab285f188641a6be3d0e8bc534d46512d41e43c"
+    },
+    {
+      "name": "moveHandler",
+      "relative": 22016688,
+      "bytes": 424,
+      "sha256": "1afd685cfb6d1d2730e4f8ce4ab0e12a5903cdca70bfd118a7421a3ab05ebb30"
+    },
+    {
+      "name": "moveLabel",
+      "relative": 22017112,
+      "bytes": 4980,
+      "sha256": "74be46f70539abbaacbbec2f3ba827d74868c76d4d04f8e25cb08f3fb57709b2"
+    },
+    {
+      "name": "moveGetter",
+      "relative": 13733888,
+      "bytes": 20,
+      "sha256": "f24ee281146b4f939e063e5e06399fc00345a281e73b6bf8f4099e304960eed2"
+    },
+    {
+      "name": "personToPlayer",
+      "relative": 14009872,
+      "bytes": 20,
+      "sha256": "2d883d700de5b56d2a890e12a2ab812b060f3c7c4a9766e4249a57cc90313472"
+    },
+    {
+      "name": "booleanConstructor",
+      "relative": 71319180,
+      "bytes": 52,
+      "sha256": "6af3736459b45125dff7563e135460b60a1335077097e57b3b76dd941a18d4d1"
+    },
+    {
+      "name": "valueTypes",
+      "relative": 71318740,
+      "bytes": 440,
+      "sha256": "bb40a8e5d1d4affaaa89981d455de17680810ad7655ce463d483452518d557a4"
+    },
+    {
+      "name": "valueKind",
+      "relative": 167464,
+      "bytes": 8,
+      "sha256": "04d63990d737e9b1c54f43eb89304f2b27873d85e0b71a0f00dd4109dbb6e578"
+    },
+    {
+      "name": "booleanValue",
+      "relative": 71330884,
+      "bytes": 8,
+      "sha256": "cfb7eb34fdb9b776fc598764173a0d93b71f755cf4b74cb6278d0e914d7259db"
+    },
+    {
+      "name": "booleanCrossValue",
+      "relative": 71330932,
+      "bytes": 12,
+      "sha256": "5beaec2c7f5ec9d404f485fed1c5b868121f948785cd3b62e215092c7237b0cb"
+    },
+    {
+      "name": "maskValue",
+      "relative": 71333600,
+      "bytes": 8,
+      "sha256": "b2502681cf514e9256eb830e0f597cc577aec290e3536b084b9dd09049305768"
+    },
+    {
+      "name": "maskSameComparison",
+      "relative": 71333484,
+      "bytes": 20,
+      "sha256": "851704fc5f735a39864e38a344b5e5daa78009977360c9a1c4d983be318cee3c"
+    },
+    {
+      "name": "maskCrossComparison",
+      "relative": 71333504,
+      "bytes": 60,
+      "sha256": "f76a78a877106dd5f5e754c5fac090a12a5a094aa823649b38355fd4df9da6a3"
+    },
+    {
+      "name": "auditRecordKind",
+      "relative": 13255980,
+      "bytes": 8,
+      "sha256": "5103ba3de080c52a046485f800433848701faa49ab8f60241a80987ca249d7ac"
+    },
+    {
+      "name": "changeAudit",
+      "relative": 18716788,
+      "bytes": 1548,
+      "sha256": "d2abaa09803e9452324615641d4465ad0092223c47acf2cac49adcf9e8d42a1a"
+    },
+    {
+      "name": "auditSubmit",
+      "relative": 7774316,
+      "bytes": 20,
+      "sha256": "3876983324912e34b4bf7a830636e00d73621029f65629334bc93c090b74df93"
+    },
+    {
+      "name": "auditRoute",
+      "relative": 7798228,
+      "bytes": 200,
+      "sha256": "74c37957f024202138e936f12a30cb67b34191ad540785b25fa43b9484fd5f6d"
+    }
+  ]
+}

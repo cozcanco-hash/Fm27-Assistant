@@ -181,12 +181,23 @@ pub struct RoleFit {
 }
 
 pub fn role_fit(player: &Player, role: &Role) -> RoleFit {
-    let total: f64 = role.weights.iter().map(|(_, w)| f64::from(*w)).sum();
+    role_fit_weights(player, role, role.weights)
+}
+pub fn role_fit_with_preferences(
+    player: &Player,
+    role: &Role,
+    prefs: &crate::ratings::RatingPreferences,
+) -> RoleFit {
+    let custom = prefs.weights_for(role.id);
+    role_fit_weights(player, role, custom.as_deref().unwrap_or(role.weights))
+}
+fn role_fit_weights(player: &Player, role: &Role, weights: &[(&str, u8)]) -> RoleFit {
+    let total: f64 = weights.iter().map(|(_, w)| f64::from(*w)).sum();
     let mut known = 0.0;
     let mut sum = 0.0;
     let mut missing = Vec::new();
     let mut strengths = Vec::new();
-    for (name, weight) in role.weights {
+    for (name, weight) in weights {
         if let Some(value) = player.attributes.get(*name) {
             known += f64::from(*weight);
             sum += f64::from(*value) * f64::from(*weight);
@@ -197,11 +208,11 @@ pub fn role_fit(player: &Player, role: &Role) -> RoleFit {
             missing.push((*name).to_string());
         }
     }
-    let coverage = known / total;
+    let coverage = if total > 0.0 { known / total } else { 0.0 };
     RoleFit {
         role_id: role.id.into(),
         role_name: role.name.into(),
-        score: (coverage >= 0.70).then(|| round(sum / known * 5.0)),
+        score: (known > 0.0 && coverage >= 0.70).then(|| round(sum / known * 5.0)),
         coverage: round(coverage * 100.0),
         missing,
         strengths,
@@ -213,10 +224,16 @@ fn round(value: f64) -> f64 {
 }
 
 pub fn fits(player: &Player) -> Vec<RoleFit> {
+    fits_with_preferences(player, &Default::default())
+}
+pub fn fits_with_preferences(
+    player: &Player,
+    prefs: &crate::ratings::RatingPreferences,
+) -> Vec<RoleFit> {
     let mut results: Vec<_> = ROLES
         .iter()
         .filter(|r| player.positions.contains(&r.position))
-        .map(|r| role_fit(player, r))
+        .map(|r| role_fit_with_preferences(player, r, prefs))
         .collect();
     results.sort_by(|a, b| {
         b.score
@@ -235,9 +252,15 @@ pub struct PlayerDetail {
 }
 
 pub fn player_detail(player: &Player) -> PlayerDetail {
+    player_detail_with_preferences(player, &Default::default())
+}
+pub fn player_detail_with_preferences(
+    player: &Player,
+    prefs: &crate::ratings::RatingPreferences,
+) -> PlayerDetail {
     PlayerDetail {
         player: player.clone(),
-        roles: fits(player),
+        roles: fits_with_preferences(player, prefs),
     }
 }
 
@@ -246,17 +269,23 @@ pub fn player_detail(player: &Player) -> PlayerDetail {
 pub struct PlayerRow {
     pub id: u32,
     pub name: String,
-    pub age: u8,
+    pub age: Option<u8>,
     pub positions: Vec<Position>,
-    pub condition: u8,
+    pub condition: Option<u8>,
     pub form: Option<f64>,
-    pub injured: bool,
+    pub injured: Option<bool>,
     pub role: Option<RoleFit>,
     pub current_ability: Option<u16>,
     pub potential_ability: Option<u16>,
 }
 
 pub fn player_row(player: &Player) -> PlayerRow {
+    player_row_with_preferences(player, &Default::default())
+}
+pub fn player_row_with_preferences(
+    player: &Player,
+    prefs: &crate::ratings::RatingPreferences,
+) -> PlayerRow {
     PlayerRow {
         id: player.id,
         name: player.name.clone(),
@@ -265,7 +294,7 @@ pub fn player_row(player: &Player) -> PlayerRow {
         condition: player.condition,
         form: player.form,
         injured: player.injured,
-        role: fits(player).into_iter().next(),
+        role: fits_with_preferences(player, prefs).into_iter().next(),
         current_ability: player.current_ability,
         potential_ability: player.potential_ability,
     }
@@ -412,8 +441,19 @@ fn assignment(costs: &[Vec<f64>]) -> Vec<usize> {
 }
 
 pub fn analyze(snapshot: &Snapshot, formation: Formation) -> Analysis {
+    analyze_with_preferences(snapshot, formation, &Default::default())
+}
+pub fn analyze_with_preferences(
+    snapshot: &Snapshot,
+    formation: Formation,
+    prefs: &crate::ratings::RatingPreferences,
+) -> Analysis {
     let mut result_slots = slots(formation);
-    let mut players: Vec<_> = snapshot.players.iter().filter(|p| !p.injured).collect();
+    let mut players: Vec<_> = snapshot
+        .players
+        .iter()
+        .filter(|p| p.injured == Some(false) && p.condition.is_some())
+        .collect();
     players.sort_by_key(|p| p.id);
     let costs: Vec<Vec<f64>> = result_slots
         .iter()
@@ -428,14 +468,20 @@ pub fn analyze(snapshot: &Snapshot, formation: Formation) -> Analysis {
                     if !p.positions.contains(&role.position) {
                         return 1_000_000.0;
                     }
-                    match role_fit(p, role).score {
+                    match (role_fit_with_preferences(p, role, prefs).score, p.condition) {
                         // Condition is an explicit selection adjustment, not part of role skill.
-                        Some(score) => 100.0 - score + f64::from(100 - p.condition) * 0.3,
-                        None => 1_000_000.0,
+                        (Some(score), Some(condition)) => {
+                            100.0 - score
+                                + f64::from(100 - condition) * f64::from(prefs.condition_penalty)
+                                    / 100.0
+                        }
+                        _ => 1_000_000.0,
                     }
                 })
                 .collect();
-            row.extend(std::iter::repeat_n(140.0, result_slots.len()));
+            // Count valid assignments before optimizing their scores. Even
+            // eleven maximum fitness penalties cost less than one honest gap.
+            row.extend(std::iter::repeat_n(10000.0, result_slots.len()));
             row
         })
         .collect();
@@ -445,9 +491,13 @@ pub fn analyze(snapshot: &Snapshot, formation: Formation) -> Analysis {
                 .iter()
                 .find(|r| r.id == slot.role_id)
                 .expect("defined role");
-            if player.positions.contains(&role.position) && role_fit(player, role).score.is_some() {
-                slot.player = Some(player_row(player));
-                slot.fit = Some(role_fit(player, role));
+            if player.positions.contains(&role.position)
+                && role_fit_with_preferences(player, role, prefs)
+                    .score
+                    .is_some()
+            {
+                slot.player = Some(player_row_with_preferences(player, prefs));
+                slot.fit = Some(role_fit_with_preferences(player, role, prefs));
             }
         }
     }
@@ -460,22 +510,39 @@ pub fn analyze(snapshot: &Snapshot, formation: Formation) -> Analysis {
     let available = snapshot
         .players
         .iter()
-        .filter(|p| !p.injured && p.condition >= 80)
+        .filter(|p| {
+            p.injured == Some(false) && p.condition.is_some_and(|condition| condition >= 80)
+        })
         .count();
     let mut insights = Vec::new();
     if snapshot.source == Source::Demo {
         insights.push(Insight { kind: "info".into(), title: "Oyun olmadan keşfet".into(), detail: "Bu kadro tamamen kurgusal. Puanlar örnek özelliklerden hesaplanır; gerçek FM27 verisi içermez.".into() });
     }
+    let unknown_readiness = snapshot
+        .players
+        .iter()
+        .filter(|p| p.injured.is_none() || p.condition.is_none())
+        .count();
+    if unknown_readiness > 0 {
+        insights.push(Insight {
+            kind: "info".into(),
+            title: format!("{unknown_readiness} oyuncunun maça uygunluğu bilinmiyor"),
+            detail: "Kondisyonu veya sakatlık durumu bilinmeyen oyuncular otomatik ilk 11 önerisine alınmaz.".into(),
+        });
+    }
     if filled < 11 {
         insights.push(Insight { kind: "warning".into(), title: format!("{} pozisyonda veri veya oyuncu eksik", 11 - filled), detail: "Mevkisi uymayan veya özellik verisi yetersiz oyuncular otomatik olarak ilk 11'e alınmadı.".into() });
     }
-    if let Some(tired) = result_slots
+    if let Some((tired, condition)) = result_slots
         .iter()
-        .filter_map(|s| s.player.as_ref())
-        .filter(|p| p.condition < 80)
-        .min_by_key(|p| p.condition)
+        .filter_map(|slot| {
+            let player = slot.player.as_ref()?;
+            let condition = player.condition?;
+            (condition < 80).then_some((player, condition))
+        })
+        .min_by_key(|(_, condition)| *condition)
     {
-        insights.push(Insight { kind: "warning".into(), title: format!("{} için yük kontrolü", tired.name), detail: format!("Seçilen oyuncunun kondisyonu %{}. Alternatifini değerlendir; bu, maç motorunun sakatlık tahmini değildir.", tired.condition) });
+        insights.push(Insight { kind: "warning".into(), title: format!("{} için yük kontrolü", tired.name), detail: format!("Seçilen oyuncunun kondisyonu %{condition}. Alternatifini değerlendir; bu, maç motorunun sakatlık tahmini değildir.") });
     }
     if let Some(best) = result_slots
         .iter()
@@ -510,18 +577,36 @@ pub fn analyze(snapshot: &Snapshot, formation: Formation) -> Analysis {
 }
 
 pub fn prompt_context(snapshot: &Snapshot, formation: Formation) -> String {
-    let result = analyze(snapshot, formation);
-    let mut context = format!("VERİ KAYNAĞI: {:?}. Kulüp: {}. Sezon: {}. Veri tarihi: {}. Canlı bağlantı YOK.\nPuanlar uygulamanın deneysel ağırlıklı özellik hesabıdır; FM maç motorunun sonucu değildir.\nDiziliş: {:?}.\n", snapshot.source, snapshot.club, snapshot.season, snapshot.captured_at, formation);
+    prompt_context_with_preferences(snapshot, formation, &Default::default())
+}
+pub fn prompt_context_with_preferences(
+    snapshot: &Snapshot,
+    formation: Formation,
+    prefs: &crate::ratings::RatingPreferences,
+) -> String {
+    let result = analyze_with_preferences(snapshot, formation, prefs);
+    let origin = match snapshot.source {
+        Source::Demo => "Kurgusal örnek kadro. Canlı bağlantı YOK.",
+        Source::Manual => "Dosyadan içe aktarılan kadro. Canlı bağlantı YOK.",
+        Source::Live => "FM27 oyunundan doğrulanmış son kadro alımı. Bu kayıt, veri tarihindeki durumu gösterir; şu an oyuna bağlı olunduğunu veya daha sonraki değişiklikleri doğrulamaz.",
+    };
+    let mut context = format!("VERİ KAYNAĞI: {:?}. Kulüp: {}. Sezon: {}. Veri tarihi: {}. {}\nOyun tarihi: {}.\nPuanlar uygulamanın deneysel ağırlıklı özellik hesabıdır; FM maç motorunun sonucu değildir.\nDiziliş: {:?}.\n", snapshot.source, snapshot.club, snapshot.season, snapshot.captured_at, origin, snapshot.game_date.as_deref().unwrap_or("Bilinmiyor"), formation);
+    context.push_str(&format!(
+        "Yerel analiz tercihleri sürümü: {}. Kondisyon seçim katsayısı: {} /100.\n",
+        prefs.revision, prefs.condition_penalty
+    ));
     for slot in &result.slots {
         if let (Some(player), Some(fit)) = (&slot.player, &slot.fit) {
             context.push_str(&format!(
-                "{}: {} (#{}), rol uyumu {:?}/100, veri kapsamı {}%, kondisyon {}%, form {:?}.\n",
+                "{}: {} (#{}), rol uyumu {:?}/100, veri kapsamı {}%, kondisyon {}, form {:?}.\n",
                 fit.role_name,
                 player.name,
                 player.id,
                 fit.score,
                 fit.coverage,
-                player.condition,
+                player
+                    .condition
+                    .map_or_else(|| "bilinmiyor".into(), |value| format!("%{value}")),
                 player.form
             ));
             if let Some(original) = snapshot.players.iter().find(|p| p.id == player.id) {
@@ -550,10 +635,21 @@ pub fn prompt_context(snapshot: &Snapshot, formation: Formation) -> String {
         .filter(|p| !selected.contains(&p.id))
         .take(20)
     {
-        let role = fits(player).into_iter().next();
+        let role = fits_with_preferences(player, prefs).into_iter().next();
         context.push_str(&format!(
-            "Alternatif: {} (#{}), {:?}, sakat {}, kondisyon {}%, en iyi rol {:?}.\n",
-            player.name, player.id, player.positions, player.injured, player.condition, role
+            "Alternatif: {} (#{}), {:?}, sakat {}, kondisyon {}, en iyi rol {:?}.\n",
+            player.name,
+            player.id,
+            player.positions,
+            match player.injured {
+                Some(true) => "evet",
+                Some(false) => "hayır",
+                None => "bilinmiyor",
+            },
+            player
+                .condition
+                .map_or_else(|| "bilinmiyor".into(), |value| format!("%{value}")),
+            role
         ));
         context.push_str(&format!(
             "Oyuncu verisi: {}\n",

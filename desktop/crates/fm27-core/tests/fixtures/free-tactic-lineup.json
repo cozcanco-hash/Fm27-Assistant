@@ -1,0 +1,125 @@
+{
+  "slots": [
+    {
+      "slot": 0,
+      "inPossession": {
+        "position": "GK",
+        "role": "Goalkeeper"
+      },
+      "outOfPossession": {
+        "position": "GK",
+        "role": "Goalkeeper"
+      }
+    },
+    {
+      "slot": 1,
+      "inPossession": {
+        "position": "DR",
+        "role": "Full-Back"
+      },
+      "outOfPossession": {
+        "position": "DR",
+        "role": "Full-Back"
+      }
+    },
+    {
+      "slot": 2,
+      "inPossession": {
+        "position": "DCR",
+        "role": "Central Defender"
+      },
+      "outOfPossession": {
+        "position": "DCR",
+        "role": "Centre-Back"
+      }
+    },
+    {
+      "slot": 3,
+      "inPossession": {
+        "position": "DCL",
+        "role": "Central Defender"
+      },
+      "outOfPossession": {
+        "position": "DCL",
+        "role": "Centre-Back"
+      }
+    },
+    {
+      "slot": 4,
+      "inPossession": {
+        "position": "DL",
+        "role": "Full-Back"
+      },
+      "outOfPossession": {
+        "position": "DL",
+        "role": "Full-Back"
+      }
+    },
+    {
+      "slot": 5,
+      "inPossession": {
+        "position": "DM",
+        "role": "Defensive Midfielder"
+      },
+      "outOfPossession": {
+        "position": "DM",
+        "role": "Screening Defensive Midfielder"
+      }
+    },
+    {
+      "slot": 6,
+      "inPossession": {
+        "position": "MCR",
+        "role": "Central Midfielder"
+      },
+      "outOfPossession": {
+        "position": "MCR",
+        "role": "Central Midfielder"
+      }
+    },
+    {
+      "slot": 7,
+      "inPossession": {
+        "position": "MCL",
+        "role": "Central Midfielder"
+      },
+      "outOfPossession": {
+        "position": "MCL",
+        "role": "Central Midfielder"
+      }
+    },
+    {
+      "slot": 8,
+      "inPossession": {
+        "position": "AMR",
+        "role": "Winger"
+      },
+      "outOfPossession": {
+        "position": "MR",
+        "role": "Wide Midfielder"
+      }
+    },
+    {
+      "slot": 9,
+      "inPossession": {
+        "position": "AML",
+        "role": "Winger"
+      },
+      "outOfPossession": {
+        "position": "ML",
+        "role": "Wide Midfielder"
+      }
+    },
+    {
+      "slot": 10,
+      "inPossession": {
+        "position": "FC",
+        "role": "Centre Forward"
+      },
+      "outOfPossession": {
+        "position": "FC",
+        "role": "Centre Forward"
+      }
+    }
+  ]
+}

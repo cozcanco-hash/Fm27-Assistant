@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-fm27-owned-panel-v1'; style-src 'nonce-fm27-owned-panel-v1'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>FM Assistant</title>
+  <style nonce="fm27-owned-panel-v1">
+    :root{color-scheme:dark;font:13px -apple-system,BlinkMacSystemFont,sans-serif;color:#e5ede9;background:#111a20;--muted:#95a6ae;--line:#304049;--accent:#c6ef96}
+    *{box-sizing:border-box}body{margin:0;min-width:320px;height:100vh;display:flex;flex-direction:column}button,textarea,select{font:inherit}button,select{color:inherit}button{cursor:pointer}button:disabled,select:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{padding:17px 18px 12px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--line)}.mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid #617d43;border-radius:9px;color:var(--accent);background:#253323;font-size:11px;font-weight:750}.heading{flex:1}.heading strong{display:block;font-size:16px}.heading small{display:block;color:var(--muted);margin-top:3px;font-size:10px}.quiet{background:transparent;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:11px}.source{padding:13px 18px;border-bottom:1px solid var(--line);background:#18242b}.source-top{display:flex;align-items:center;gap:8px;margin-bottom:7px}.source-top strong{flex:1;font-size:13px}.badge{font-size:8px;letter-spacing:.5px;padding:4px 6px;border:1px solid #4d6451;border-radius:4px;color:#c6dcb7}.metadata{display:flex;flex-wrap:wrap;gap:5px 13px;font-size:10px;color:var(--muted)}.source-detail{font-size:10px;color:var(--muted);line-height:1.5;margin:7px 0 0}.tools{padding:10px 18px;display:flex;gap:7px;align-items:center;border-bottom:1px solid var(--line)}.tools .connection{flex:1;color:var(--muted);font-size:10px;line-height:1.4}.connection.connected{color:#b8d6a2}.capture{border:1px solid #68864b;color:#d2edba;background:#2a3926;padding:7px 9px;border-radius:6px;font-size:11px}.messages{flex:1;overflow:auto;min-height:100px;padding:17px 18px;scroll-behavior:auto}.welcome{padding:18px 2px;color:var(--muted);line-height:1.7}.welcome strong{display:block;color:#dce8df;font-size:16px;margin-bottom:7px}.message{margin:0 0 18px}.message .author{font-size:10px;color:#b8d59c;margin-bottom:5px}.message.user .author{color:#aac6d8}.message p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.7}.message .state{font-size:10px;color:#d0b28c;margin-top:5px}.notice{margin:0 18px 10px;font-size:10px;line-height:1.5;color:#e1be96;white-space:pre-wrap;overflow-wrap:anywhere}.notice:empty{display:none}.model{display:flex;gap:9px;align-items:center;padding:0 18px 10px;font-size:10px;color:var(--muted)}.model select{min-width:0;flex:1;background:#1a2730;border:1px solid var(--line);border-radius:5px;padding:6px 8px;font-size:10px}.composer{margin:0 18px 10px;padding:10px;background:#0c141a;border:1px solid #465c67;border-radius:8px}.composer textarea{width:100%;height:64px;max-height:150px;resize:vertical;color:#e5ede9;background:transparent;border:0;outline:none;font-size:12px;line-height:1.6}.composer-bottom{display:flex;gap:9px;align-items:center;padding-top:7px}.composer-bottom small{flex:1;color:var(--muted);font-size:9px}.primary{padding:7px 12px;background:var(--accent);color:#233317;border:0;border-radius:5px;font-weight:650;font-size:11px}.cancel{padding:6px 10px;background:#342c24;color:#e4c39b;border:1px solid #695342;border-radius:5px;font-size:11px}.cancel[hidden]{display:none}footer{padding:0 18px 13px;color:#71858f;font-size:9px;line-height:1.6}.shortened{padding:8px 0 0;color:#a2b599;font-size:10px}.shortened[hidden]{display:none}
+    .game-editor select,.game-editor input[type=number]{width:100%;min-width:0;max-width:100%;padding:8px;background:#101b22;color:inherit;border:1px solid #465c67;border-radius:6px;font:inherit}.game-editor .profile-disclosure:has(select),.game-editor .profile-disclosure:has(input[type=number]){align-items:stretch;flex-direction:column;gap:6px}.game-editor input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    [hidden]{display:none!important}.panel-tabs{display:flex;gap:8px;padding:8px 18px;border-bottom:1px solid var(--line)}.panel-tabs button{flex:1;padding:8px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--muted);font-size:11px}.panel-tabs [aria-selected="true"]{background:#283625;border-color:#68864b;color:#d2edba}.chat-view{flex:1;min-height:0;display:flex;flex-direction:column}.roster-view{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 18px;gap:10px}.roster-search{display:flex;gap:7px}.roster-search input{min-width:0;flex:1;background:#101b22;color:inherit;border:1px solid #465c67;border-radius:6px;padding:8px;font:inherit;font-size:12px}.roster-body{overflow:auto;min-height:0;flex:1}.roster-row{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 8px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit}.roster-row:hover{background:#1d2b32}.roster-row strong{display:block;font-size:12px}.roster-row small{display:block;font-size:10px;color:var(--muted);line-height:1.6}.roster-row .row-info{flex:1}.role-score{font-size:16px;color:var(--accent)}.roster-pagination{display:flex;gap:8px;align-items:center;padding-top:8px}.roster-pagination span{flex:1;color:var(--muted);font-size:10px}.player-profile h2{font-size:20px;margin:12px 0 4px}.player-profile h3{font-size:12px;margin:18px 0 8px;color:var(--accent)}.player-profile p{font-size:11px;color:var(--muted);line-height:1.6;margin:5px 0}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}.profile-stat{display:flex;gap:8px;justify-content:space-between;padding:6px 0;border-bottom:1px solid #29383e;font-size:10px}.profile-stat span{color:var(--muted)}.profile-stat strong{font-size:11px}.profile-roles{margin:8px 0}.profile-roles .profile-stat{align-items:center}.profile-disclosure{font-size:10px;color:var(--muted);display:flex;gap:6px;align-items:center;margin:15px 0 8px}.roster-empty{font-size:12px;color:var(--muted);line-height:1.7;padding:18px 4px}
+  </style>
+</head>
+<body>
+  <header><div class="mark" aria-hidden="true">FM</div><div class="heading"><strong>FM Assistant</strong><small>Oyun içi çalışma alanın · ⌘⌥A</small></div><button id="hide" class="quiet" title="Paneli gizle (⌘⌥A)" aria-label="Paneli gizle">Gizle</button></header>
+  <section class="source" aria-label="Kadro kaynağı"><div class="source-top"><strong id="club">Kadro bilgisi bekleniyor</strong><span id="source" class="badge">BİLİNMİYOR</span></div><div class="metadata"><span id="count">Oyuncu sayısı: —</span><span id="gameDate">Oyun tarihi: Bilinmiyor</span><span id="capturedAt">Son alım: Bilinmiyor</span></div><p id="sourceDetail" class="source-detail">Kaynak doğrulanınca son alınan kadro gösterilir.</p></section>
+  <div class="tools"><span id="connection" class="connection" role="status">Yerel sohbet bağlantısı bekleniyor…</span><button id="refresh" class="quiet">Yenile</button><button id="capture" class="capture" disabled>Kadroyu al</button></div>
+  <nav class="panel-tabs" aria-label="Asistan bölümleri"><button id="tab-chat" role="tab" aria-selected="true" aria-controls="chat-view">Sohbet</button><button id="tab-roster" role="tab" aria-selected="false" aria-controls="roster-view">Kadro</button></nav>
+  <p id="error" class="notice" role="alert"></p>
+  <div id="chat-view" class="chat-view" role="tabpanel" aria-label="Sohbet">
+  <section id="messages" class="messages" aria-label="Ortak konuşma" aria-live="polite"><div class="welcome"><strong>Takımın hakkında konuşalım.</strong>Bu konuşma masaüstü FM Assistant ile ortaktır. Mesajın yalnızca Gönder’e bastığında iletilir.</div></section>
+  <div class="model"><label for="model">Model</label><select id="model" disabled><option value="">Varsayılan model</option></select></div>
+  <form id="form" class="composer"><label for="prompt" class="heading small" hidden>Asistana mesaj</label><textarea id="prompt" aria-label="Asistana mesaj" placeholder="Kadronla ilgili bir soru yaz…" maxlength="8000"></textarea><div class="composer-bottom"><small id="counter">0 / 8.000 bayt</small><button id="cancel" class="cancel" type="button" hidden>Yanıtı durdur</button><button id="send" class="primary" disabled>Gönder</button></div></form>
+  <footer>ChatGPT girişi masaüstü uygulamasından yönetilir. Yerel sohbetin açık olması, oyun verilerinin anlık bağlı olduğunu göstermez. <span id="shortened" class="shortened" hidden>Panelde son mesajlar gösterilir; uzun metinler kısaltılmış olabilir. Konuşmanın tamamı masaüstünde korunur.</span></footer>
+  </div>
+  <section id="roster-view" class="roster-view" role="tabpanel" aria-label="Aktarılan kadro" hidden>
+    <form id="roster-search-form" class="roster-search"><input id="roster-search" type="search" aria-label="Kadroda oyuncu ara" placeholder="Oyuncu ara…" maxlength="100"><button id="roster-search-button" class="quiet">Ara</button></form>
+    <div class="roster-body"><details id="roster-finance"><summary>Kulüp maliyesi</summary><div id="finance-fields"><p class="roster-empty">Maliye bilgisi bekleniyor…</p></div></details><div id="roster-list"><p class="roster-empty">Kadro yükleniyor…</p></div><article id="player-profile" class="player-profile" aria-label="Oyuncu ayrıntıları" hidden></article></div>
+    <div id="roster-pagination" class="roster-pagination"><span id="roster-page-label">Son alınan kadro</span><button id="roster-previous" class="quiet" disabled>Önceki</button><button id="roster-next" class="quiet" disabled>Sonraki</button></div>
+  </section>
+  <script nonce="fm27-owned-panel-v1">
+    'use strict';
+    (() => {
+      const $ = id => document.getElementById(id);
+      const pending = new Map();
+      const encoder = new TextEncoder();
+      let sequence = 0, connected = false, state = null, summary = null, signature = '', actionError = false;
+      let view = 'chat', roster = null, selected = null, rosterNeedsLoad = false;
+      let editGeneration = 0, editor = null, editJournal = [], editField = 'keepHistoryAfterRetirement';
+      const editFields = Object.freeze({
+        keepHistoryAfterRetirement: {label:'Emeklilikten sonra oyuncu geçmişini sakla',unit:'boolean',min:0,max:1},
+        currentAbility: {label:'Mevcut yetenek (CA)',unit:'ability',min:1,max:200},
+        potentialAbility: {label:'Potansiyel yetenek (PA)',unit:'ability',min:1,max:200},
+        conditionPercent: {label:'Kondisyon (%)',unit:'conditionPercent',min:1,max:100},
+        clubBalance: {label:'Kulüp bakiyesi (GBP)',unit:'moneyGbp',min:-2147483648,max:2147483647},
+        clubTransferBudget: {label:'Transfer bütçesi (GBP)',unit:'moneyGbp',min:0,max:2147483647},
+        clubWeeklyWageBudget: {label:'Haftalık maaş bütçesi (GBP / hafta)',unit:'weeklyWageGbp',min:0,max:2147483647}
+      });
+      const native = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.fmAssistant;
+      const text = (id, value) => { $(id).textContent = value; };
+      const error = message => text('error', String(message || '').slice(0, 1000));
+      function request(method, params, tracked = true) {
+        if (!native) { error('Bu panel oyun içindeki yerel bağlantıdan açılır. FM Assistant masaüstü uygulamasını kontrol et.'); return; }
+        if (tracked && pending.size) return;
+        if (tracked) { actionError = false; error(''); }
+        const id = sequence = sequence >= 4294967294 ? 1 : sequence + 1;
+        if (tracked) {
+          const scope = method === 'gameEdits' ? editScope() : null;
+          const timeout = setTimeout(() => {
+            pending.delete(id);
+            if (method === 'gameEdits') {
+              if (sameEditScope(scope)) editFailure('İşlem sonucu doğrulanamadı. Günlüğü kontrol et; otomatik yeniden deneme yapılmadı.');
+            } else { connected = false; error('İşlem sonucu doğrulanamadı. Bağlantının yenilenmesini bekle.'); }
+            controls();
+          }, ['captureRoster','gameEdits'].includes(method) ? 55000 : 15000);
+          pending.set(id, { method, params, scope, timeout, prompt: params && params.prompt });
+        }
+        native.postMessage(JSON.stringify({ id, method, params: params || null }));
+        controls();
+      }
+      function controls() {
+        const bytes = encoder.encode($('prompt').value).length;
+        const working = pending.size > 0;
+        const busy = Boolean(state && state.busy);
+        text('counter', `${bytes.toLocaleString('tr-TR')} / 8.000 bayt`);
+        $('send').disabled = !connected || working || busy || !bytes || bytes > 8000 || !$('prompt').value.trim();
+        $('capture').disabled = !connected || working || busy;
+        text('capture', Array.from(pending.values()).some(action => action.method === 'captureRoster') ? 'Kadro alınıyor…' : 'Kadroyu al');
+        $('refresh').disabled = working;
+        $('model').disabled = !connected || working || busy;
+        $('cancel').hidden = !busy;
+        $('cancel').disabled = !connected || working;
+        $('roster-search-button').disabled = !connected || working;
+        $('roster-search').disabled = working;
+        $('roster-previous').disabled = !connected || working || !roster || roster.page.offset === 0;
+        $('roster-next').disabled = !connected || working || !roster || roster.page.offset + roster.page.players.length >= roster.page.total;
+        document.querySelectorAll('.player-open').forEach(button => { button.disabled = !connected || working; });
+        const liveProfile = selected && selected.source === 'live' && summary && summary.source === 'live';
+        if ($('edit-prepare')) $('edit-prepare').disabled = !connected || working || busy || !liveProfile;
+        if ($('edit-journal-button')) $('edit-journal-button').disabled = !connected || working || busy || !liveProfile;
+        if ($('edit-field')) $('edit-field').disabled = !connected || working || busy || !liveProfile;
+        if ($('edit-choice')) $('edit-choice').disabled = !connected || working || busy || !editor || !editor.canEdit;
+        if ($('edit-number')) $('edit-number').disabled = !connected || working || busy || !editor || !editor.canEdit;
+        if ($('edit-apply')) $('edit-apply').disabled = !connected || working || busy || !editor || editor.field !== editField || !editor.canEdit || editedValue() === null || editor.before === editedValue();
+        document.querySelectorAll('.edit-undo').forEach(button => { button.disabled = !connected || working || busy; });
+      }
+      function date(value, game = false) {
+        if (!value) return 'Bilinmiyor';
+        const parsed = new Date(game ? `${value}T00:00:00Z` : value);
+        if (Number.isNaN(parsed.getTime())) return 'Bilinmiyor';
+        return game ? new Intl.DateTimeFormat('tr-TR', { timeZone: 'UTC' }).format(parsed) : new Intl.DateTimeFormat('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(parsed);
+      }
+      function metadata() {
+        if (!state) return;
+        const data = summary || state;
+        text('club', data.club || 'Kadro bilgisi bekleniyor');
+        const labels = { demo: ['ÖRNEK VERİ', 'Kurgusal örnek kadro. Oyuncular ve özellikleri gerçek FM27 verisi değildir.'], manual: ['MANUEL VERİ', 'Dosyadan alınan son kadro gösteriliyor.'], live: ['FM27 VERİSİ', 'FM27’den alınan son kadro gösteriliyor.'] };
+        const source = labels[data.source];
+        text('source', source ? source[0] : 'BİLİNMİYOR');
+        text('sourceDetail', source ? source[1] : 'Kadro kaynağı doğrulanamadı.');
+        text('count', summary && Number.isInteger(summary.playerCount) ? `${summary.playerCount} oyuncu` : 'Oyuncu sayısı: —');
+        text('gameDate', `Oyun tarihi: ${date(summary && summary.gameDate, true)}`);
+        text('capturedAt', `Son alım: ${date(data.capturedAt)}`);
+        if (roster && (!summary || roster.rosterRevision !== data.rosterRevision)) invalidateRoster();
+        if (view === 'roster' && rosterNeedsLoad && connected && !pending.size) { rosterNeedsLoad = false; loadRoster(0); }
+      }
+      const positionLabels = { GK: 'KL', DC: 'STP', DL: 'SLB', DR: 'SĞB', DM: 'DM', MC: 'MO', AML: 'SLK', AMR: 'SĞK', AMC: 'OMO', ST: 'FV' };
+      const groups = [
+        ['Teknik', [['corners','Korner'],['crossing','Orta'],['dribbling','Top sürme'],['finishing','Bitiricilik'],['firstTouch','İlk kontrol'],['freeKickTaking','Serbest vuruş'],['heading','Kafa'],['longShots','Uzaktan şut'],['longThrows','Uzun taç'],['marking','Markaj'],['passing','Pas'],['penaltyTaking','Penaltı'],['tackling','Top kapma'],['technique','Teknik']]],
+        ['Zihinsel', [['aggression','Agresiflik'],['anticipation','Önsezi'],['bravery','Cesaret'],['composure','Soğukkanlılık'],['concentration','Konsantrasyon'],['decisions','Karar'],['determination','Kararlılık'],['flair','Özel yetenek'],['leadership','Liderlik'],['offTheBall','Topsuz alan'],['positioning','Pozisyon alma'],['teamwork','Takım oyunu'],['vision','Vizyon'],['workRate','Çalışkanlık']]],
+        ['Fiziksel', [['acceleration','Hızlanma'],['agility','Çeviklik'],['balance','Denge'],['jumpingReach','Zıplama'],['naturalFitness','Doğal kondisyon'],['pace','Hız'],['stamina','Dayanıklılık'],['strength','Güç'],['leftFoot','Sol ayak kullanımı'],['rightFoot','Sağ ayak kullanımı']]],
+        ['Kalecilik', [['aerialReach','Hava topları'],['commandOfArea','Alan hâkimiyeti'],['communication','İletişim'],['eccentricity','Eksantriklik'],['handling','Elle kontrol'],['kicking','Ayakla vuruş'],['oneOnOnes','Bire bir'],['reflexes','Refleks'],['rushingOut','Kalesini terk etme'],['tendencyToPunch','Yumruklama'],['throwing','Elle dağıtım']]],
+      ];
+      const hiddenFields = [['consistency','İstikrar'],['importantMatches','Önemli maçlar'],['injuryProneness','Sakatlığa yatkınlık'],['versatility','Çok yönlülük'],['professionalism','Profesyonellik'],['ambition','Hırs'],['pressure','Baskı altında oyun'],['temperament','Mizaç'],['loyalty','Sadakat'],['adaptability','Uyum'],['sportsmanship','Sportmenlik'],['controversy','Polemik'],['dirtiness','Sertlik']];
+      const known = value => value == null ? 'Bilinmiyor' : String(value);
+      const score = value => value == null ? '—' : new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(value);
+      const element = (tag, className, value) => { const node = document.createElement(tag); if (className) node.className = className; if (value != null) node.textContent = String(value); return node; };
+      function stat(label, value) { const row = element('div','profile-stat'); row.append(element('span','',label),element('strong','',known(value))); return row; }
+      function invalidateRoster() {
+        clearEditor();
+        roster=null; selected=null; rosterNeedsLoad=true;
+        $('finance-fields').replaceChildren(element('p','roster-empty','Maliye bilgisi yenileniyor…'));
+        $('player-profile').replaceChildren(); $('player-profile').hidden=true;
+        $('roster-list').replaceChildren(element('p','roster-empty','Kadro yenileniyor…')); $('roster-list').hidden=false;
+        text('roster-page-label','Kadro yenileniyor…'); $('roster-pagination').hidden=false;
+      }
+      function loadRoster(offset = 0) {
+        if (!connected || pending.size) { rosterNeedsLoad = true; return; }
+        rosterNeedsLoad = false;
+        clearEditor(); selected = null; $('player-profile').hidden = true; $('roster-list').hidden = false; $('roster-pagination').hidden = false;
+        request('rosterPage', { capturedAt: summary && summary.capturedAt, rosterRevision: summary && summary.rosterRevision, search: $('roster-search').value || null, offset });
+      }
+      function rosterResult(data) {
+        if (!data || !data.page || !Array.isArray(data.page.players)) return;
+        if (summary && data.rosterRevision !== summary.rosterRevision) { invalidateRoster(); return; }
+        clearEditor(); roster = data; selected = null;
+        const finances=data.finances||{}, financeRows=document.createDocumentFragment();
+        for (const [key,label] of [['balanceDisplay','Bakiye'],['transferBudgetDisplay','Transfer bütçesi'],['totalDebtDisplay','Toplam borç'],['remainingWageBudgetDisplay','Kalan maaş bütçesi'],['currentWageSpendingDisplay','Ödenen maaşlar']]) financeRows.append(stat(label,finances[key]));
+        $('finance-fields').replaceChildren(financeRows);
+        const list = $('roster-list'), fragment = document.createDocumentFragment();
+        for (const player of data.page.players) {
+          const button = element('button','roster-row player-open'); button.type = 'button'; button.setAttribute('aria-label',`${player.name} profilini aç`);
+          const info = element('span','row-info'); info.append(element('strong','',player.name),element('small','',`${player.age == null ? 'Yaş bilinmiyor' : `${player.age} yaş`} · ${player.positions.map(position => positionLabels[position] || position).join(' / ')}${player.injured === true ? ' · Sakat' : player.injured == null ? ' · Sakatlık bilinmiyor' : ''}`));
+          if (player.role) info.append(element('small','',player.role.roleName));
+          button.append(info,element('span','role-score',score(player.role && player.role.score)));
+          button.addEventListener('click',()=>request('rosterPlayer',{ capturedAt: data.capturedAt, rosterRevision: data.rosterRevision, id: player.id })); fragment.append(button);
+        }
+        if (!data.page.players.length) fragment.append(element('p','roster-empty','Bu aramada oyuncu bulunamadı.'));
+        list.replaceChildren(fragment); list.hidden = false; $('player-profile').hidden = true; $('roster-pagination').hidden = false;
+        text('roster-page-label',`${data.page.total ? data.page.offset + 1 : 0}–${data.page.offset + data.page.players.length} / ${data.page.total} · Rol uyumu / 100`);
+      }
+      function playerResult(data) {
+        if (!data || !data.detail || !data.detail.player || !roster || data.rosterRevision !== roster.rosterRevision) return;
+        clearEditor(); selected = data; const player = data.detail.player, container = $('player-profile'), fragment = document.createDocumentFragment();
+        const back = element('button','quiet','Kadroyu göster'); back.type = 'button'; back.addEventListener('click',()=>{ clearEditor(); selected=null; container.hidden=true; $('roster-list').hidden=false; $('roster-pagination').hidden=false; }); fragment.append(back);
+        fragment.append(element('h2','',player.name),element('p','',`${player.age == null ? 'Yaş bilinmiyor' : `${player.age} yaş`} · ${player.positions.map(position=>positionLabels[position]||position).join(' / ')} · ${{left:'Sol ayak',right:'Sağ ayak',both:'İki ayak'}[player.foot]||'Ayak bilinmiyor'}`));
+        const readiness = element('div','profile-grid'); readiness.append(stat('Kondisyon',player.condition == null ? null : `%${player.condition}`),stat('Sakatlık',player.injured == null ? null : player.injured ? 'Sakat' : 'Sakat değil'),stat('Moral',player.morale),stat('Süre',player.minutes)); fragment.append(readiness);
+        appendEditor(fragment);
+        fragment.append(element('h3','','Sözleşme')); const contract=player.contract||{}, contractRows=element('div');
+        contractRows.append(stat('Maaş',contract.wageDisplay),stat('Sözleşme sonu',contract.endDateDisplay),stat('Kalan süre',contract.timeRemainingDisplay)); fragment.append(contractRows);
+        fragment.append(element('h3','','Rol uyumu')); const roles = element('div','profile-roles');
+        for (const fit of data.detail.roles) roles.append(stat(`${fit.roleName} · kapsam %${score(fit.coverage)}`,fit.score == null ? null : `${score(fit.score)}/100`));
+        if (!data.detail.roles.length) roles.append(element('p','','Bu mevkide rol analizi bulunmuyor.')); fragment.append(roles);
+        for (const [title, fields] of groups) { fragment.append(element('h3','',title)); const grid=element('div','profile-grid'); for (const [key,label] of fields) grid.append(stat(label,player.attributes[key])); fragment.append(grid); }
+        const disclosure=element('label','profile-disclosure'); const checkbox=element('input'); checkbox.type='checkbox'; checkbox.setAttribute('aria-label','CA/PA ve gizli özellikleri göster'); disclosure.append(checkbox,document.createTextNode('CA/PA ve gizli özellikleri göster')); fragment.append(disclosure);
+        const hidden=element('div'); hidden.hidden=true; hidden.append(stat('Mevcut yetenek',player.currentAbility),stat('Potansiyel yetenek',player.potentialAbility));
+        for (const [key,label] of hiddenFields) hidden.append(stat(label,player.hiddenAttributes[key]));
+        hidden.append(element('p','','Alınamayan değerler bilinmiyor olarak gösterilir.')); checkbox.addEventListener('change',()=>{hidden.hidden=!checkbox.checked;}); fragment.append(hidden);
+        container.replaceChildren(fragment); container.hidden=false; $('roster-list').hidden=true; $('roster-pagination').hidden=true; container.parentElement.scrollTop=0;
+      }
+      function changeView(next) {
+        if (next !== 'roster') clearEditor();
+        view=next; $('chat-view').hidden=next!=='chat'; $('roster-view').hidden=next!=='roster';
+        $('tab-chat').setAttribute('aria-selected',String(next==='chat')); $('tab-roster').setAttribute('aria-selected',String(next==='roster'));
+        if (next==='roster' && !roster) loadRoster(0);
+      }
+      function editScope() {
+        return selected && selected.detail && { generation: editGeneration, playerId: selected.detail.player.id, revision: selected.rosterRevision, field: editField };
+      }
+      function sameEditScope(scope) {
+        const current = editScope();
+        return scope && current && view === 'roster' && scope.generation === current.generation && scope.playerId === current.playerId && scope.revision === current.revision && scope.field === current.field;
+      }
+      function clearEditor(keepJournal = false) {
+        editGeneration++; editor = null; if (!keepJournal) editJournal = [];
+        if ($('edit-form')) $('edit-form').hidden = true;
+        if ($('edit-journal') && !keepJournal) $('edit-journal').replaceChildren();
+        if ($('edit-status')) text('edit-status','Düzenleme hazırlanmadan oyuna değişiklik gönderilmez.');
+      }
+      function editFieldPresentation() {
+        const definition=editFields[editField];
+        if(!definition || !$('edit-field'))return;
+        $('edit-field').value=editField;
+        $('edit-boolean-label').hidden=definition.unit!=='boolean';
+        $('edit-number-label').hidden=definition.unit==='boolean';
+        text('edit-number-caption',definition.label);
+        $('edit-number').setAttribute('aria-label',definition.label);
+        $('edit-number').min=String(definition.min);$('edit-number').max=String(definition.max);
+        text('edit-unit-message',definition.unit==='moneyGbp'||definition.unit==='weeklyWageGbp'?'Tutarı GBP (sterlin) olarak gir. Maaş bütçesi haftalıktır; ₺ gösterimi veya aylık giderden dönüşüm yapılmaz.':'Değerler tam sayı olmalı. Oyundaki mevcut değer hazırlık sırasında ayrıca okunur.');
+      }
+      function appendEditor(fragment) {
+        const section = element('section','game-editor'); section.setAttribute('aria-label','Oyunda düzenleme');
+        section.append(element('h3','','Oyunda düzenleme'));
+        const fieldLabel=element('label','profile-disclosure','Düzenlenecek alan'), fieldSelect=element('select');fieldSelect.id='edit-field';fieldSelect.setAttribute('aria-label','Düzenlenecek alan');
+        for(const [key,definition] of Object.entries(editFields))fieldSelect.append(new Option(definition.label,key));
+        fieldSelect.value=editField;fieldLabel.append(fieldSelect);section.append(fieldLabel);
+        fieldSelect.addEventListener('change',()=>{
+          if(!Object.hasOwn(editFields,fieldSelect.value))return;
+          editField=fieldSelect.value;clearEditor(true);editFieldPresentation();renderEditJournal();controls();
+        });
+        const unitMessage=element('p','source-detail');unitMessage.id='edit-unit-message';section.append(unitMessage);
+        section.append(element('p','source-detail','Alan seçmek oyuna yazmaz. Uygula ve Geri al açık oyunu değiştirir; kalıcı olması için oyunun kendi Kaydet seçeneğini kullan. Aynı bağlantı ve kadro alımında sondan başa geri alınır. Yeni kadro alımı eski geri alma kapsamını kapatır.'));
+        section.append(element('p','source-detail','Kadro özetleri son alımı gösterir; düzenleme ekranı güncel değeri ayrıca okur.'));
+        const prepare = element('button','quiet','Düzenlemeyi hazırla'); prepare.id='edit-prepare'; prepare.type='button';
+        prepare.addEventListener('click',()=>{
+          if (prepare.disabled || !selected) return;
+          editor=null; $('edit-form').hidden=true; text('edit-status','Oyundaki değer ve izin okunuyor…');
+          request('gameEdits',{action:'inspect',playerId:selected.detail.player.id,field:editField});
+        });
+        section.append(prepare);
+        const status=element('p','source-detail','Düzenleme hazırlanmadan oyuna değişiklik gönderilmez.'); status.id='edit-status'; status.setAttribute('role','status'); section.append(status);
+        const form=element('div'); form.id='edit-form'; form.hidden=true;
+        const boolean=element('label','profile-disclosure'), choice=element('input'); boolean.id='edit-boolean-label';choice.id='edit-choice';choice.type='checkbox';
+        boolean.append(choice,document.createTextNode(editFields.keepHistoryAfterRetirement.label));form.append(boolean);
+        choice.addEventListener('change',()=>{if(editor){editor.after=choice.checked;editPreview();controls();}});
+        const numeric=element('label','profile-disclosure'),caption=element('span'),number=element('input');numeric.id='edit-number-label';caption.id='edit-number-caption';number.id='edit-number';number.type='number';number.inputMode='numeric';number.step='1';
+        numeric.append(caption,number);form.append(numeric);
+        number.addEventListener('input',()=>{if(editor){editor.after=number.value;editPreview();controls();}});
+        const preview=element('p','source-detail');preview.id='edit-preview';form.append(preview);
+        const apply=element('button','capture','Oyuna uygula');apply.id='edit-apply';apply.type='button';
+        apply.addEventListener('click',()=>{
+          const next=editedValue();
+          if(apply.disabled || !editor || editor.field!==editField || !editor.canEdit || next===null || next===editor.before)return;
+          const requestData={context:editor.context,field:editor.field,expectedBefore:{unit:editor.unit,value:editor.before},requestedAfter:{unit:editor.unit,value:next}};
+          text('edit-status','Oyun sonucu bekleniyor…');request('gameEdits',{action:'apply',request:requestData});
+        }); form.append(apply);section.append(form);
+        const journalButton=element('button','quiet','Düzenleme günlüğünü göster');journalButton.id='edit-journal-button';journalButton.type='button';
+        journalButton.addEventListener('click',()=>{if(!journalButton.disabled && selected)request('gameEdits',{action:'journal',playerId:selected.detail.player.id});});section.append(journalButton);
+        const journal=element('div');journal.id='edit-journal';section.append(journal);fragment.append(section);
+        // The fragment is not attached yet; set attributes without global lookup.
+        const definition=editFields[editField];
+        boolean.hidden=definition.unit!=='boolean';numeric.hidden=definition.unit==='boolean';caption.textContent=definition.label;number.setAttribute('aria-label',definition.label);number.min=String(definition.min);number.max=String(definition.max);
+        unitMessage.textContent=definition.unit==='moneyGbp'||definition.unit==='weeklyWageGbp'?'Tutarı GBP (sterlin) olarak gir. Maaş bütçesi haftalıktır; ₺ gösterimi veya aylık giderden dönüşüm yapılmaz.':'Değerler tam sayı olmalı. Oyundaki mevcut değer hazırlık sırasında ayrıca okunur.';
+      }
+      function editValueLabel(value,unit) {
+        if(typeof value==='boolean')return value?'Açık':'Kapalı';
+        const amount=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0}).format(value);
+        return unit==='conditionPercent'?`%${amount}`:unit==='moneyGbp'?`${amount} GBP`:unit==='weeklyWageGbp'?`${amount} GBP / hafta`:amount;
+      }
+      function validEditValue(field,value) {
+        const definition=editFields[field];
+        return definition && (definition.unit==='boolean'?typeof value==='boolean':typeof value==='number' && Number.isSafeInteger(value));
+      }
+      function editedValue() {
+        if(!editor || !Object.hasOwn(editFields,editor.field))return null;
+        const definition=editFields[editor.field];
+        if(definition.unit==='boolean')return typeof editor.after==='boolean'?editor.after:null;
+        if(typeof editor.after!=='string' || !/^-?\d+$/.test(editor.after))return null;
+        const value=Number(editor.after);
+        return Number.isSafeInteger(value) && value>=definition.min && value<=definition.max && (editor.field!=='clubTransferBudget' || value===0 || value>=500)?value:null;
+      }
+      function editPreview() {
+        if(!editor || !$('edit-preview'))return;
+        const value=editedValue();
+        text('edit-preview',`Önce: ${editValueLabel(editor.before,editor.unit)} · Sonra: ${value===null?(editor.field==='clubTransferBudget'?'0 veya en az 500 GBP gir':'Geçerli bir tam sayı gir'):editValueLabel(value,editor.unit)}`);
+      }
+      function renderEditJournal() {
+        const target=$('edit-journal');if(!target)return;
+        const fragment=document.createDocumentFragment();
+        const labels={pending:'Sonuç bekleniyor',confirmed:'Doğrulandı',indeterminate:'Sonuç bilinmiyor',rejected:'Uygulanmadı',undone:'Geri alındı'};
+        const blocked=editJournal.some(entry=>entry.state==='pending'||entry.state==='indeterminate');
+        const candidate=blocked?null:editJournal.find(entry=>entry.state==='confirmed' && entry.direction==='apply');
+        const visible=editJournal.slice(0,10);
+        if(candidate && !visible.some(entry=>entry.operationId===candidate.operationId))visible.push(candidate);
+        for(const entry of visible) {
+          if(!entry.request || !selected || entry.request.context.playerUid!==selected.detail.player.id || !Object.hasOwn(editFields,entry.request.field))continue;
+          const row=element('div','edit-entry');
+          row.append(element('strong','source-detail',editFields[entry.request.field].label));
+          row.append(element('p','source-detail',`${entry.direction==='undo'?'Geri alma':'Düzenleme'} · ${labels[entry.state]||'Sonuç bilinmiyor'} · ${editValueLabel(entry.request.expectedBefore.value,entry.request.expectedBefore.unit)} → ${editValueLabel(entry.request.requestedAfter.value,entry.request.requestedAfter.unit)}`));
+          if(candidate && entry.operationId===candidate.operationId && entry.request.context.captureRevision===selected.rosterRevision) {
+            const undo=element('button','quiet edit-undo','Geri al');undo.type='button';
+            undo.addEventListener('click',()=>{if(!undo.disabled){text('edit-status','Geri alma sonucu bekleniyor…');request('gameEdits',{action:'undo',operationId:entry.operationId});}});row.append(undo);
+          }
+          fragment.append(row);
+        }
+        if(!fragment.childNodes.length)fragment.append(element('p','source-detail','Bu oyuncu ve kulüp için düzenleme kaydı yok.'));
+        target.replaceChildren(fragment);
+      }
+      function editFailure(message) {
+        editor=null;if($('edit-form'))$('edit-form').hidden=true;
+        actionError=true;text('edit-status',String(message||'İşlem tamamlanamadı. Yeniden uygulamadan önce düzenlemeyi yeniden hazırla.'));
+        error(message||'İşlem tamamlanamadı.');
+      }
+      function editResult(action,data) {
+        if(action.params.action==='inspect') {
+          const definition=editFields[action.scope.field];
+          if(!data || !definition || data.field!==action.scope.field || data.unit!==definition.unit || !validEditValue(data.field,data.value) || data.playerId!==action.scope.playerId || !data.context || data.context.playerUid!==action.scope.playerId || data.context.captureRevision!==action.scope.revision) {editFailure('Hazırlık sonucu bu alan ve oyuncuyla eşleşmiyor.');return;}
+          editor={context:data.context,field:data.field,unit:data.unit,before:data.value,after:typeof data.value==='boolean'?data.value:String(data.value),canEdit:data.canEdit===true};
+          if(typeof data.value==='boolean')$('edit-choice').checked=data.value;else $('edit-number').value=String(data.value);
+          editFieldPresentation();$('edit-form').hidden=false;editPreview();
+          text('edit-status',data.message||(editor.canEdit?'Yeni değeri girip önce/sonra görünümünü kontrol et.':'Bu alan şu anda düzenlenemiyor.'));
+          request('gameEdits',{action:'journal',playerId:data.playerId});return;
+        }
+        if(action.params.action==='journal') {editJournal=Array.isArray(data)?data:[];renderEditJournal();return;}
+        if(!data || data.state!=='confirmed' || !data.request || !Object.hasOwn(editFields,data.request.field) || data.request.context.playerUid!==action.scope.playerId || data.request.context.captureRevision!==action.scope.revision || (action.params.action==='apply' && data.request.field!==action.scope.field)) {editFailure('Oyun sonucu doğrulanamadı. Günlüğü kontrol et.');return;}
+        editor=null;$('edit-form').hidden=true;
+        if(data.direction==='undo') editJournal=editJournal.map(entry=>entry.operationId===data.undoOf?{...entry,state:'undone'}:entry);
+        editJournal=[data,...editJournal.filter(entry=>entry.operationId!==data.operationId)];renderEditJournal();
+        text('edit-status',data.direction==='undo'?'Geri alma oyun tarafından doğrulandı.':'Değişiklik oyun tarafından doğrulandı.');
+      }
+      function renderMessages() {
+        const next = JSON.stringify([state.messages, state.live, state.busy]);
+        if (next === signature) return;
+        signature = next;
+        const container = $('messages');
+        const atEnd = container.scrollHeight - container.scrollTop - container.clientHeight < 80;
+        const fragment = document.createDocumentFragment();
+        for (const message of (Array.isArray(state.messages) ? state.messages : []).slice(-40)) {
+          const article = document.createElement('article');
+          article.className = `message ${message.role === 'user' ? 'user' : 'assistant'}`;
+          const author = document.createElement('div');
+          author.className = 'author';
+          author.textContent = message.role === 'user' ? `Sen · ${message.client === 'game' ? 'oyun' : 'masaüstü'}` : 'FM Assistant';
+          const body = document.createElement('p');
+          body.textContent = message.state === 'pending' ? (state.live || 'Yanıt hazırlanıyor…') : String(message.text || '');
+          article.append(author, body);
+          if (message.state === 'failed' || message.state === 'interrupted') {
+            const note = document.createElement('div'); note.className = 'state'; note.textContent = 'Yanıt tamamlanmadı.'; article.append(note);
+          }
+          fragment.append(article);
+        }
+        if (!fragment.childNodes.length) {
+          const welcome = document.createElement('div'); welcome.className = 'welcome';
+          const title = document.createElement('strong'); title.textContent = 'Takımın hakkında konuşalım.';
+          const detail = document.createElement('span'); detail.textContent = 'Konuşman masaüstüyle ortaktır. Gönder’e bastığında seçili modele iletilir; eksik oyuncu değerleri tamamlanmaz.';
+          welcome.append(title, detail); fragment.append(welcome);
+        }
+        container.replaceChildren(fragment);
+        if (atEnd) container.scrollTop = container.scrollHeight;
+      }
+      function models() {
+        const select = $('model');
+        const known = Array.isArray(state.models) ? state.models.slice(0, 80) : [];
+        const options = [new Option('Varsayılan model', '')];
+        for (const model of known) options.push(new Option(String(model.name || model.id), String(model.id)));
+        if (state.model && !known.some(model => model.id === state.model)) options.push(new Option(String(state.model), String(state.model)));
+        select.replaceChildren(...options);
+        select.value = state.model || '';
+      }
+      window.fmAssistant = Object.freeze({ receive(event) {
+        if (!event || typeof event !== 'object') return;
+        if (event.type === 'reply') {
+          const action = pending.get(event.id);
+          if (!action) return;
+          clearTimeout(action.timeout); pending.delete(event.id);
+          if(action.method==='gameEdits') {
+            if(sameEditScope(action.scope)) {if(event.ok){editResult(action,event.result);}else{editFailure(event.error||'İşlem tamamlanamadı.');}}
+            controls();return;
+          }
+          if (event.ok) {
+            if (action.method === 'send' && $('prompt').value === action.prompt) $('prompt').value = '';
+            if (action.method === 'rosterPage') rosterResult(event.result);
+            if (action.method === 'rosterPlayer') playerResult(event.result);
+            if (action.method === 'captureRoster') invalidateRoster();
+            error('');
+          } else { actionError = true; error(event.error || 'İşlem tamamlanamadı.'); }
+          controls(); return;
+        }
+        if (event.type !== 'snapshot') return;
+        connected = event.connected === true;
+        text('connection', connected ? 'Yerel sohbet bağlantısı açık' : 'Masaüstü bağlantısı yok · son durum korunuyor');
+        $('connection').classList.toggle('connected', connected);
+        if (connected && event.state) {
+          state = event.state; summary = event.summary || null;
+          metadata(); renderMessages(); models();
+          $('shortened').hidden = !state.shortened;
+          if (state.error) error(state.error); else if (!pending.size && !actionError) error('');
+        } else if (event.error) error(event.error);
+        controls();
+      } });
+      $('prompt').addEventListener('input', controls);
+      $('form').addEventListener('submit', event => { event.preventDefault(); if (!$('send').disabled) { error(''); request('send', { prompt: $('prompt').value }); } });
+      $('refresh').addEventListener('click', () => view==='roster' ? loadRoster(0) : request('state'));
+      $('tab-chat').addEventListener('click',()=>changeView('chat'));
+      $('tab-roster').addEventListener('click',()=>changeView('roster'));
+      $('roster-search-form').addEventListener('submit',event=>{event.preventDefault();loadRoster(0);});
+      $('roster-previous').addEventListener('click',()=>{if(roster)loadRoster(Math.max(0,roster.page.offset-25));});
+      $('roster-next').addEventListener('click',()=>{if(roster)loadRoster(roster.page.offset+25);});
+      $('capture').addEventListener('click', () => request('captureRoster'));
+      $('cancel').addEventListener('click', () => request('cancel'));
+      $('model').addEventListener('change', () => request('setModel', { model: $('model').value || null }));
+      $('hide').addEventListener('click', () => request('hide', null, false));
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && !event.isComposing) { event.preventDefault(); request('hide', null, false); } });
+      controls(); request('ready', null, false);
+    })();
+  </script>
+</body>
+</html>
