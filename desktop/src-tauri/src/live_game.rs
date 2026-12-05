@@ -392,6 +392,7 @@ struct ContextProbe {
     peer: ObservedPeer,
     session_id: String,
     fingerprint: String,
+    report_load: Option<String>,
 }
 impl CapturedContext {
     fn matches(&self, probe: &ContextProbe) -> bool {
@@ -400,20 +401,27 @@ impl CapturedContext {
             && self.fingerprint == probe.fingerprint
     }
 }
-fn context_fingerprint(value: &Value) -> Result<String> {
-    let object = value.as_object().ok_or("Oyun bağlamı doğrulanamadı.")?;
-    let fingerprint = value["fingerprint"]
-        .as_str()
-        .ok_or("Oyun bağlamı doğrulanamadı.")?;
-    if object.len() != 1
-        || fingerprint.len() != 64
-        || !fingerprint
-            .bytes()
-            .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
-    {
-        return Err("Oyun bağlamı doğrulanamadı.".into());
+fn context_digests(value: &Value) -> Result<(String, Option<String>)> {
+    let invalid = "Oyun bağlamı doğrulanamadı.";
+    let object = value.as_object().ok_or(invalid)?;
+    let digest = |value: &Value| {
+        value
+            .as_str()
+            .filter(|value| {
+                value.len() == 64
+                    && value
+                        .bytes()
+                        .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+            })
+            .map(str::to_owned)
+            .ok_or(invalid)
+    };
+    let fingerprint = digest(object.get("fingerprint").ok_or(invalid)?)?;
+    let report_load = object.get("reportLoad").map(digest).transpose()?;
+    if object.len() != 1 + usize::from(report_load.is_some()) {
+        return Err(invalid.into());
     }
-    Ok(fingerprint.into())
+    Ok((fingerprint, report_load))
 }
 
 struct Shared {
@@ -726,7 +734,7 @@ impl LiveGame {
         let bytes = self
             .unwrap_response(&reply)?
             .ok_or("Oyun bağlamı yanıtı bulunamadı.")?;
-        let fingerprint = context_fingerprint(
+        let (fingerprint, report_load) = context_digests(
             &serde_json::from_slice::<Value>(bytes).map_err(|_| "Oyun bağlamı yanıtı geçersiz.")?,
         )?;
         let admission = self
@@ -744,6 +752,7 @@ impl LiveGame {
             peer: reply.peer,
             session_id: reply.session_id,
             fingerprint,
+            report_load,
         })
     }
 
@@ -1002,6 +1011,7 @@ impl LiveGame {
         if before.peer != after.peer
             || before.session_id != after.session_id
             || before.fingerprint != after.fingerprint
+            || before.report_load != after.report_load
             || response.peer != after.peer
             || response.session_id != after.session_id
         {
@@ -1011,6 +1021,10 @@ impl LiveGame {
             );
         }
         let same_workspace = continued.is_some();
+        let report_load_id = after.report_load.as_ref().map(|load| {
+            let key = format!("{}:{load}", session_digest(&after.session_id));
+            format!("{:x}", Sha256::digest(key.as_bytes()))
+        });
         let admission = self.shared.admission.clone();
         let result = self
             .assistant
@@ -1063,12 +1077,11 @@ impl LiveGame {
                                 })
                             })
                             .transpose()?;
-                        let snapshot = capture.into_snapshot();
-                        if let Some(proof) = continuation {
-                            store.replace_continued(snapshot, &proof)?;
-                        } else {
-                            store.replace(snapshot)?;
-                        }
+                        store.replace_captured(
+                            capture.into_snapshot(),
+                            continuation.as_ref(),
+                            report_load_id.as_deref(),
+                        )?;
                         Ok((store.dashboard(), receipt, store.roster_revision()))
                     })
             })
@@ -1807,6 +1820,8 @@ fn native_error_message(error: &str) -> &'static str {
     match error {
         "normalTacticUnresolved" => "Önce bekleyen taktik işleminin durumunu Asistan’dan oku. Sonuç belirsizken Load Game ve yeni değişiklikler bekler; eski komut tekrar gönderilmez. Bağlantı değiştiği için durum okunamıyorsa FM27’yi tamamen kapatıp aç veya farklı bir kariyer yükle; belirsiz kayıt korunur.",
         "nativeEngineActionUnresolved" => "Oyun içindeki okuma veya değişiklik hâlâ sürüyor. Bitene kadar Load Game bekler; önceki değişikliği tekrar gönderme.",
+        "Native plugin size differs from the pinned image"
+        | "Native image hash or identity changed during verification" => "Bu işlem için yüklü FM sürümünün uyumluluğu doğrulanamadı.",
         "This normal Tempo subset requires no applicable set-piece history; existing-history callbacks are not admitted" => "Bu kariyerde duran top geçmişi varken normal taktik uygulaması bu sürümde henüz desteklenmiyor. Taktik taslağını ve varsa bekleyen işlemin durumunu Asistan’dan kontrol et.",
         "Game subsystems have not initialized" | "Binding subsystem is not running" => "FM27 henüz hazırlanıyor. Kariyerin yüklenmesini bekleyip Kadro ekranını aç, sonra yeniden dene. Kayıtlı kadro korunuyor.",
         "Wait until the game is paused and saving has finished" => "Oyunu duraklatıp kayıt işleminin bitmesini bekle, ardından kadroyu yeniden al. Kayıtlı kadro korunuyor.",
@@ -2123,10 +2138,19 @@ mod tests {
             json!({"fingerprint":"a".repeat(63)}),
             json!({"fingerprint":"A".repeat(64)}),
             json!({"fingerprint":"a".repeat(64),"loadStamp":1}),
+            json!({"fingerprint":"a".repeat(64),"reportLoad":null}),
+            json!({"fingerprint":"a".repeat(64),"reportLoad":"b".repeat(65)}),
+            json!({"fingerprint":"a".repeat(64),"reportLoad":"b".repeat(64),"extra":true}),
         ] {
-            assert!(context_fingerprint(&value).is_err());
+            assert!(context_digests(&value).is_err());
         }
-        let fingerprint = context_fingerprint(&json!({"fingerprint":"a".repeat(64)})).unwrap();
+        let (fingerprint, old_report_load) =
+            context_digests(&json!({"fingerprint":"a".repeat(64)})).unwrap();
+        assert_eq!(old_report_load, None);
+        let (_, report_load) =
+            context_digests(&json!({"fingerprint":fingerprint,"reportLoad":"b".repeat(64)}))
+                .unwrap();
+        assert_eq!(report_load.as_deref(), Some("b".repeat(64).as_str()));
         let peer = ObservedPeer {
             process_id: 41,
             user_id: 501,
@@ -2142,6 +2166,7 @@ mod tests {
             peer,
             session_id: "one".into(),
             fingerprint,
+            report_load,
         };
         assert!(context.matches(&probe));
         probe.peer.process_id += 1;
@@ -2164,7 +2189,7 @@ mod tests {
         let data = unwrap_reply(&reply.bytes, reply.request_id)
             .unwrap()
             .unwrap();
-        let fingerprint = context_fingerprint(&serde_json::from_slice(data).unwrap()).unwrap();
+        let (fingerprint, _) = context_digests(&serde_json::from_slice(data).unwrap()).unwrap();
         let context = CapturedContext {
             peer: reply.peer,
             session_id: reply.session_id,
@@ -2186,7 +2211,10 @@ mod tests {
         let probe = ContextProbe {
             peer: reply.peer,
             session_id: reply.session_id,
-            fingerprint: context_fingerprint(&serde_json::from_slice(data).unwrap()).unwrap(),
+            fingerprint: context_digests(&serde_json::from_slice(data).unwrap())
+                .unwrap()
+                .0,
+            report_load: None,
         };
         assert_eq!(context.fingerprint, probe.fingerprint);
         assert!(!context.matches(&probe));
@@ -2292,6 +2320,15 @@ mod tests {
         assert!(!message.contains("GameProcessing"));
         assert!(native_error_message("Binding subsystem is not running")
             .contains("FM27 henüz hazırlanıyor"));
+        for reason in [
+            "Native plugin size differs from the pinned image",
+            "Native image hash or identity changed during verification",
+        ] {
+            assert_eq!(
+                native_error_message(reason),
+                "Bu işlem için yüklü FM sürümünün uyumluluğu doğrulanamadı."
+            );
+        }
         assert_eq!(
             native_error_message("unrecognized secret"),
             "Oyun bu okuma isteğini tamamlayamadı. Kayıtlı kadro korunuyor."

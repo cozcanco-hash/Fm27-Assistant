@@ -5,8 +5,8 @@
 <h1 align="center">FM27 Assistant</h1>
 <p align="center"><strong>Your club. Your decisions. Inside your game.</strong></p>
 <p align="center">A native in-game Football Manager 27 assistant for Apple Silicon macOS.<br>Live squad capture, passive CA/PA and hidden-trait reading, club finances, AI chat and verifiable <code>.fmf</code> tactics inside FM27's own UI.</p>
-<p align="center"><a href="https://github.com/cozcanco-hash/Fm27-Assistant/actions/workflows/rust-desktop.yml"><img src="https://github.com/cozcanco-hash/Fm27-Assistant/actions/workflows/rust-desktop.yml/badge.svg" alt="Rust desktop checks"></a> <a href="https://github.com/cozcanco-hash/Fm27-Assistant/releases/tag/v0.25.2"><img src="https://img.shields.io/badge/release-v0.25.2-65a30d" alt="Release v0.25.2"></a></p>
-<p align="center"><strong>v0.25.2 · Football Manager 27 (<code>27.1.1.2511875</code>) · Apple Silicon (ARM64) · SIP Enabled · Turkish UI</strong></p>
+<p align="center"><a href="https://github.com/cozcanco-hash/Fm27-Assistant/actions/workflows/rust-desktop.yml"><img src="https://github.com/cozcanco-hash/Fm27-Assistant/actions/workflows/rust-desktop.yml/badge.svg" alt="Rust checks and in-game build"></a> <a href="https://github.com/cozcanco-hash/Fm27-Assistant/releases"><img src="https://img.shields.io/badge/macOS-releases-65a30d" alt="Apple Silicon releases"></a></p>
+<p align="center"><strong>Football Manager 27 (<code>27.1.1.2511875</code>) · Apple Silicon (ARM64) · SIP Enabled · Turkish UI</strong></p>
 <p align="center"><a href="#inside-football-manager">In-Game Experience</a> · <a href="#live-verified-capabilities">Capabilities</a> · <a href="#in-game-screenshots">Screenshots</a> · <a href="#safety-boundaries">Safety Boundaries</a> · <a href="#architecture">Architecture</a> · <a href="#building-from-source">Build</a></p>
 
 ![FM27 Assistant home page inside Football Manager 27](screenshots/in-game-home.png)
@@ -24,15 +24,15 @@ FM27 Assistant embeds directly into Football Manager 27's top navigation bar (**
 
 Verified in live **Football Manager 27 (`27.1.1.2511875`)** on Apple Silicon macOS with **SIP enabled**:
 
-| Area | Verified functionality (`v0.25.2`) |
+| Area | Verified functionality |
 | --- | --- |
-| **Live Squad & Profiles** | Captures the managed club squad (`Galatasaray`, 30 players), 49 visible attributes, paginated roster views, player profiles, and career development history across game dates. |
+| **Live Squad & Profiles** | Captures the managed club squad (`Galatasaray`, 30 players), 49 visible attributes, paginated roster views, and player profiles. |
 | **Explicit Privacy Policy** | Both `hiddenInformation` and `editorEnabled` default to **OFF** (`—` / `null` in UI, CSV exports, and AI prompts) until explicitly enabled per workspace in **Tercihler ve Editör**. |
 | **Club Finances & Staff** | Reads live read-only **Sponsorlar** (`sponsorships`) and **Borçlar / Krediler** (`debtsAndLoans`) tables plus the full club **Personel** directory (`staffPage`, 63 staff members observed). |
 | **Scouting, Filters & Shortlists** | Multi-criteria player search (`scoutPlayers`), quick search (`quickSearchPlayers`), favourites, saved filters, named local shortlists (create/rename/duplicate/JSON export & import), and multi-player role comparison. |
-| **Team Analysis & Reports** | Shared Rust role-fit scoring across formations, configurable attribute weights & selection penalties, appearance scaling (`100% / 115% / 130%`, `Normal / Compact`, high contrast), 143-column CSV roster export, and on-demand squad/fitness report tasks. |
+| **Team Analysis & Reports** | Shared Rust role-fit scoring across formations, configurable attribute weights & selection penalties, appearance scaling (`100% / 115% / 130%`, `Normal / Compact`, high contrast), 143-column CSV roster export, and on-demand reports. Periodic tasks run when a fresh squad is loaded during the same verified game session. |
 | **AI Assistant (Codex)** | Connects to your local official **Codex CLI** + ChatGPT account, selects available models, streams Turkish tactical replies grounded in the current policy-filtered squad snapshot, and exports conversations to JSON. |
-| **AI Tactics Workshop (`.fmf`)** | Generates two-phase `.fmf` tactics (in-possession and out-of-possession formations, player roles, and 28 team instructions), saves into FM27's `tactics/` folder, and loads cleanly via **TAKTİKLER → Yükle...** inside FM27 `27.1.1.2511875`. Live `tacticCatalog` observes active instruction-phase associations once the tactics screen is initialized. |
+| **AI Tactics Workshop (`.fmf`)** | Generates two-phase `.fmf` tactics (in-possession and out-of-possession formations, player roles, and 28 team instructions), saves into FM27's `tactics/` folder, and loads cleanly via **TAKTİKLER → Yükle...** inside FM27 `27.1.1.2511875`. Saved tactics include compatible files exported from FM's own Tactics menu. Custom titles, both formations and player roles survive a career save and reload. |
 | **Edit Previews & Managed Inspect** | Saved edit templates, player attribute cloning previews, built-in plans, CSV edit previews, and verified managed inspection of `KeepHistoryAfterRetirement`. |
 
 Role scores are Assistant heuristics for comparison and selection guidance; they do not reproduce Football Manager's match-engine formula or guarantee match outcomes.
@@ -62,7 +62,6 @@ FM27 Assistant is designed to stay strictly fail-closed wherever native write sa
 | **In-Game UI & Adapter** | Embedded Unity UI Toolkit **Asistan** workspace, native memory read probes, exclusive input control | `desktop/crates/fm27-native` (Rust `cdylib`) |
 | **Core Domain & Protocol** | Squad analysis, scouting, `.fmf` tactic parser/writer, policy filtering, SQLite persistence, Codex client, local IPC bridge | `desktop/crates/fm27-core` (Rust) |
 | **Background Launcher / Service** | Windowless host (`fm27-assistant`, `fm27-service`) managing FM launch/attachment and local state | `desktop/src-tauri` (Rust) |
-| **Optional Debug Desktop UI** | Legacy / debug Tauri + React UI built only with `--features desktop-debug` | `desktop/src` (React + TypeScript) |
 
 Detailed internal documentation lives in [`desktop/README.md`](desktop/README.md), [`desktop/LIVE-GAME.md`](desktop/LIVE-GAME.md), [`desktop/TACTIC-FILES.md`](desktop/TACTIC-FILES.md), [`desktop/GAME-EDITS.md`](desktop/GAME-EDITS.md), [`desktop/SCOUTING.md`](desktop/SCOUTING.md), and [`desktop/IMPLEMENTATION.md`](desktop/IMPLEMENTATION.md).
 
@@ -81,22 +80,16 @@ Detailed internal documentation lives in [`desktop/README.md`](desktop/README.md
 ```bash
 cd desktop
 npm ci
+npm run icons
 npm run production:build
+bash scripts/bundle-in-game.sh target/release "target/FM27 Assistant.app"
 ```
 
 `npm run production:build` compiles the native plugin (`fm27-native`) and headless launcher (`fm27-assistant` / `fm27-service`) in release mode. Distributable `.app` bundles require Developer ID signing and Apple notarization.
 
-To run the optional standalone browser/Tauri debug tools instead:
-
-```bash
-cd desktop
-npm ci
-npm run desktop:dev
-```
-
 ## Verification
 
-Every release of `0.25.2` is verified against both automated workspace suites and live gameplay checks inside Football Manager 27 (`27.1.1.2511875`):
+Run the workspace checks from the `desktop` directory.
 
 ```bash
 cd desktop
@@ -105,9 +98,9 @@ cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace
 ```
 
-- **Automated workspace suite**: `cargo test --locked --workspace` (711 unit & integration tests passing, 0 failures) and strict Clippy + `rustfmt` checks.
+- **Automated workspace suite**: `cargo test --locked --workspace` (715 unit and integration tests passed for 0.25.3) and strict Clippy + `rustfmt` checks.
 - **Live FM27 `27.1.1.2511875` audit**: End-to-end verification of `Asistan` navigation, live capture, passive CA/PA/traits, privacy masking, finances/staff tables, AI chat streaming, `.fmf` generation & native FM27 import, exclusive keyboard input locking, fail-closed write gates, and clean shutdown.
-- **macOS preview testing guide**: See [`TESTING.md`](TESTING.md).
+- **In-game macOS testing guide**: See [`TESTING.md`](TESTING.md).
 
 ## Project & Attribution
 

@@ -12,8 +12,15 @@ use std::collections::BTreeSet;
 
 pub const MAX_ANSWER: usize = 16 * 1024;
 pub(crate) const BUILTIN: &[u8] = include_bytes!("../resources/tactic-template.fmf");
-const TAC_HEADER: &[u8] = &[
-    3, 1, b'c', b'a', b't', b'.', 0x22, 0, 0x22, 0x44, 0, 0x1b, 0, 0, 0,
+// Both headers use the same bounded tactic layout. The second is emitted
+// by FM 27.1.1 when it saves a tactic through the in-game menu.
+const TAC_HEADERS: [[u8; 15]; 2] = [
+    [
+        3, 1, b'c', b'a', b't', b'.', 0x22, 0, 0x22, 0x44, 0, 0x1b, 0, 0, 0,
+    ],
+    [
+        3, 1, b'c', b'a', b't', b'.', 0x22, 0, 0x22, 0x44, 0, 0x1b, 1, 0, 1,
+    ],
 ];
 const DUTY_MASK: u64 = 0x200000 | 0x400000 | 0x800000 | 0x2000000 | 0x4000000 | 0x400000000;
 fn invalid(text: &str) -> Error {
@@ -176,6 +183,8 @@ pub struct TemplateSummary {
     pub sha256: String,
     pub file_name: String,
     pub name: String,
+    pub in_possession_formation: String,
+    pub out_of_possession_formation: String,
     pub roles: Vec<Role>,
     pub settings: Vec<Setting>,
     pub bundled: bool,
@@ -256,7 +265,7 @@ fn byte(bytes: &[u8], at: usize) -> Result<u8> {
         .ok_or_else(|| invalid("Taktik dosyası eksik."))
 }
 fn read_tactic(bytes: &[u8]) -> Result<Tactic<'_>> {
-    if bytes.len() > MAX_FILE || !bytes.starts_with(TAC_HEADER) {
+    if bytes.len() > MAX_FILE || !TAC_HEADERS.iter().any(|header| bytes.starts_with(header)) {
         return Err(invalid(
             "Bu taktik dosyası desteklenen FM27 dosya sürümünde değil.",
         ));
@@ -413,13 +422,28 @@ fn settings_of(bytes: &[u8]) -> Result<Vec<Setting>> {
         })
         .collect()
 }
+fn phase_formations(headers: &[u32]) -> [String; 2] {
+    [0, 1].map(|phase| {
+        let positions = headers
+            .iter()
+            .skip(phase)
+            .step_by(2)
+            .copied()
+            .collect::<Vec<_>>();
+        crate::tactic_shape::formation(&positions)
+    })
+}
+
 pub(crate) fn summarize(bytes: &[u8], file_name: String, bundled: bool) -> Result<TemplateSummary> {
     let raw = Archive::read(bytes)?.tactic_bytes()?;
     let tactic = read_tactic(&raw)?;
+    let [in_possession_formation, out_of_possession_formation] = phase_formations(&tactic.headers);
     Ok(TemplateSummary {
         sha256: digest(bytes),
         file_name,
         name: tactic.name.into(),
+        in_possession_formation,
+        out_of_possession_formation,
         roles: tactic.roles,
         settings: settings_of(&raw[tactic.settings..tactic.settings + 18])?,
         bundled,
@@ -475,10 +499,13 @@ pub(crate) fn compile(
     let archive = Archive::read(template)?;
     let original = archive.tactic_bytes()?;
     let tactic = read_tactic(&original)?;
+    let [in_possession_formation, out_of_possession_formation] = phase_formations(&tactic.headers);
     let template_summary = TemplateSummary {
         sha256: digest(template),
         file_name,
         name: tactic.name.into(),
+        in_possession_formation,
+        out_of_possession_formation,
         roles: tactic.roles.clone(),
         settings: settings_of(&original[tactic.settings..tactic.settings + 18])?,
         bundled,
@@ -507,8 +534,6 @@ pub(crate) fn compile(
     }
     if let Some(shape) = &resolved {
         changed.truncate(tactic.roles_start);
-        // Genuine IP formation-change flags, retaining all upper flag bits.
-        changed[15] = (changed[15] & 0xfc) | 1;
         for slot in &shape.slots {
             fresh_group(&mut changed, slot.ip.position, slot.ip.selected);
             fresh_group(&mut changed, slot.oop.position, slot.oop.selected);
@@ -523,6 +548,9 @@ pub(crate) fn compile(
         changed.extend_from_slice(&[0; 187]);
     }
     let mut raw = changed[..16].to_vec();
+    // FM's own tactic save marks a custom title with low bits 10. Using the
+    // default-name state would regenerate the title on career reload.
+    raw[15] = (raw[15] & 0xfc) | 0x02;
     raw.extend_from_slice(&(draft.name.len() as u32).to_le_bytes());
     raw.extend_from_slice(draft.name.as_bytes());
     raw.extend_from_slice(&changed[tactic.suffix..]);
@@ -536,7 +564,7 @@ pub(crate) fn compile(
             .ok_or_else(|| invalid("Taktik dosyasına yazılan talimat taslakla eşleşmiyor."))?;
         displayed.push(actual.clone());
     }
-    let (ip_formation, oop_formation) = if let Some(shape) = &resolved {
+    let [ip_formation, oop_formation] = if let Some(shape) = &resolved {
         let headers = shape
             .slots
             .iter()
@@ -560,35 +588,17 @@ pub(crate) fn compile(
                 "Oluşturulan diziliş ve roller istenen dosya planıyla eşleşmiyor.",
             ));
         }
-        (
+        [
             shape.in_possession_formation.clone(),
             shape.out_of_possession_formation.clone(),
-        )
+        ]
     } else {
         if parsed.roles != tactic.roles
             || raw[parsed.settings + 18..] != original[tactic.settings + 18..]
         {
             return Err(invalid("Taktik şablonunun korunan alanları değişti."));
         }
-        (
-            crate::tactic_shape::formation(
-                &parsed
-                    .headers
-                    .iter()
-                    .step_by(2)
-                    .copied()
-                    .collect::<Vec<_>>(),
-            ),
-            crate::tactic_shape::formation(
-                &parsed
-                    .headers
-                    .iter()
-                    .skip(1)
-                    .step_by(2)
-                    .copied()
-                    .collect::<Vec<_>>(),
-            ),
-        )
+        phase_formations(&parsed.headers)
     };
     if parsed.name != draft.name {
         return Err(invalid("Oluşturulan taktik adı taslakla eşleşmiyor."));
@@ -699,10 +709,35 @@ mod tests {
             .unwrap();
         let actual = read_tactic(&raw).unwrap();
         assert_eq!(actual.name, "Asistan denemesi");
+        assert_eq!(raw[15], (source[15] & 0xfc) | 0x02);
         assert_eq!(actual.roles, old.roles);
         assert_eq!(&source[old.settings + 18..], &raw[actual.settings + 18..]);
         assert_eq!(digest(&raw), compiled.payload_sha256);
     }
+    #[test]
+    fn game_saved_tactic_header_is_accepted_and_preserved_in_new_exports() {
+        let archive = Archive::read(BUILTIN).unwrap();
+        let mut raw = archive.tactic_bytes().unwrap();
+        raw[..15].copy_from_slice(&TAC_HEADERS[1]);
+        let saved = archive.replace_tactic(&raw).unwrap();
+        let summary = summarize(&saved, "Oyunda kaydedilen taktik.fmf".into(), false).unwrap();
+        assert_eq!(summary.roles.len(), 22);
+
+        let mut plan = draft();
+        plan.template_sha256 = summary.sha256;
+        let compiled =
+            compile(&saved, plan, "revision".into(), 0, summary.file_name, false).unwrap();
+        let result = Archive::read(&compiled.bytes)
+            .unwrap()
+            .tactic_bytes()
+            .unwrap();
+        assert!(result.starts_with(&TAC_HEADERS[1]));
+        assert_eq!(read_tactic(&result).unwrap().roles, summary.roles);
+
+        raw[13] = 1;
+        assert!(read_tactic(&raw).is_err());
+    }
+
     #[test]
     fn unknown_and_duplicate_fields_and_changed_templates_are_rejected() {
         let mut value = serde_json::to_value(draft()).unwrap();
@@ -780,7 +815,7 @@ mod tests {
         assert_eq!(actual.selections[0], 0x200001);
         assert_eq!(actual.selections[1], 0x400001);
         assert!(!actual.has_custom_instructions);
-        assert_eq!(raw[15] & 3, 1);
+        assert_eq!(raw[15] & 3, 2);
         assert_eq!(raw[actual.after_roles], 0);
         assert_eq!(word(&raw, actual.after_roles + 1).unwrap(), 1);
         assert!(raw[actual.after_roles + 5..].iter().all(|b| *b == 0));
@@ -789,6 +824,17 @@ mod tests {
         assert!(compiled.review.player_overrides_cleared);
         assert_eq!(compiled.review.result_roles.len(), 22);
         assert_eq!(compiled.review.out_of_possession_formation, "4–1–4–1");
+        let saved = summarize(&compiled.bytes, "Kaydedilmiş taktik.fmf".into(), false).unwrap();
+        assert_eq!(saved.name, compiled.review.proposal.name);
+        assert_eq!(saved.roles, compiled.review.result_roles);
+        assert_eq!(
+            saved.in_possession_formation,
+            compiled.review.in_possession_formation
+        );
+        assert_eq!(
+            saved.out_of_possession_formation,
+            compiled.review.out_of_possession_formation
+        );
     }
     #[test]
     fn source_constructor_group_has_exact_golden_wire_not_inherited_instruction_bytes() {

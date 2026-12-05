@@ -406,6 +406,14 @@ impl Anchor {
             .map(|byte| format!("{byte:02x}"))
             .collect())
     }
+
+    fn report_load_id(&self) -> Result<String, String> {
+        // The load guard changes on career transitions. Dates and the player
+        // list can change during the same load without changing report identity.
+        let bytes = serde_json::to_vec(&(&self.manager, &self.team, &self.load_stamp))
+            .map_err(|_| "Cannot encode report load identity")?;
+        Ok(format!("{:x}", Sha256::digest(bytes)))
+    }
 }
 
 fn current_anchor(runtime: &mut Runtime, system: P) -> Result<Anchor, String> {
@@ -983,7 +991,7 @@ fn execute(command: Command) -> Result<Value, String> {
         //validation. The capture/edit gates remain independently closed.
         let _ = tactic_jobs::observe_context(&digest);
         if matches!(command, Command::ContextFingerprint) {
-            return Ok(json!({"fingerprint":digest}));
+            return Ok(json!({"fingerprint":digest,"reportLoad":anchor.report_load_id()?}));
         }
         let guarded = json!({"fingerprint":digest,"loadStamp":anchor.load_stamp});
         if matches!(command, Command::AnchorFingerprint) {

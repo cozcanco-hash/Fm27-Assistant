@@ -56,6 +56,8 @@ callbacks!(
     ai_mode_edits = 2603,
     ai_options = 2604,
     tactic_file_options = 1623,
+    tactic_file_previous = 1624,
+    tactic_file_next = 1625,
     finance_sponsorships = 2500,
     finance_debts = 2501,
     finance_overview = 2502,
@@ -3391,6 +3393,7 @@ impl TacticUndo {
 }
 struct TacticsWorkspace {
     file_options_open: bool,
+    file_index: usize,
     files: Value,
     file_review: Value,
     file_policy: Value,
@@ -3419,6 +3422,7 @@ impl Default for TacticsWorkspace {
     fn default() -> Self {
         Self {
             file_options_open: false,
+            file_index: 0,
             files: Value::Null,
             file_review: Value::Null,
             file_policy: Value::Null,
@@ -3448,6 +3452,7 @@ impl Default for TacticsWorkspace {
 impl TacticsWorkspace {
     fn clear_projection(&mut self) {
         self.files = Value::Null;
+        self.file_index = 0;
         self.file_review = Value::Null;
         self.file_policy = Value::Null;
         self.file_saved = Value::Null;
@@ -10050,7 +10055,7 @@ impl State {
             1700..=1760 | 1773..=1774 | 1872..=1873 => self.template_event(event, config)?,
             1770..=1772 | 1800..=1860 | 1870..=1871 => self.preferred_move_event(event, config)?,
             1600..=1607 | 1610..=1619 => return self.normal_tactic_event(event, config),
-            1620..=1623 => return self.tactic_file_event(event, config),
+            1620..=1625 => return self.tactic_file_event(event, config),
             1500..=1511 | 1513..=1514 | 1520..=1535 | 1540..=1549 => {
                 return self.report_event(event, config);
             }
@@ -11343,7 +11348,7 @@ impl State {
         } else if periodic {
             self.paragraph(content,"Otomatik takvim kullanılabilir. 1, 7 veya 30 oyun günü aralığı, yeni kadro gözlemi geldiğinde değerlendirilir. Tarih atlandığında yalnız gerçekten gözlenen gün için rapor oluşur; aradaki günler uydurulmaz.")?;
         } else {
-            self.paragraph(content,"Bu canlı bağlantıda kariyerin günler arasında aynı kaldığı henüz doğrulanamıyor; zamanlanmış raporlar kullanılamıyor. Bir yerel görev kaydedip Son yüklü gözlemden şimdi rapor üret’i kullanabilirsin. Yeni Load Game ayrı bir çalışma alanı açabilir; görevlerin başka kariyere taşındığı varsayılmaz.")?;
+            self.paragraph(content, "Son yüklü gözlemden şimdi rapor üretebilirsin. Otomatik takvim için FM’de açık bir kariyerin kadrosunu Load Game ile oku.")?;
         }
         if let Some(notice) = self.reports.notice.clone() {
             self.paragraph(content, &notice)?;
@@ -14838,6 +14843,7 @@ impl State {
                             .as_ref()
                             .is_some_and(|r| r.summary["rosterRevision"] == revision)
                     {
+                        self.tactics.file_index = 0;
                         self.tactics.files = data.value.clone();
                         self.tactics.catalog = data.value["catalog"].clone();
                         self.tactics.snapshot = data.value["snapshot"].clone();

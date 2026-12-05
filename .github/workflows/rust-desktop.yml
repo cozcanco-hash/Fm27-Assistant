@@ -1,4 +1,4 @@
-name: Rust desktop
+name: Rust checks and in-game build
 
 on:
   push:
@@ -62,7 +62,7 @@ jobs:
           retention-days: 14
 
   macos:
-    name: Apple Silicon application
+    name: Apple Silicon in-game bundle
     runs-on: macos-15
     timeout-minutes: 35
     steps:
@@ -83,37 +83,20 @@ jobs:
       - name: Check architecture
         run: test "$(uname -m)" = arm64
       - run: npm ci --no-audit --no-fund
-      - run: npm run icons
-      - run: npm run build
       - run: cargo clippy --locked --workspace --all-targets -- -D warnings
       - run: cargo test --locked --workspace
-      - run: npm run desktop:build
-      - name: Verify native WebView and Rust data path
-        run: bash scripts/macos-smoke.sh
+      - run: npm run icons
+      - run: npm run production:build
+      - name: Verify the in-game application bundle
+        run: |
+          bash scripts/bundle-in-game.sh target/release "$RUNNER_TEMP/FM27 Assistant.app"
+          test "$(/usr/bin/plutil -extract LSUIElement raw "$RUNNER_TEMP/FM27 Assistant.app/Contents/Info.plist")" = "true"
       - name: Measure a synthetic 5,000-player core workload
         run: cargo run --locked --release --quiet -p fm27-core --example benchmark > target/core-benchmark.json
-      - name: Package and measure
-        run: |
-          mkdir -p target/distribution
-          ditto -c -k --sequesterRsrc --keepParent "target/release/bundle/macos/FM27 Assistant.app" target/distribution/FM27-Assistant-rust-arm64.zip
-          cp target/release/bundle/dmg/*.dmg target/distribution/
-          cd target/distribution
-          shasum -a 256 *.zip *.dmg > SHA256SUMS.txt
-          du -sh ../release/bundle/macos/*.app *.zip *.dmg
-          cat ../native-smoke.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: FM27-Assistant-rust-macos-arm64
-          path: desktop/target/distribution/
-          if-no-files-found: error
-          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Rust-desktop-verification
-          path: |
-            desktop/target/native-smoke.json
-            desktop/target/native-smoke.log
-            desktop/target/core-benchmark.json
+          name: FM27-Assistant-in-game-verification
+          path: desktop/target/core-benchmark.json
           if-no-files-found: ignore
           retention-days: 14

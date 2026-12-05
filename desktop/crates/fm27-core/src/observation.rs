@@ -33,6 +33,13 @@ pub struct CaptureContinuation {
     pub context_id: String,
 }
 
+fn fixed_hex(value: &str, count: usize) -> bool {
+    value.len() == count
+        && value
+            .bytes()
+            .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+}
+
 #[derive(Debug)]
 pub struct VerifiedCaptureContinuation(pub(crate) CaptureContinuation);
 
@@ -41,18 +48,12 @@ impl VerifiedCaptureContinuation {
         continuation: CaptureContinuation,
         verify: impl FnOnce(&CaptureContinuation) -> Result<()>,
     ) -> Result<Self> {
-        let hex = |value: &str, count| {
-            value.len() == count
-                && value
-                    .bytes()
-                    .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
-        };
         if continuation.previous_revision.is_empty()
             || continuation.previous_revision.len() > 128
             || continuation.next_captured_at.is_empty()
             || continuation.next_captured_at.len() > 128
-            || !hex(&continuation.session_id, 32)
-            || !hex(&continuation.context_id, 64)
+            || !fixed_hex(&continuation.session_id, 32)
+            || !fixed_hex(&continuation.context_id, 64)
         {
             return Err(Error::Invalid("Kadro süreklilik kanıtı geçersiz.".into()));
         }
@@ -129,6 +130,7 @@ impl Store {
         );
         self.observation_state = ObservationState::Unavailable;
         self.capture_lineage = None;
+        self.report_load_scope = None;
         persisted
     }
 
@@ -136,6 +138,36 @@ impl Store {
         &mut self,
         snapshot: Snapshot,
         verified: &VerifiedCaptureContinuation,
+    ) -> Result<()> {
+        self.continue_snapshot(snapshot, verified, self.report_load_scope.clone())
+    }
+
+    /// The live adapter supplies the report identity after admitting the roster
+    /// and confirming the same game load on both sides of the capture.
+    pub fn replace_captured(
+        &mut self,
+        snapshot: Snapshot,
+        continuation: Option<&VerifiedCaptureContinuation>,
+        report_load_id: Option<&str>,
+    ) -> Result<()> {
+        if snapshot.source != Source::Live || report_load_id.is_some_and(|id| !fixed_hex(id, 64)) {
+            return Err(Error::Invalid("Canlı rapor bağlamı doğrulanamadı.".into()));
+        }
+        let report_load_scope = report_load_id
+            .filter(|_| snapshot.career_id.is_none())
+            .map(|id| format!("report-load:{id}"));
+        if let Some(proof) = continuation {
+            self.continue_snapshot(snapshot, proof, report_load_scope)
+        } else {
+            self.replace_snapshot(snapshot, false, report_load_scope)
+        }
+    }
+
+    fn continue_snapshot(
+        &mut self,
+        snapshot: Snapshot,
+        verified: &VerifiedCaptureContinuation,
+        report_load_scope: Option<String>,
     ) -> Result<()> {
         snapshot.validate()?;
         let proof = &verified.0;
@@ -177,7 +209,7 @@ impl Store {
         });
         // Persist first. The helper leaves the current capabilities and chat
         // identity alone, including OFF selected while native capture awaited.
-        self.replace_snapshot(snapshot, true)?;
+        self.replace_snapshot(snapshot, true, report_load_scope)?;
         let revision = self.roster_revision();
         if lineage.revisions.back() != Some(&revision) {
             lineage.revisions.push_back(revision);

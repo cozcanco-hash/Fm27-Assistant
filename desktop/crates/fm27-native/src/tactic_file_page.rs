@@ -106,6 +106,14 @@ impl State {
             }
             1622 => self.begin_tactics_read(config)?,
             1623 => self.tactics.file_options_open = !self.tactics.file_options_open,
+            1624 => self.tactics.file_index = self.tactics.file_index.saturating_sub(1),
+            1625 => {
+                let count = self.tactics.files["savedTactics"]
+                    .as_array()
+                    .map_or(0, Vec::len);
+                self.tactics.file_index =
+                    (self.tactics.file_index + 1).min(count.saturating_sub(1));
+            }
             _ => {}
         }
         self.render_screen()
@@ -123,9 +131,9 @@ impl State {
         self.command_button(
             toolbar,
             if self.tactics.file_options_open {
-                "Dosya bilgilerini kapat"
+                "Taktik listesini kapat"
             } else {
-                "Şablonlar ve dosya bilgileri"
+                "Kaydedilmiş taktikler"
             },
             1623,
         )?;
@@ -253,7 +261,10 @@ impl State {
         if self.tactics.file_review.is_null() && !self.tactics.file_saved.is_null() {
             let saved = self.tactics.file_saved.clone();
             let panel = self.panel(content)?;
-            self.heading(panel, "Taktik dosyan hazır")?;
+            self.heading(
+                panel,
+                saved["name"].as_str().unwrap_or("Taktik dosyan hazır"),
+            )?;
             self.paragraph(
                 panel,
                 saved["fileName"].as_str().unwrap_or("Dosya adı okunamadı."),
@@ -261,36 +272,71 @@ impl State {
             self.quiet(panel, "FM’de Taktikler ekranındaki yükleme menüsünden bu dosyayı seçebilirsin. Önceki taktiğine dönmek için onun dosyasını yeniden yükle.")?;
         }
         if self.tactics.file_options_open {
-            self.heading(content, "Şablonlar ve dosya bilgileri")?;
-            self.command_button(content, "Şablonları yenile", 1622)?;
+            self.heading(content, "Kaydedilmiş taktikler")?;
+            self.command_button(content, "Taktik dosyalarını yenile", 1622)?;
             let files = self.tactics.files.clone();
             if let Some(path) = files["location"].as_str() {
                 self.quiet(content, path)?;
             }
-            for template in files["templates"].as_array().into_iter().flatten().take(32) {
-                self.paragraph(
-                    content,
-                    &format!(
-                        "{} · {}",
-                        template["name"].as_str().unwrap_or("Şablon"),
-                        if template["bundled"] == true {
-                            "Birlikte gelen şablon"
-                        } else {
-                            template["fileName"].as_str().unwrap_or("FMF")
+            if let Some(tactics) = files["savedTactics"].as_array() {
+                if let Some(tactic) = tactics.get(self.tactics.file_index) {
+                    let row = self.row(content)?;
+                    self.template_button(row, "Önceki dosya", 1624, self.tactics.file_index > 0)?;
+                    self.template_button(
+                        row,
+                        "Sonraki dosya",
+                        1625,
+                        self.tactics.file_index + 1 < tactics.len(),
+                    )?;
+                    self.heading(content, tactic["name"].as_str().unwrap_or("Taktik"))?;
+                    self.quiet(content, tactic["fileName"].as_str().unwrap_or("FMF"))?;
+                    for (phase, heading, formation) in [
+                        ("inPossession", "Topa sahipken", "inPossessionFormation"),
+                        (
+                            "outOfPossession",
+                            "Top rakipteyken",
+                            "outOfPossessionFormation",
+                        ),
+                    ] {
+                        let title = match tactic[formation].as_str() {
+                            Some(shape) => format!("{heading} · {shape}"),
+                            None => heading.to_owned(),
+                        };
+                        self.heading(content, &title)?;
+                        for role in tactic["roles"]
+                            .as_array()
+                            .into_iter()
+                            .flatten()
+                            .filter(|role| role["phase"] == phase)
+                            .take(11)
+                        {
+                            if let (Some(position), Some(name)) =
+                                (role["position"].as_str(), role["role"].as_str())
+                            {
+                                self.paragraph(content, &format!("{position} · {name}"))?;
+                            }
                         }
-                    ),
-                )?;
+                    }
+                    self.heading(content, "Dosyadaki takım talimatları")?;
+                    for setting in tactic["settings"].as_array().into_iter().flatten().take(28) {
+                        self.tool_instruction(content, setting)?;
+                    }
+                } else {
+                    self.quiet(content, "Okunabilir bir .fmf dosyası bulunamadı.")?;
+                }
             }
+            self.quiet(content, "Aktif taktiği incelemek veya yedeklemek için FM’nin Taktikler menüsünden Kaydet’i seç, ardından dosyaları yenile. Bir yedeğe dönmek için dosyasını FM’de yükle.")?;
+            self.quiet(content, "Eski bir taktiğin adı kariyeri açınca değişirse dosyayı FM’de yükle. Taktik menüsündeki Kaydet ekranında Başlık alanını doldur, ardından kariyeri kaydet.")?;
             if files["ignoredFiles"].as_u64().is_some_and(|n| n > 0) {
                 self.quiet(
                     content,
-                    "Bazı dosyaların taktik biçimi desteklenmediği için şablonlara alınmadı.",
+                    "Bazı dosyaların taktik biçimi bu sürümde okunamadı.",
                 )?;
             }
             if files["truncated"] == true {
                 self.quiet(
                     content,
-                    "Dosya sınırı nedeniyle yalnız ilk şablonlar gösteriliyor.",
+                    "Dosya sınırı nedeniyle listenin bir bölümü gösteriliyor.",
                 )?;
             }
             self.quiet(content, "AI iki evrede serbest diziliş ve rol üretebilir. FR/FL geniş forvet, FCR/FC/FCL merkez forvet konumlarıdır.")?;

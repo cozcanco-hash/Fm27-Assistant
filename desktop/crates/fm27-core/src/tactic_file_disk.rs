@@ -9,7 +9,7 @@ use serde::Serialize;
 use std::{
     fs::{File, OpenOptions},
     io::{Read, Write},
-    path::PathBuf,
+    path::{Path, PathBuf},
 };
 
 fn invalid(text: &str) -> Error {
@@ -26,6 +26,7 @@ struct Template {
 #[serde(rename_all = "camelCase")]
 pub struct FileCatalogue {
     pub templates: Vec<TemplateSummary>,
+    pub saved_tactics: Vec<TemplateSummary>,
     pub location: String,
     pub ignored_files: usize,
     pub truncated: bool,
@@ -37,6 +38,7 @@ pub struct FileCatalogue {
 pub struct SavedTactic {
     pub state: &'static str,
     pub file_name: String,
+    pub name: String,
     pub location: String,
     pub sha256: String,
     pub payload_sha256: String,
@@ -105,19 +107,22 @@ fn read_template(path: &std::path::Path) -> Result<Vec<u8>> {
 }
 impl Templates {
     pub fn load() -> Result<(Self, FileCatalogue)> {
-        let path = directory()?;
+        Self::load_from(&directory()?)
+    }
+    fn load_from(path: &Path) -> Result<(Self, FileCatalogue)> {
+        const MAX_TACTICS: usize = 32;
         let bytes = tactic_files::BUILTIN.to_vec();
         let summary = tactic_files::summarize(&bytes, "Asistan · 4-2-4 / 4-4-2".into(), true)?;
         let mut entries = vec![Template { bytes, summary }];
+        let mut saved_tactics = Vec::new();
         let mut ignored = 0;
         let mut truncated = false;
         let mut total = 0;
-        // Directory listing and reads are bounded separately; enormous folders
-        // cannot turn a prompt request into an unbounded filesystem scan.
-        match std::fs::read_dir(&path) {
+        // Keep a file inventory independent of the subset fed into AI prompts.
+        match std::fs::read_dir(path) {
             Ok(files) => {
                 for (index, file) in files.enumerate() {
-                    if index >= 256 || entries.len() >= 32 || total >= 16 * 1024 * 1024 {
+                    if index >= 256 || total >= 16 * 1024 * 1024 {
                         truncated = true;
                         break;
                     }
@@ -126,29 +131,41 @@ impl Templates {
                         continue;
                     };
                     let name = file.file_name();
-                    let Some(name) = name.to_str().filter(|n| {
-                        n.len() <= 240
-                            && n.to_ascii_lowercase().ends_with(".fmf")
-                            && !n.starts_with("FM27-Asistan-")
+                    let Some(name) = name.to_str().filter(|name| {
+                        name.len() <= 240 && name.to_ascii_lowercase().ends_with(".fmf")
                     }) else {
                         continue;
                     };
-                    if file.file_type().is_ok_and(|t| t.is_file()) {
-                        match read_template(&file.path()).and_then(|bytes| {
-                            total += bytes.len();
-                            let summary = tactic_files::summarize(&bytes, name.into(), false)?;
-                            Ok(Template { bytes, summary })
-                        }) {
-                            Ok(template)
-                                if !entries
-                                    .iter()
-                                    .any(|t| t.summary.sha256 == template.summary.sha256) =>
-                            {
-                                entries.push(template)
+                    if !file.file_type().is_ok_and(|kind| kind.is_file()) {
+                        continue;
+                    }
+                    let ai_template =
+                        !name.starts_with("FM27-Asistan-") && entries.len() < MAX_TACTICS;
+                    if !ai_template && saved_tactics.len() >= MAX_TACTICS {
+                        truncated = true;
+                        continue;
+                    }
+                    let result = read_template(&file.path()).and_then(|bytes| {
+                        total += bytes.len();
+                        let summary = tactic_files::summarize(&bytes, name.into(), false)?;
+                        Ok(Template { bytes, summary })
+                    });
+                    match result {
+                        Ok(template) => {
+                            if saved_tactics.len() < MAX_TACTICS {
+                                saved_tactics.push(template.summary.clone());
+                            } else {
+                                truncated = true;
                             }
-                            Ok(_) => {}
-                            Err(_) => ignored += 1,
+                            if ai_template
+                                && !entries
+                                    .iter()
+                                    .any(|item| item.summary.sha256 == template.summary.sha256)
+                            {
+                                entries.push(template);
+                            }
                         }
+                        Err(_) => ignored += 1,
                     }
                 }
             }
@@ -156,12 +173,14 @@ impl Templates {
             Err(_) => {
                 return Err(invalid(
                     "Tactics klasörü okunamadı. Klasör konumunu ve erişimini kontrol et.",
-                ))
+                ));
             }
         }
         entries[1..].sort_by(|a, b| a.summary.file_name.cmp(&b.summary.file_name));
+        saved_tactics.sort_by(|a, b| a.file_name.cmp(&b.file_name));
         let catalogue = FileCatalogue {
-            templates: entries.iter().map(|t| t.summary.clone()).collect(),
+            templates: entries.iter().map(|item| item.summary.clone()).collect(),
+            saved_tactics,
             location: path.to_string_lossy().into_owned(),
             ignored_files: ignored,
             truncated,
@@ -237,15 +256,18 @@ impl Templates {
         getrandom::fill(&mut random)
             .map_err(|_| invalid("Taktik dosyası kimliği oluşturulamadı."))?;
         let suffix: String = random.iter().map(|b| format!("{b:02x}")).collect();
-        let file_name = format!(
-            "FM27-Asistan-{}-{suffix}.fmf",
-            chrono::Utc::now().format("%Y%m%d-%H%M%S")
+        let name = compiled.review.proposal.name;
+        let file_name = export_file_name(
+            &name,
+            &chrono::Utc::now().format("%Y%m%d-%H%M%S").to_string(),
+            &suffix,
         );
         let directory = directory()?;
         save_new(&directory, &file_name, &compiled.bytes)?;
         Ok(SavedTactic {
             state: "fileSaved",
             file_name,
+            name,
             location: directory.to_string_lossy().into_owned(),
             sha256: tactic_files::digest(&compiled.bytes),
             payload_sha256: compiled.payload_sha256,
@@ -254,6 +276,16 @@ impl Templates {
             game_import_verified: false,
         })
     }
+}
+
+fn export_file_name(name: &str, timestamp: &str, suffix: &str) -> String {
+    let label = name
+        .split(|character: char| !character.is_alphanumeric())
+        .filter(|segment| !segment.is_empty())
+        .collect::<Vec<_>>()
+        .join("-");
+    let label = if label.is_empty() { "Taktik" } else { &label };
+    format!("FM27-Asistan-{label}-{timestamp}-{suffix}.fmf")
 }
 
 #[cfg(unix)]
@@ -332,6 +364,36 @@ fn save_new(directory: &std::path::Path, name: &str, bytes: &[u8]) -> Result<()>
 #[cfg(all(test, unix))]
 mod tests {
     use super::*;
+    #[test]
+    fn exports_keep_a_recognizable_name_without_path_components() {
+        let file = export_file_name("İleri / baskı: 4-2-3-1", "20261205-200100", "a1b2c3");
+        assert_eq!(
+            file,
+            "FM27-Asistan-İleri-baskı-4-2-3-1-20261205-200100-a1b2c3.fmf"
+        );
+        assert_eq!(Path::new(&file).components().count(), 1);
+        assert!(export_file_name("../", "20261205-200100", "a1b2c3")
+            .starts_with("FM27-Asistan-Taktik-"));
+    }
+
+    #[test]
+    fn file_inventory_includes_generated_backups_without_becoming_ai_templates() {
+        let dir = tempfile::tempdir().unwrap();
+        let saved_name = "FM27-Asistan-Eski-Taktik-20261205-200100-a1b2c3.fmf";
+        std::fs::write(dir.path().join(saved_name), tactic_files::BUILTIN).unwrap();
+        std::fs::write(dir.path().join("Oyundan yedek.fmf"), tactic_files::BUILTIN).unwrap();
+        let (_, catalogue) = Templates::load_from(dir.path()).unwrap();
+        assert_eq!(catalogue.templates.len(), 1);
+        assert_eq!(catalogue.saved_tactics.len(), 2);
+        assert_eq!(catalogue.saved_tactics[0].file_name, saved_name);
+        for file in catalogue.saved_tactics {
+            assert_eq!(file.roles.len(), 22);
+            assert!(!file.name.is_empty());
+            assert_eq!(file.in_possession_formation, "4–2–2–2");
+            assert_eq!(file.out_of_possession_formation, "4–2–2–2");
+        }
+    }
+
     #[test]
     fn complete_files_are_exclusive_and_existing_files_and_links_are_preserved() {
         let dir = tempfile::tempdir().unwrap();

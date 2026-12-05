@@ -18,6 +18,7 @@ pub struct Store {
     pub(crate) snapshot_id: i64,
     pub(crate) policy: crate::policy::PolicyState,
     pub(crate) workspace_scope: String,
+    pub(crate) report_load_scope: Option<String>,
     pub(crate) observation_state: crate::observation::ObservationState,
     pub(crate) observation_operation: Option<crate::edits::OperationId>,
     pub(crate) capture_lineage: Option<crate::observation::CaptureLineage>,
@@ -124,6 +125,7 @@ impl Store {
             snapshot_id,
             policy: crate::policy::PolicyState::default(),
             workspace_scope,
+            report_load_scope: None,
             observation_state,
             observation_operation,
             capture_lineage: None,
@@ -190,9 +192,14 @@ impl Store {
         Ok(self.dashboard())
     }
     pub fn replace(&mut self, snapshot: Snapshot) -> Result<()> {
-        self.replace_snapshot(snapshot, false)
+        self.replace_snapshot(snapshot, false, None)
     }
-    pub(crate) fn replace_snapshot(&mut self, snapshot: Snapshot, continued: bool) -> Result<()> {
+    pub(crate) fn replace_snapshot(
+        &mut self,
+        snapshot: Snapshot,
+        continued: bool,
+        report_load_scope: Option<String>,
+    ) -> Result<()> {
         snapshot.validate()?;
         let body = serde_json::to_string(&snapshot)?;
         if body.len() > crate::model::MAX_IMPORT_BYTES {
@@ -227,15 +234,17 @@ impl Store {
         }
         crate::report_tasks::capture_reports(
             &transaction,
-            list_scope,
+            report_load_scope.as_deref().unwrap_or(list_scope),
             &snapshot,
             &format!("{snapshot_id}:{}", snapshot.captured_at),
+            report_load_scope.is_some(),
         )?;
         // Retain the previous two valid snapshots. A failed import never clears one.
         transaction.execute("DELETE FROM snapshots WHERE id NOT IN (SELECT id FROM snapshots ORDER BY id DESC LIMIT 3)", [])?;
         transaction.commit()?;
         self.snapshot = snapshot;
         self.snapshot_id = snapshot_id;
+        self.report_load_scope = report_load_scope;
         self.observation_state = crate::observation::ObservationState::Ready;
         self.observation_operation = None;
         if !continued {

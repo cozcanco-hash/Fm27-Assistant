@@ -823,7 +823,7 @@ dependencies = [
 
 [[package]]
 name = "fm27-core"
-version = "0.25.2"
+version = "0.25.3"
 dependencies = [
  "aes",
  "chrono",
@@ -843,7 +843,7 @@ dependencies = [
 
 [[package]]
 name = "fm27-desktop"
-version = "0.25.2"
+version = "0.25.3"
 dependencies = [
  "chrono",
  "fm27-core",
@@ -858,7 +858,7 @@ dependencies = [
 
 [[package]]
 name = "fm27-native"
-version = "0.25.2"
+version = "0.25.3"
 dependencies = [
  "cc",
  "chrono",

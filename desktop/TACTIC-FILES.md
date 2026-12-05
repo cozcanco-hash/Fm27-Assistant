@@ -71,9 +71,13 @@ combination or every game-export format is supported.
 
 The container codec ports the existing Java FMF parser. AFE header,
 Zstandard index and AES-128-CTR/Zstandard `.tac` resource are bounded. The
-exact15-byte current tactic prefix is checked; the following flags byte is
-state, not part of an immutable version signature. New formation flags retain
-upper bits and set low bits01, matching the normal IP formation path.
+parser checks the complete 15-byte signature for each supported tactic
+format, including the header written by FM 27.1.1's tactics menu. A named
+export preserves the upper flag bits and uses the saved custom-title state
+in the lower two bits.
+FM 27.1.1 retained the title and both phases after importing that file and
+reopening the career. Older exports can be loaded and saved through FM's
+tactics menu with the desired title before saving the career.
 
 The native source closes the actual slot layout: four variable-length COW
 strings;19B NumericState prefix; style COW string/code;11 IP/OOP pairs with
@@ -91,7 +95,8 @@ A review/save decodes its newly composed tactic and checks every requested
 position, selected role/duty, linkage, numeric choice and reset against the
 planned payload before wrapping it. Untouched archive resources/timestamps
 are preserved. Legacy no-lineup drafts preserve the old opaque suffix. These
-are implementation/source checks; actual game import acceptance is unknown.
+are checks of the exported format. The game test above covers the title,
+formations and roles after reopening the career.
 
 The frozen source contracts are
 `work/fm27-file-role-serialization-20261108/SOURCE-CONTRACT.md` and
@@ -113,8 +118,9 @@ A custom game user-data location is supported by the backend-only
 `FM_ASSISTANT_TACTICS_DIRECTORY` environment variable (absolute directory).
 Neither AI nor the panel supplies a path. Absolute local paths are displayed
 locally but are not included in AI prompts. Export filenames are unique
-`FM27-Asistan-<timestamp>-<random>.fmf` names. Generated files are not fed back
-as templates automatically. On macOS/Unix, a complete private temporary file is
+`FM27-Asistan-<tactic-title>-<timestamp>-<random>.fmf` names. The saved tactic
+list shows both phase formations, roles and supported instructions. Generated
+files are not fed back as templates automatically. On macOS/Unix, a complete private temporary file is
 published without replacing any existing destination, using a pinned directory
 descriptor. Symbolic-link template files and destination files are not followed.
 
@@ -127,14 +133,8 @@ duplicate/unknown fields and exclusive file publication. Added fixtures cover
 free IP/OOP plans, correct decoded positions/roles, wide-CB/solo-DM phase
 conditions, derived duties, distinct forward cells, input reordering, variable
 metadata strings, second instruction vectors and the exact fresh26B record.
-They are authored and
-compiled, **not executed**, in accordance with the deferred-testing instruction.
+The baseline implementation was compiled during deferred testing. The
+later FM 27.1.1 verification used a separate test career.
 
-No game import, game action, AI turn, product export, save modification, SIP
-change or installed-app update was performed during this implementation.
-The first real export/import and the UI walkthrough remain for the joint test.
-On2026-11-08, package0.24.0 containing these changes was Developer ID signed,
-Apple-notarized and installed in `/Applications/FM27 Assistant.app` without
-launching the app or game. Previous0.10.1 remains as a retained bundle backup.
-Actual game acceptance is still unknown; installation does not execute the
-file workflow or prove an FM import.
+On 2026-11-08, package 0.24.0 was Developer ID signed, Apple-notarized and
+installed in `/Applications/FM27 Assistant.app`. Game testing began later.

@@ -150,8 +150,10 @@ fn valid_name(name: &str) -> bool {
         && name.chars().count() <= 60
         && !name.chars().any(char::is_control)
 }
-fn periodic_ready(snapshot: &Snapshot) -> bool {
-    snapshot.source == crate::Source::Demo || snapshot.career_id.is_some()
+fn periodic_ready(snapshot: &Snapshot, verified_load: bool) -> bool {
+    snapshot.source == crate::Source::Demo
+        || snapshot.career_id.is_some()
+        || (snapshot.source == crate::Source::Live && verified_load)
 }
 fn valid_interval(days: u16) -> bool {
     matches!(days, 1 | 7 | 30)
@@ -366,8 +368,9 @@ pub(crate) fn capture_reports(
     scope: &str,
     snapshot: &Snapshot,
     revision: &str,
+    verified_load: bool,
 ) -> Result<()> {
-    if !periodic_ready(snapshot) {
+    if !periodic_ready(snapshot, verified_load) {
         return Ok(());
     }
     let Some(current) = snapshot.game_date.as_deref().map(date).transpose()? else {
@@ -435,6 +438,12 @@ impl Store {
         }
         Ok(())
     }
+    fn report_scope(&self) -> &str {
+        self.report_load_scope
+            .as_deref()
+            .unwrap_or(&self.workspace_scope)
+    }
+
     pub fn report_workspace(
         &self,
         revision: &str,
@@ -450,15 +459,16 @@ impl Store {
         } else {
             None
         };
+        let scope = self.report_scope();
         let tasks = read_tasks(
             &self.connection,
-            &self.workspace_scope,
+            scope,
             self.snapshot().game_date.as_deref(),
         )?;
         let max_date = self.snapshot().game_date.as_deref().unwrap_or("");
         let total_reports: usize = self.connection.query_row(
             "SELECT count(*) FROM report_results WHERE scope=? AND game_date<=?",
-            params![self.workspace_scope, max_date],
+            params![scope, max_date],
             |r| r.get(0),
         )?;
         if total_reports > MAX_REPORTS {
@@ -466,18 +476,15 @@ impl Store {
         }
         let mut statement=self.connection.prepare("SELECT CASE WHEN length(CAST(r.id AS BLOB))=32 THEN r.id ELSE 'invalid' END,CASE WHEN length(CAST(r.task_id AS BLOB))=32 THEN r.task_id ELSE 'invalid' END,CASE WHEN length(CAST(r.game_date AS BLOB))=10 THEN r.game_date ELSE 'invalid' END,CASE WHEN length(CAST(r.kind AS BLOB))<=16 THEN r.kind ELSE 'invalid' END,CASE WHEN length(CAST(r.name AS BLOB))<=240 THEN r.name ELSE NULL END FROM report_results r WHERE r.scope=? AND r.game_date<=? ORDER BY r.game_date DESC,r.rowid DESC LIMIT ? OFFSET ?")?;
         let raw = statement
-            .query_map(
-                params![self.workspace_scope, max_date, PAGE_SIZE, offset],
-                |r| {
-                    Ok((
-                        r.get::<_, String>(0)?,
-                        r.get::<_, String>(1)?,
-                        r.get::<_, String>(2)?,
-                        r.get::<_, String>(3)?,
-                        r.get::<_, Option<String>>(4)?,
-                    ))
-                },
-            )?
+            .query_map(params![scope, max_date, PAGE_SIZE, offset], |r| {
+                Ok((
+                    r.get::<_, String>(0)?,
+                    r.get::<_, String>(1)?,
+                    r.get::<_, String>(2)?,
+                    r.get::<_, String>(3)?,
+                    r.get::<_, Option<String>>(4)?,
+                ))
+            })?
             .collect::<std::result::Result<Vec<_>, _>>()?;
         let reports = raw
             .into_iter()
@@ -496,7 +503,7 @@ impl Store {
             .collect::<Result<Vec<_>>>()?;
         let selected_id = id.or_else(|| reports.first().map(|r| r.id.clone()));
         let selected = if let Some(id) = &selected_id {
-            let stored:Option<(Option<String>,String,String,Option<String>)>=self.connection.query_row("SELECT CASE WHEN length(CAST(body AS BLOB))<=? THEN body ELSE NULL END,CASE WHEN length(CAST(game_date AS BLOB))=10 THEN game_date ELSE 'invalid' END,CASE WHEN length(CAST(kind AS BLOB))<=16 THEN kind ELSE 'invalid' END,CASE WHEN length(CAST(name AS BLOB))<=240 THEN name ELSE NULL END FROM report_results WHERE scope=? AND id=? AND game_date<=?",params![MAX_BODY,self.workspace_scope,id.as_str(),max_date],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?))).optional()?;
+            let stored:Option<(Option<String>,String,String,Option<String>)>=self.connection.query_row("SELECT CASE WHEN length(CAST(body AS BLOB))<=? THEN body ELSE NULL END,CASE WHEN length(CAST(game_date AS BLOB))=10 THEN game_date ELSE 'invalid' END,CASE WHEN length(CAST(kind AS BLOB))<=16 THEN kind ELSE 'invalid' END,CASE WHEN length(CAST(name AS BLOB))<=240 THEN name ELSE NULL END FROM report_results WHERE scope=? AND id=? AND game_date<=?",params![MAX_BODY,scope,id.as_str(),max_date],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?))).optional()?;
             let (body, row_date, row_kind, row_name) =
                 stored.ok_or_else(|| invalid("Bu çalışma alanında rapor bulunamadı."))?;
             let body = body.ok_or_else(|| invalid("Bu çalışma alanında rapor bulunamadı."))?;
@@ -526,8 +533,16 @@ impl Store {
         } else {
             None
         };
-        let periodic_ready = periodic_ready(self.snapshot());
-        let status_note=if periodic_ready {"Yerel raporlar yeni kadro yüklendiğinde oyun tarihine göre hazırlanır; sürekli tarama veya AI çağrısı yapılmaz. Geri tarihli yüklemede takvim önceki tarihe yetişene kadar bekler."}else{"Kalıcı kariyer kimliği doğrulanmadı: günler arası otomatik raporlama henüz kullanılamıyor. Şimdi hazırla mevcut gözlemden rapor alır. Yeni Load Game veya kariyer yüklemesi bu yerel görevleri devralmayabilir. Sürekli tarama veya AI çağrısı yapılmaz."}.into();
+        let verified_load = self.report_load_scope.is_some();
+        let periodic_ready = periodic_ready(self.snapshot(), verified_load);
+        let status_note = if verified_load {
+            "Takvim bu oyun yüklemesi ve bağlantı boyunca geçerli. FM'de kayıt yeniden açılırsa veya bağlantı değişirse yeni görev oluştur."
+        } else if periodic_ready {
+            "Geri tarihli yüklemede takvim önceki raporun tarihine yetişene kadar bekler."
+        } else {
+            "Doğrulanmış bir oyun yüklemesi bulunamadı. Şimdi hazırla seçeneğiyle son kadro gözleminden rapor alabilirsin."
+        }
+        .into();
         Ok(ReportWorkspace {
             roster_revision: revision.into(),
             tasks,
@@ -573,7 +588,8 @@ impl ReportCommand {
                 report_id,
             )?)?);
         }
-        let scope = store.workspace_scope.clone();
+        let scope = store.report_scope().to_owned();
+        let verified_load = store.report_load_scope.is_some();
         let snapshot = store.snapshot().clone();
         let roster_revision = store.roster_revision();
         let transaction = store
@@ -617,8 +633,8 @@ impl ReportCommand {
                 enabled,
                 ..
             } => {
-                if enabled && !periodic_ready(&snapshot) {
-                    return Err(invalid("Kalıcı kariyer kimliği doğrulanmadan günler arası otomatik rapor etkinleştirilemez. Görevi kapalı kaydedip Şimdi hazırla seçeneğini kullan."));
+                if enabled && !periodic_ready(&snapshot, verified_load) {
+                    return Err(invalid("Oyun yüklemesi doğrulandığında otomatik takvimi açabilirsin. Şimdi hazırla seçeneği mevcut gözlemi kullanır."));
                 }
                 let name = name.trim();
                 if !valid_name(name)
@@ -676,7 +692,13 @@ impl ReportCommand {
             }
             Self::Workspace { .. } | Self::Recover { .. } => unreachable!(),
         };
-        capture_reports(&transaction, &scope, &snapshot, &roster_revision)?;
+        capture_reports(
+            &transaction,
+            &scope,
+            &snapshot,
+            &roster_revision,
+            verified_load,
+        )?;
         transaction.commit()?;
         // A compact mutation acknowledgement avoids resending or guessing an
         // uncertain write. The page reads its committed workspace afterwards.
@@ -750,6 +772,49 @@ mod tests {
             .unwrap();
         assert_eq!(count, 0);
     }
+    #[test]
+    fn verified_live_load_keeps_the_schedule_across_observations() {
+        let mut store = Store::memory().unwrap();
+        let mut snapshot = store.snapshot().clone();
+        let first = date(snapshot.game_date.as_deref().unwrap()).unwrap();
+        snapshot.source = crate::Source::Live;
+        snapshot.career_id = None;
+        let load = "a".repeat(64);
+        store
+            .replace_captured(snapshot.clone(), None, Some(&load))
+            .unwrap();
+        let list_scope = store.workspace_scope.clone();
+        save(&mut store, 0, true).unwrap();
+        for (days, expected) in [(0, 1), (6, 1), (7, 2), (7, 2)] {
+            snapshot.game_date = Some((first + Duration::days(days)).to_string());
+            store
+                .replace_captured(snapshot.clone(), None, Some(&load))
+                .unwrap();
+            let workspace = store
+                .report_workspace(&store.roster_revision(), 0, None)
+                .unwrap();
+            assert!(workspace.periodic_ready);
+            assert_eq!(workspace.total_reports, expected);
+            assert_ne!(store.workspace_scope, list_scope);
+            assert_eq!(store.snapshot().career_id, None);
+        }
+        store
+            .replace_captured(snapshot.clone(), None, Some(&"b".repeat(64)))
+            .unwrap();
+        let workspace = store
+            .report_workspace(&store.roster_revision(), 0, None)
+            .unwrap();
+        assert!(
+            workspace.periodic_ready && workspace.tasks.is_empty() && workspace.reports.is_empty()
+        );
+
+        store.replace_captured(snapshot, None, None).unwrap();
+        let workspace = store
+            .report_workspace(&store.roster_revision(), 0, None)
+            .unwrap();
+        assert!(!workspace.periodic_ready);
+    }
+
     #[test]
     fn backwards_load_waits_and_manual_run_does_not_reset_periodic_baseline() {
         let mut store = Store::memory().unwrap();
