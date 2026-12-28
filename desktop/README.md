@@ -43,8 +43,7 @@ conversation bubble in the app’s charcoal/lime palette.
 - ARM64 `.app`/`.dmg` pipeline, native WebView readiness test, core tests,
   browser interaction tests and a repeatable synthetic performance measurement.
 
-This is a focused new implementation, not feature parity with the Java source.
-FM save parsing, complete staff/recruitment databases and the full MCP tool
+This is a focused implementation. FM save parsing, complete staff/recruitment databases and the full MCP tool
 set have **not** been ported. The current unreleased source includes a bounded
 `.fmf` tactic reader/writer with free phase formations/roles and an in-game AI file workflow; see
 [its exact scope and deferred game validation](TACTIC-FILES.md).
@@ -175,8 +174,7 @@ are isolated instead of merging unrelated saves.
 
 The default app data directory on macOS is
 `~/Library/Application Support/studio.kutra.fm27assistant/`. SQLite holds
-rosters and formation. `FM27_DATA_DIR` can override it for tests. Java's existing
-H2 data is left in place and is not silently migrated.
+rosters and formation. `FM27_DATA_DIR` can override it for tests.
 
 AI connects only after a user action. No model request is sent just by opening
 the application. Sending a message passes the selected XI, up to 20 alternatives
@@ -214,6 +212,6 @@ never spend model credits.
 
 1. Manual tactic instructions and richer, documented role definitions.
 2. Squad editing and version comparison, with an explicit restore UI.
-3. Controlled `.fmf` decoder migration using the Java fixtures.
+3. Independently written `.fmf` decoder and tactic template.
 4. Additional verified FM fields and game versions, preserving unknown values.
 5. Read-only property prefetch independent of virtualized squad rows.
