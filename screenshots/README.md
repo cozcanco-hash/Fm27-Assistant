@@ -13,22 +13,6 @@ Captured inside live Football Manager 27 on Apple Silicon macOS (resized to `147
 
 ---
 
-## Earlier prototype & desktop captures
+## Earlier desktop capture
 
-Captured from earlier builds and website documentation. The website serves copies of the older UI captures from `website/public/images/`:
-
-| Capture | Website image |
-| --- | --- |
-| `gui-players.png` | `players.png` |
-| `gui-header-freshness.png` | `freshness.png` |
-| `gui-filter-dialog.png` | `player-filters.png` |
-| `gui-player-dialog.png` | `player-details.png` |
-| `gui-staff.png` | `staff.png` |
-| `gui-recruitment.png` | `recruitment.png` |
-| `gui-ai-assistant.png` | `ai-assistant.png` |
-| `ai-context.png` | `ai-context.png` |
-| `gui-club-overview.png` | `club-overview.png` |
-| `gui-club-finances.png` | `club-finances.png` |
-| `gui-club-coefficients.png` | `club-coefficients.png` |
-
-`players_tab.png`, `ai-assistent-tab.png`, and `rust-desktop-overview.png` are retained from earlier milestones.
+`rust-desktop-overview.png` is retained from the Rust desktop development build.

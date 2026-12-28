@@ -106,6 +106,6 @@ cargo test --locked --workspace
 
 FM27 Assistant is a **KUTRA** project. Its icon combines a football tactics board, a passing route, and a conversation bubble in charcoal and lime.
 
-The repository retains an earlier Java reference imported from [JelmerBouma1985/fm-ai-assistent](https://github.com/JelmerBouma1985/fm-ai-assistent) at commit `a06ac845acfd6c0eccbd61e3a633b3518584e457` (see [README_UPSTREAM.md](README_UPSTREAM.md) and [JAVA_PREVIEW.md](JAVA_PREVIEW.md)). No new license grant is asserted over the upstream code.
+The `.fmf` container codec and the bundled tactic template in `desktop/crates/fm27-core` were ported from [JelmerBouma1985/fm-ai-assistent](https://github.com/JelmerBouma1985/fm-ai-assistent) at commit `a06ac845acfd6c0eccbd61e3a633b3518584e457`. That project publishes no license, and no license grant is asserted over the ported parts. The Java application itself is no longer part of this repository.
 
 *This is an independent open-source project and is not affiliated with Sports Interactive, SEGA, or FMRTE.*

@@ -42,7 +42,7 @@ Pressing Defensive Midfielder role. Role duties are derived from the game's
 actual role+phase normalization; the AI cannot provide old duty/control bits.
 FR/FL are wide-forward cells, distinct from centre-forward FCR/FC/FCL.
 
-The bundled genuine Java fixture supplies a compatible file container and
+The bundled FM-exported template (originally a fm-ai-assistent fixture) supplies a compatible file container and
 base team instructions. Compatible `.fmf` files in Tactics extend the file
 base library; their formations do not restrict generation. New lineups
 intentionally start with empty custom player instruction vectors, no inherited
@@ -69,7 +69,7 @@ combination or every game-export format is supported.
 
 ## File contract
 
-The container codec ports the existing Java FMF parser. AFE header,
+The container codec ports the FMF parser from the fm-ai-assistent Java project. AFE header,
 Zstandard index and AES-128-CTR/Zstandard `.tac` resource are bounded. The
 parser checks the complete 15-byte signature for each supported tactic
 format, including the header written by FM 27.1.1's tactics menu. A named
